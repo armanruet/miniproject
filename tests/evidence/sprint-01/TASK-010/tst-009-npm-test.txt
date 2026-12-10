@@ -1,0 +1,12 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:41:34
+   Duration  137ms (import 43%, transform 28%, worker 16%, tests 13%, environment 1%)
+
+EXIT=0

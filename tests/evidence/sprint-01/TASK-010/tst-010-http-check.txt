@@ -1,0 +1,31 @@
+GET http://localhost:5173/ -> HTTP 200
+--- response headers ---
+HTTP/1.1 200 OK
+Vary: Origin
+Content-Type: text/html
+Cache-Control: no-cache
+Etag: W/"15e-8zEguzHNx3yhbADBqHQ5CAtsXAI"
+Date: Thu, 10 Dec 2026 14:41:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 350
+
+--- response body ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRUSTLAB</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
+--- assertions ---
+PASS: <title>TRUSTLAB</title> present
+PASS: app root element present
