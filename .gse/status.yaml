@@ -56,7 +56,13 @@ activity_start_sha: ""                 # HEAD SHA at the start of the current cr
 # Each entry records a preamble offered by the coach and the user's response.
 # Used to respect `not-interested` (permanent suppress) and `not-now` (activity-scoped).
 # Persists across /gse:pause / /gse:resume.
-learning_preambles: []                 # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+learning_preambles:                    # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+  - topic: "Artefact traceability — how COLLECT's inventory becomes the substrate ASSESS and DELIVER read (INT-001 → TASK → REQ → TST chains)"
+    offered_at: "2026-12-10T13:16:20Z"
+    sprint: 0
+    response: quick
+    lrn_ref: "LRN-001"
+    timestamp: "2026-12-10T13:16:20Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -143,14 +149,81 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:05:52Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no behavioral observations yet (second session same day; profile_drift_signals empty)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no sprint history (activity_history empty, no plan.yaml, no budget consumed)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no workflow sequences executed yet (first lifecycle activity after hug/go)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no quality data (0 sprint dirs, no review.md, no test reports)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no gate-sequence trigger (consecutive_acceptances 2, below threshold; pushback_dismissed 0)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no deviations to detect (no skip events, no methodology-deviation DECs at sprint 0)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:collect"
+    observation: "skip — no baseline (second-ever session; no sprint point totals, sessions_without_progress 0)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:16:20Z"
+    sprint: 0
+    summarized: false
 
-last_activity: "/gse:go"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:05:52Z"            # ISO 8601 timestamp
+last_activity: "/gse:collect"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:16:20Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes }
+activity_history:                       # list of { activity, completed_at, sprint, notes }
+  - activity: "/gse:collect"
+    completed_at: "2026-12-10T13:16:20Z"
+    sprint: 0
+    notes: "Internal inventory — greenfield; INT-001 + 6 state files; no sprint dirs / learning notes / external sources / dependencies; git clean, 1 commit unpushed"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
@@ -162,4 +235,10 @@ review_findings_open: 0
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
 # Capped at last 20 entries; older entries are summarized per audit.md Step 6.
-audit_history: []                      # list of { timestamp, trigger, findings_total, findings_applied, findings_deferred, report_ref }
+audit_history:                         # list of { timestamp, trigger, findings_total, findings_applied, findings_deferred, report_ref }
+  - timestamp: "2026-12-10T13:17:36Z"
+    trigger: manual
+    findings_total: 0
+    findings_applied: 0
+    findings_deferred: 0
+    report_ref: ".gse/audits/audit-2026-12-10T1417.md"
