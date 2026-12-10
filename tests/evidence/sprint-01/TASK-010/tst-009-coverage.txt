@@ -1,0 +1,23 @@
+npm notice run trustlab@0.0.0 test:coverage
+npm notice run vitest run --coverage
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:41:34
+   Duration  120ms (worker 53%, import 24%, transform 14%, tests 8%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+No files with missing coverage.
+1 empty file skipped.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 0/0 )
+Branches     : 100% ( 0/0 )
+Functions    : 100% ( 0/0 )
+Lines        : 100% ( 0/0 )
+================================================================================
+EXIT=0
