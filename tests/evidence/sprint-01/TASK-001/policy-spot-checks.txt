@@ -1,0 +1,40 @@
+TASK-001 policy spot-checks — the sprint-1 policy rules still fire over the new src/scenarios/** code path
+(full probe battery: tests/evidence/sprint-01/TASK-010/policy-probes.txt — config unchanged)
+
+=== TST-012: network import in src/scenarios/** (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scenarios/src/scenarios/probe.ts
+  1:1  error  'axios' import is restricted from being used by a pattern. Network imports are banned in src/** — TRUSTLAB is fully local and deterministic (REQ-101 / TST-012)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-014: ambient nondeterminism (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scenarios/src/scenarios/probe.ts
+  1:11  error  Ambient nondeterminism is banned in src/** — time and randomness must arrive as parameters (REQ-103 / TST-014)  no-restricted-syntax
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-013: core module importing the app layer (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scenarios/src/scenarios/probe.ts
+  1:1  error  '../main' import is restricted from being used by a pattern. Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== negative: scenarios importing its own sibling (expect: clean) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+exit=0 (expected 0)
