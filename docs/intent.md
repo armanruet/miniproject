@@ -73,13 +73,25 @@ _Structured ambiguities auto-consumed by the activity-entry scan (spec P6). Each
 - **OQ-003** — Scenario branch depth: how many config-reading decision points per run before the script feels hand-railed? (Start: 3 per scenario.)
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
+  - resolved_at: "2026-12-10"
+  - resolved_in: DESIGN
+  - answer: "3 config-reading decision points per scenario — the project-note start value confirmed at the DESIGN Step 0 gate."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-007]
   - raised_at: INT-001
 
 - **OQ-004** — Timeline detail: one reasoning line per decision, or actions + verdicts only?
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
+  - resolved_at: "2026-12-10"
+  - resolved_in: DESIGN
+  - answer: "One reasoning line per decision — the timeline shows why the agent decided, alongside the action and verdict."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-008]
   - raised_at: INT-001
 
 - **OQ-005** — Scenario count: ship 4, demo 2 — confirm at planning?

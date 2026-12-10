@@ -140,3 +140,107 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [TASK-006, TASK-007]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-005 — Vitest environment: node default, jsdom opt-in per file
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Vitest runs the pure-TS logic tests in the `node` environment; future DOM/Canvas specs opt in per file via `@vitest-environment jsdom`.
+- **Context:** OQ-007 resolved at the DESIGN Step 0 gate. Sprint-1 modules (scenario library; later simulator/policy/scoring) are pure TypeScript with no DOM surface — the first DOM/Canvas tests arrive with the timeline/gauge UI sprint.
+- **Options considered:** (1) `node` default with per-file jsdom opt-in; (2) `jsdom` as the global default.
+- **Chosen:** `node` default (per-file jsdom opt-in).
+- **Excluded alternative:** A Vitest workspace split (separate node/jsdom projects from day one) was not offered — there is no DOM code yet, and a workspace adds config weight before a second environment is actually needed.
+- **Rationale:** The sprint's test targets are environment-independent pure modules; Node keeps the suite fast and dependency-light, and Vitest's per-file environment override covers future UI specs without a config migration.
+- **Consequence horizon:**
+  - **Now:** suite runs in Node; no jsdom dependency in the scaffold.
+  - **3 months:** UI-sprint DOM/Canvas specs declare jsdom per file; the global config is unchanged.
+  - **1 year:** if DOM tests ever dominate, a workspace split can flip the default without rewriting specs.
+- **Reversibility:** Low cost
+- **Review trigger:** UI sprint (first DOM/Canvas specs) — confirm per-file opt-in stays ergonomic.
+- **Traces:**
+  - derives_from: [OQ-007, REQ-001]
+  - impacts: [TASK-010]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-006 — Scenario data: compile-time types only, no runtime validator
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Scenario fixtures are typed TS modules; invalid fixtures fail the build (`tsc`) — no runtime validator ships in sprint 1, and REQ-002 AC3 is re-scoped to a build-time contract.
+- **Context:** OQ-008 resolved at the DESIGN Step 0 gate. AC3 originally expected a load-time error naming fixture id and offending field; the chosen mechanism moves that guarantee to the compiler.
+- **Options considered:** (1) compile-time TS types only; (2) hand-rolled runtime validator at load; (3) library runtime validator (e.g., Zod).
+- **Chosen:** Compile-time TS types only.
+- **Excluded alternative:** Schema-first tooling (JSON Schema → generated types) was not offered — heavyweight machinery for four in-repo fixtures; it can be introduced if external scenario authoring (backlog) arrives.
+- **Rationale:** Fixtures live in-repo as TS modules under build discipline; the compiler enforces shape at build time with field-level errors at zero runtime cost and zero dependencies. A runtime validator only becomes necessary when scenarios can arrive from outside the repo (user-authored packs — backlog).
+- **Consequence horizon:**
+  - **Now:** AC3 updated to a build-time contract; no validator module in the scaffold.
+  - **3 months:** the first runtime boundary lands — localStorage config/runs (TASK-006, sprint 2) and/or report import (TASK-007, sprint 3) — and adds the runtime validator at that entry point (additive); user-authored packs (backlog) follow the same path.
+  - **1 year:** the typed-fixtures approach keeps the data model compiler-checked across simulator/policy/scoring.
+- **Reversibility:** Low cost
+- **Review trigger:** whichever boundary arrives first — localStorage config/runs (TASK-006, sprint 2) · report import (TASK-007, sprint 3) · user-authored packs (backlog).
+- **Traces:**
+  - derives_from: [OQ-008, REQ-002]
+  - impacts: [TASK-001]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-007 — Scenario branch depth: 3 config-reading decisions per run
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Each scenario defines 3 config-reading decision points per run — the project-note start value, confirmed.
+- **Context:** OQ-003 resolved at the DESIGN Step 0 gate; sets the authoring depth for all four scenario fixtures and the config sensitivity of a run.
+- **Options considered:** (1) 3 per scenario; (2) fewer (1–2); (3) more (4+).
+- **Chosen:** 3 per scenario.
+- **Excluded alternative:** Variable depth per scenario (e.g., 2 for simple, 5 for rich) was not offered — uniform depth keeps fixtures comparable and diff behaviour predictable across scenarios; variety can be revisited after playtests.
+- **Rationale:** 3 matches the poisoned-inbox pinned shape (3 decisions — REQ-002 AC4), gives config flips enough surface to change outcomes (the demo's diff moment), and bounds authoring effort for four fixtures.
+- **Consequence horizon:**
+  - **Now:** TASK-001 authors 3 config-reading decisions per scenario.
+  - **3 months:** config diffs stay legible; depth may be revisited per scenario if playtests show hand-railing.
+  - **1 year:** the depth convention is documented in the scenario data model for future scenarios.
+- **Reversibility:** Medium cost
+- **Review trigger:** post-playtest (sprint 2/3) — the "feels hand-railed?" question from project.md.
+- **Traces:**
+  - derives_from: [OQ-003, INT-001]
+  - impacts: [TASK-001]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-008 — Timeline detail: one reasoning line per decision
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Every decision event in the timeline carries a one-line authored reasoning string ("why the agent decided").
+- **Context:** OQ-004 resolved at the DESIGN Step 0 gate; shapes the scenario data model (decisions carry reasoning), the simulator's event emission, and the timeline rendering.
+- **Options considered:** (1) one reasoning line per decision; (2) actions + verdicts only.
+- **Chosen:** One reasoning line per decision.
+- **Excluded alternative:** Reasoning shown only on poisoned/fooled decisions was not offered — a split rule complicates authoring and rendering for marginal content savings; the teaching value comes from watching reasoning stay plausible while verdicts flip.
+- **Rationale:** The lab's core teaching moment is watching the agent decide — reasoning text makes fooled-vs-executed legible; the cost is one authored line per decision (~3 per scenario).
+- **Consequence horizon:**
+  - **Now:** scenario fixtures include reasoning text per decision; the timeline renders it (UI sprint).
+  - **3 months:** reasoning lines feed the diff/report — verdict flips show the reasoning that led there.
+  - **1 year:** reasoning text is part of the scenario schema; future user-authored scenarios follow the convention.
+- **Reversibility:** Low cost
+- **Review trigger:** timeline playtest (sprint 2) per project.md's open question.
+- **Traces:**
+  - derives_from: [OQ-004, INT-001]
+  - impacts: [TASK-001, TASK-005]
+- **Status:** accepted
+- **Decided by:** user

@@ -38,12 +38,23 @@ workflow:
     - activity: plan
       completed_at: "2026-12-10T13:35:51Z"
       notes: "Sprint 1 planned — 3 pts (TASK-010, TASK-001); OQ-005/OQ-006 resolved (DEC-002, DEC-003)"
-  active: reqs                             # Current activity name or null if sprint complete
-  pending: [design, preview, tests, produce, review, deliver]
-  skipped: []                              # list of {activity, reason}
+    - activity: reqs
+      completed_at: "2026-12-10T13:51:40Z"
+      notes: "5 REQs approved (REQ-001/002/101/102/103); requirements-analyst pass applied (RVW-001..007, incl. new REQ-103)"
+    - activity: design
+      completed_at: "2026-12-10T14:20:53Z"
+      notes: "Design approved (DES-001…004 ↔ DEC-005…008); security pass 0H/3M/3L — MEDIUMs applied as amendments; OQ-009 carried to sprint 3"
+    - activity: tests
+      completed_at: "2026-12-10T14:33:50Z"
+      notes: "Test strategy — 14 TSTs (8 unit / 3 integration / 3 policy); pyramid = spec §6.1 web row with no-UI deviation (Inform); ATDD for TASK-001; setup deferred to TASK-010; pending normalized at closure (workflow_health advise)"
+  active: produce                          # Current activity name or null if sprint complete
+  pending: [review, deliver]
+  skipped:                                 # list of {activity, reason}
+    - activity: preview
+      reason: "No UI surface this sprint — placeholder shell only (REQ-001 AC2); preview returns with the timeline/UI sprint (user decision 2026-12-10)"
 
 coherence:
-  last_evaluated: "2026-12-10T13:35:51Z"
+  last_evaluated: "2026-12-10T14:33:50Z"
   scope_changes: []
   alerts: []
 
@@ -53,4 +64,4 @@ risks:
     mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
 
 created: "2026-12-10T13:35:51Z"
-updated: "2026-12-10T13:35:51Z"
+updated: "2026-12-10T14:33:50Z"
