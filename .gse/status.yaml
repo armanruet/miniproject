@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 0.0                           # Composite score 0-10
+  score: 6.8                           # Composite score 0-10
   dimensions:
-    requirements_coverage: 0           # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 0                  # 0-10: % of tests passing
-    design_debt: 0                     # 0-10: inverse of known shortcuts
-    review_findings: 0                 # 0-10: ratio of resolved findings
-    complexity_budget: 0               # 0-10: budget consumption ratio
-    traceability: 0                    # 0-10: % of artefacts with traces
-    git_hygiene: 0                     # 0-10: branch health
-    ai_integrity: 0                    # 0-10: unverified assertions, engagement
-  last_computed: ""                    # ISO 8601 timestamp
+    requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
+    test_pass_rate: 10                 # 0-10: % of tests passing
+    design_debt: 6.0                   # 0-10: inverse of known shortcuts
+    review_findings: 1.4               # 0-10: ratio of resolved findings
+    complexity_budget: 0.0             # 0-10: budget consumption ratio
+    traceability: 10                   # 0-10: % of artefacts with traces
+    git_hygiene: 9.1                   # 0-10: branch health
+    ai_integrity: 7.9                  # 0-10: unverified assertions, engagement
+  last_computed: "2026-12-10T15:18:20Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 8             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 0             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 0                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-10T15:05:57.371225Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-10T15:21:49.647477Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -714,9 +714,101 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:05:56Z"
     sprint: 1
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:review"
+    observation: "skip — no drift signals; observed behavior matches the declared profile (advanced / supervised / balanced / normal verbosity). The REVIEW closure added no calibration surface: the review ran isolated, and its closure actions (22 merged findings accepted → both tasks to fixing; fix inserted) followed the canonical contract. Supervised involvement held through PRODUCE earlier (all technical Gates escalated and answered). Watch item unchanged for COMPOUND Axe 3: sprint-1 preamble cap closed at 3/3 (LRN-003 quick; 2× not-now) — across sprints 0–1: 3× quick / 3× not-now, all deliberate per-topic choices, not drift. profile_drift_signals remains empty — nothing accumulates toward the 3-signal debounce."
+    evidence:
+      - "status.yaml profile_drift_signals: {} — empty"
+      - "decisions.md DEC-001…008 — all Gate-tier, all decided_by: user; no deferral pattern ('you decide' absent)"
+      - "status.yaml learning_preambles: sprint-1 offers 3/3 cap (1 quick → LRN-003; 2 not-now)"
+      - "plan.yaml review closure: 4 MEDIUM → fix inserted (canonical post-REVIEW mutation, no contested calibration surface)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:review"
+    observation: "skip — no multi-sprint trend yet (sprint 1 is the first; detection needs ≥2–3 completed sprints), but the sprint-1 velocity picture is complete and on-track: budget 3/3 consumed at PRODUCE close; REVIEW closed ≈12.4 min later (15:05:56Z → 15:18:20Z) over two branches and seven agents; only FIX + DELIVER remain, both inside sprint scope. The conditional fix insertion adds no points (P10 counts review+fix effort in the original measure) — coherence.scope_changes records it with trigger: review, not scope drift. No velocity_risk: both tasks produced, evidence green, sprint on track to complete. The 23-pt pool at the 3-pt cadence remains recorded as a deadline risk in plan.yaml.risks (surfaced at PLAN closure; mitigation = mini-sprint slices + partial delivery) — no re-advice."
+    evidence:
+      - "plan.yaml: budget total 3 / consumed 3 / remaining 0; review completed_at 15:18:20Z; workflow active: fix / pending: [deliver]"
+      - "plan.yaml.coherence.scope_changes: '4 MEDIUM + 18 LOW findings → fix inserted' (trigger: review) — canonical, not drift"
+      - "backlog.yaml: TASK-010 + TASK-001 status: fixing, test_evidence pass (TCP-001 100%; TCP-002 100% / coverage 100%)"
+      - "plan.yaml.risks: 3-pt cadence vs 23-pt pool — already surfaced at PLAN; sessions_without_progress: 0"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:review"
+    observation: "skip — sequence canonical and unbroken (collect → assess → plan → reqs → design → preview-skipped → tests → produce → review). The post-REVIEW mutation was applied exactly per contract: 4 MEDIUM findings → fix inserted at the head of workflow.pending (active: fix / pending: [deliver]); both tasks transitioned review → fixing per the TASK state machine (findings exist → fixing, not reviewed). REVIEW ran its full shape — six perspectives + devil's advocate as isolated read-only sub-agents, merged/deduped to 22 findings, resolution plan + health impact + guardrail alerts present, orchestrator-alone write of review.md per the parallel-isolated protocol. One runtime incident, disclosed and compensated: the DA pass was step-budget-truncated at its final verification sweep — review.md documents the truncation, and the unfinished items were independently covered (ESLint rule sources read; ATDD freeze verified + suite re-run; npm audit re-run live at 0 vulnerabilities). Watch item: if DA truncation recurs in later sprints, consider scoping the pass budget (methodology-feedback candidate for COMPOUND Axe 2, not a user action). Evidence placement is canonical: campaign reports + tests/evidence live on integration (TASK-010) and the scenarios branch (TASK-001), pending the DELIVER merge to main."
+    evidence:
+      - "plan.yaml workflow: completed … produce, review; active: fix; pending: [deliver]; skipped: [preview — reasoned]"
+      - "review.md: status reviewed; 22 findings merged (0/0/4/18); resolution plan, health impact, guardrail alerts complete; DA truncation disclosed with compensation note"
+      - "backlog.yaml: TASK-010 / TASK-001 status: fixing — state-machine transition for findings-present"
+      - "git: test-reports + tests/evidence on gse/sprint-01/integration and gse/sprint-01/feat/scenarios; main tree holds record-only closure commits (deliverable merge at DELIVER)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:review"
+    observation: "skip — no cross-sprint trend possible (first sprint; needs ≥3 sprints of history), but this is the review-quality data point the ledger was waiting for, and it lands healthy with one clear theme: 0 CRITICAL / 0 HIGH / 4 MEDIUM / 18 LOW (RVW-014…035). All four MEDIUMs sit on one theme — the static-guard layer thinner than declared: missing import-scan + load-order spec legs (RVW-014, 5-perspective convergence), network-guard lint evasions (RVW-015), core-boundary bypasses (RVW-016), tautological stable-order test (RVW-017). Test evidence held under adversarial scrutiny: ATDD freeze verified (2072d3d..0d10e33 touched no acceptance spec), TST-004 load-bearing in all three regression directions, coverage reproduced at 100%, npm audit 0 live. No hallucinated libraries; no complaisance failures beyond the preview-skip visibility item. Health: review_findings 1.4 is the single drag on the 6.8 overall (22 unresolved) — expected to lift as FIX resolves the 4 MEDIUMs; review_findings_open = 4 (MEDIUMs) with 18 LOWs routed as optional polish. Sprint ledger: REQS 0H/1M/6L applied · DESIGN 0H/3M/3L applied · TESTS 0 findings · PRODUCE evidence clean · REVIEW 0H/4M/18L open → FIX next. Cross-sprint pattern to watch: zero HIGH across five artefact closures, recurring verification-depth theme on static guards (COMPOUND Axe 2 input)."
+    evidence:
+      - "review.md summary: 0 CRITICAL / 0 HIGH / 4 MEDIUM / 18 LOW; convergence note (RVW-014 found by five independent perspectives)"
+      - "review.md resolution plan: RVW-014…017 (MEDIUM) → sprint-1 FIX; RVW-026/031 → COMPOUND consolidation"
+      - "review.md notes: ATDD freeze verified; coverage reproduced 100%; npm audit 0 live; TST-004 load-bearing"
+      - "status.yaml health: review_findings 1.4; overall 6.8; review_findings_open = 4"
+      - "prior ledger data points: REQS 0H/1M/6L; DESIGN 0H/3M/3L; TESTS 0 findings"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:review"
+    observation: "skip — P16 owns this signal and its path is live: consecutive_acceptances is at 8 (advanced-band threshold, reached at PRODUCE closure) and the P16 pushback checkpoint is being presented at this REVIEW closure — the coach does not duplicate. Composition (per the DA 3f assessment): substantive-until-threshold — genuine user decisions (DEC-002…008, security triage, all four OQ resolutions) followed by an acceptance-dense final cluster (squash = config default, ATDD Continue, 12+10 inform-tier batches, review-closure acceptances). pushback_dismissed 0. Watch: the user's response to the P16 checkpoint at this closure (accept / discuss / dismiss) is the next engagement signal; the coach records the outcome and re-raises only if P16's path goes quiet while the pattern persists."
+    evidence:
+      - "status.yaml: consecutive_acceptances 8 (advanced-band threshold = 8); pushback_dismissed 0"
+      - "review.md 3f: 'substantive-until-threshold, then acceptance-dense'"
+      - "decisions.md DEC-002…008 + security triage + OQ resolutions — substantive streak composition"
+      - "orchestrator context: P16 pushback checkpoint presented at this closure"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:review"
+    observation: "skip — no methodology-deviation DECs (DEC-001…008 remain scope-shaping / architectural / behavioral) and no new skipped or bypassed activities at REVIEW: all six perspectives + devil's advocate ran; the DA step-budget truncation is a runtime incident (recorded under workflow_health), not a deviation. The single workflow skip remains `preview` (reasoned at DESIGN closure, plan.yaml.workflow.skipped) — RVW-035 [LOW] flags its missing DEC-journal entry and is routed to FIX/COMPOUND ('DEC entry or accept — user call'); tracked, not a new deviation. The conditional fix insertion and review → fixing transitions are canonical state-machine steps, not deviations."
+    evidence:
+      - "decisions.md: no Type: methodology-deviation entries"
+      - "plan.yaml workflow.skipped: [preview — 'No UI surface this sprint…'] — single reasoned skip"
+      - "review.md RVW-035 + resolution plan: 'DEC entry or accept (user call)' — open, tracked"
+      - "plan.yaml workflow.completed: review with full perspective set (six + DA)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:review"
+    observation: "skip — no sustainability concern: first project day, single continuous same-day session (first state writes 13:03:35Z → review close 15:18:20Z, ≈2h15) across 8 activity closures (collect → review, preview skipped) plus one clean pause/resume (13:41Z / 13:44Z); REVIEW itself was a compact ≈12-min orchestration over isolated sub-agents. Sprint 1 totals 3 pts, deliberately below spec §8 foundation guidance (15) per DEC-003 (course mini-sprint cadence, user Gate decision) — not over-run. sessions_without_progress 0; no long absence; no cadence drift from profile. No advice would add signal."
+    evidence:
+      - "timestamps: backlog created 13:03:35Z → review completed_at 15:18:20Z (≈2h15); pause/resume 13:41Z / 13:44Z"
+      - "plan.yaml budget 3 pts; DEC-003 — mini-sprints at ~3 pts (user-chosen)"
+      - "status.yaml sessions_without_progress: 0; no long-absence signal"
+      - "produce → review gap: 15:05:56Z → 15:18:20Z ≈ 12.4 min"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:18:20Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:produce"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:05:56Z"            # ISO 8601 timestamp
+last_activity: "/gse:review"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T15:18:20Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -738,13 +830,17 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T15:05:56Z"
     sprint: 1
     notes: "2/2 tasks produced — TASK-010 scaffold (TCP-001), TASK-001 scenarios (TCP-002, coverage 100%); both at review; budget 3/3; scaffold squash-merged to integration; inform-tier batches 12+10 accepted; P16 counter stamped to 8 (threshold)"
+  - activity: review
+    completed_at: "2026-12-10T15:18:20Z"
+    sprint: 1
+    notes: "6 perspectives + DA (isolated); 22 findings (0H/4M/18L, RVW-014..035); both tasks → fixing; health 6.8 (review_findings 1.4); fix inserted; DA truncation disclosed"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot: {TASK-001: planned, TASK-002: open, TASK-003: open, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: planned}   # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 4
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

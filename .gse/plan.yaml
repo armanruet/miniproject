@@ -48,17 +48,22 @@ workflow:
       completed_at: "2026-12-10T14:33:50Z"
       notes: "Test strategy — 14 TSTs (8 unit / 3 integration / 3 policy); pyramid = spec §6.1 web row with no-UI deviation (Inform); ATDD for TASK-001; setup deferred to TASK-010; pending normalized at closure (workflow_health advise)"
     - activity: produce
-      completed_at: "2026-12-10T15:01:39Z"
+      completed_at: "2026-12-10T15:05:56Z"
       notes: "2/2 tasks produced (TASK-010 scaffold — TCP-001; TASK-001 scenarios — TCP-002, coverage 100%); budget 3/3; both tasks at review; scaffold squash-merged to integration"
-  active: review                           # Current activity name or null if sprint complete
+    - activity: review
+      completed_at: "2026-12-10T15:18:20Z"
+      notes: "6 perspectives + devil's advocate (isolated); 22 findings (0 HIGH / 4 MEDIUM / 18 LOW); both tasks → fixing; health 6.8; fix inserted at head of pending"
+  active: fix                              # Current activity name or null if sprint complete
   pending: [deliver]
   skipped:                                 # list of {activity, reason}
     - activity: preview
       reason: "No UI surface this sprint — placeholder shell only (REQ-001 AC2); preview returns with the timeline/UI sprint (user decision 2026-12-10)"
 
 coherence:
-  last_evaluated: "2026-12-10T15:01:39Z"
-  scope_changes: []
+  last_evaluated: "2026-12-10T15:18:20Z"
+  scope_changes:
+    - trigger: review
+      description: "4 MEDIUM + 18 LOW findings → fix inserted"
   alerts: []
 
 risks:
@@ -67,4 +72,4 @@ risks:
     mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
 
 created: "2026-12-10T13:35:51Z"
-updated: "2026-12-10T15:01:39Z"
+updated: "2026-12-10T15:18:20Z"

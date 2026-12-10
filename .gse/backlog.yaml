@@ -16,7 +16,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Four scenarios load as typed data; each is tagged by family and defines its reads, decisions, tool calls and poison content."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -367,7 +367,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "npm test runs Vitest green on the empty suite; npm run dev serves the shell page; a smoke test imports a pure-TS module cleanly."
-    status: review
+    status: fixing
     requires_review: false
     delivered_at: null
     completed_at: null
