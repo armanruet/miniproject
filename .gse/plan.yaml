@@ -7,7 +7,7 @@ version: 1
 id: "PLN-001"                              # PLN-NNN — artefact ID for traceability
 sprint: 1                                  # Sprint number (integer, 1+)
 mode: full                                 # full | lightweight (micro has no plan.yaml)
-status: active                             # active | completed | abandoned
+status: completed                          # active | completed | abandoned
 goal: "Sprint 1 — Foundation: runnable toolchain + scenario library"
 
 tasks:
@@ -56,14 +56,17 @@ workflow:
     - activity: fix
       completed_at: "2026-12-10T15:28:05Z"
       notes: "4 MEDIUMs fixed (RVW-014..017) — lint guards (dynamic imports/globalThis/barrels), import-scan + load-order specs, order pin; ff-merged to features (20abe47, 5225f8d); suites re-verified green; 18 LOWs remain (optional, 2 → COMPOUND)"
-  active: deliver                          # Current activity name or null if sprint complete
+    - activity: deliver
+      completed_at: "2026-12-10T15:32:55Z"
+      notes: "v0.1.0 delivered — main @ 022f144; conflict (eslint.config.js add/add) resolved to the fixed config; branches + worktrees cleaned (5 backup tags); release notes + plan summary written; health 7.5"
+  active: null                             # Current activity name or null if sprint complete
   pending: []
   skipped:                                 # list of {activity, reason}
     - activity: preview
       reason: "No UI surface this sprint — placeholder shell only (REQ-001 AC2); preview returns with the timeline/UI sprint (user decision 2026-12-10)"
 
 coherence:
-  last_evaluated: "2026-12-10T15:28:05Z"
+  last_evaluated: "2026-12-10T15:32:55Z"
   scope_changes:
     - trigger: review
       description: "4 MEDIUM + 18 LOW findings → fix inserted"
@@ -75,4 +78,4 @@ risks:
     mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
 
 created: "2026-12-10T13:35:51Z"
-updated: "2026-12-10T15:28:05Z"
+updated: "2026-12-10T15:32:55Z"

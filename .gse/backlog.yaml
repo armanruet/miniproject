@@ -16,18 +16,18 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Four scenarios load as typed data; each is tagged by family and defines its reads, decisions, tool calls and poison content."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-10T15:32:55Z"
     completed_at: "2026-12-10T15:28:05Z"
     review_findings_fixed: 1
     origin: user
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-01/feat/scenarios"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-01-feat-scenarios"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "4e86f31b4fca2dcc2f35f19b1b4b648ae7eccdbb"
       uncommitted_changes: 0
     github_issue: null
@@ -368,18 +368,18 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "npm test runs Vitest green on the empty suite; npm run dev serves the shell page; a smoke test imports a pure-TS module cleanly."
-    status: done
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-10T15:32:55Z"
     completed_at: "2026-12-10T15:28:05Z"
     review_findings_fixed: 3
     origin: plan
     origin_ref: "GAP-01"
     git:
       branch: "gse/sprint-01/feat/scaffold"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-01-feat-scaffold"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "061c8ce11e1b2f75c42b73d8b057adec49cd9cb7"
       uncommitted_changes: 0
     github_issue: null
