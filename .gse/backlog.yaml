@@ -355,3 +355,42 @@ items:
       summary: null
     created: "2026-12-10T13:03:35Z"
     updated: "2026-12-10T13:03:35Z"
+
+  - id: TASK-010
+    title: "Project scaffold — Vite + TypeScript + Vitest wiring, app entry shell"
+    description: "Initialize the toolchain: Vite + strict TypeScript config, Vitest wired for pure-TS logic modules, npm scripts (dev/build/test), minimal app entry (index.html + main.ts shell). Closes GAP-01 from the /gse:assess gap analysis (2026-12-10) — without it no other code task can start."
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [INT-001]
+    acceptance_criteria: "npm test runs Vitest green on the empty suite; npm run dev serves the shell page; a smoke test imports a pure-TS module cleanly."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "GAP-01"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T13:23:30Z"
+    updated: "2026-12-10T13:23:30Z"

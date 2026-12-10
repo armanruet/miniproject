@@ -63,6 +63,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: quick
     lrn_ref: "LRN-001"
     timestamp: "2026-12-10T13:16:20Z"
+  - topic: "Coverage & gap analysis — how ASSESS grades each INT-001 clause covered/partial/uncovered, and why gaps become pool candidates rather than sprint commitments"
+    offered_at: "2026-12-10T13:28:24Z"
+    sprint: 0
+    response: quick
+    lrn_ref: "LRN-002"
+    timestamp: "2026-12-10T13:28:24Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -212,9 +218,72 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:16:20Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:assess"
+    observation: "skip — no drift signals (profile_drift_signals empty; profile created 2026-12-10; 2 acceptances below the debounce threshold)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:assess"
+    observation: "skip — no sprint history (sprint 0; no plan.yaml, no budget consumed). Forward note: pool now 10 must-items / 23 pts vs budget_per_sprint 10 → expect 2–3 sprints"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:assess"
+    observation: "skip — no workflow sequences executed (no plan.yaml; first LC01 activities are pre-workflow)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:assess"
+    observation: "skip — no quality history (0 sprint dirs, no reviews/tests/archives; health dims 0 by design pre-sprint)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:assess"
+    observation: "skip — consecutive_acceptances 2, far below the advanced/expert band (8); no gate_sequence_end trigger"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:assess"
+    observation: "skip — no deviations (no methodology-deviation DECs, no skip events; GAP-01 → TASK-010 is the standard assess→pool path)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:assess"
+    observation: "skip — no baseline (first day; 3 activity closures same day = healthy cadence; no point totals)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:28:24Z"
+    sprint: 0
+    summarized: false
 
-last_activity: "/gse:collect"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:16:20Z"            # ISO 8601 timestamp
+last_activity: "/gse:assess"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:28:24Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -224,6 +293,10 @@ activity_history:                       # list of { activity, completed_at, spri
     completed_at: "2026-12-10T13:16:20Z"
     sprint: 0
     notes: "Internal inventory — greenfield; INT-001 + 6 state files; no sprint dirs / learning notes / external sources / dependencies; git clean, 1 commit unpushed"
+  - activity: "/gse:assess"
+    completed_at: "2026-12-10T13:28:24Z"
+    sprint: 0
+    notes: "Gap analysis — 9 goals: 8 partial (planned in pool), 1 uncovered (GAP-01 scaffold) → TASK-010 seeded; 6 OQs routed REQS/DESIGN/PLAN; 0 external sources"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
