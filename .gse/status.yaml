@@ -7,8 +7,8 @@ current_sprint: 1                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                  # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: true                   # true between /gse:pause and /gse:resume
+pause_checkpoint: "checkpoint-2026-12-10-1441.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -75,6 +75,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: not-now
     lrn_ref: null
     timestamp: "2026-12-10T13:34:05Z"
+  - topic: "Testable acceptance criteria — how /gse:reqs writes each criterion as a Given/When/Then contract with pinned, observable outcomes (the requirement as its future Vitest spec)"
+    offered_at: "2026-12-10T13:40:39Z"
+    sprint: 1
+    response: not-now
+    lrn_ref: null
+    timestamp: "2026-12-10T13:40:39Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).

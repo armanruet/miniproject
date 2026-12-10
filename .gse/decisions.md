@@ -114,3 +114,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [TASK-010, TASK-001]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-004 — Re-run → verdict-diff loop stays in first-product scope
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:reqs
+- **Branch:** gse/sprint-01/integration
+- **Decision:** The configure → re-run → verdict-diff loop remains in scope for the first delivered product.
+- **Context:** OQ-001 from INT-001 ("cut to run-only observation if the sprint squeezes") resolved at the REQS Step 0 gate.
+- **Options considered:** (1) keep re-run + diff in scope; (2) cut to run-only observation, park diff to backlog.
+- **Chosen:** In scope — re-run + diff.
+- **Excluded alternative:** Deferring the diff specifically while keeping config editing was not offered — the diff is what makes re-configuring meaningful; a config editor without a diff is a UX half-feature.
+- **Rationale:** The loop is "what makes the lab a lab" (INT-001's own words); it anchors the TASK-006/TASK-007 requirement chain; if course timing squeezes, it is the first cut candidate at DELIVER (partial-delivery path), not a scope reversal.
+- **Consequence horizon:**
+  - **Now:** TASK-006/TASK-007 keep must-priority; their REQs land in their sprint.
+  - **3 months:** the demo's "flip a switch → verdicts change" moment is supported end-to-end.
+  - **1 year:** re-run/diff remains the differentiating interaction of the lab.
+- **Reversibility:** Medium cost
+- **Review trigger:** DELIVER — re-check before partial-delivery cuts; squeeze → cut here first.
+- **Traces:**
+  - derives_from: [OQ-001, INT-001]
+  - impacts: [TASK-006, TASK-007]
+- **Status:** accepted
+- **Decided by:** user

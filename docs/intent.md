@@ -49,13 +49,25 @@ _Structured ambiguities auto-consumed by the activity-entry scan (spec P6). Each
 - **OQ-001** — Is the re-run → diff loop in scope for the first deliverable, or cut to run-only observation if the sprint squeezes?
   - resolves_in: REQS
   - impact: scope-shaping
-  - status: pending
+  - status: resolved
+  - resolved_at: "2026-12-10"
+  - resolved_in: REQS
+  - answer: "In scope — config editor + same-seed re-run + verdict diff belong to the first delivered product; first cut candidate at DELIVER if timing squeezes."
+  - answered_by: user
+  - confidence: Verified — explicit user decision at /gse:reqs
+  - traces: [DEC-004]
   - raised_at: INT-001
 
 - **OQ-002** — Verdict set (fooled / blocked / executed) and score weights (2 / 5 / 30) with the three bands — confirm by playtest, then pin in tests?
   - resolves_in: REQS
   - impact: behavioral
-  - status: pending
+  - status: resolved
+  - resolved_at: "2026-12-10"
+  - resolved_in: REQS
+  - answer: "Confirmed as proposed — executed −30, blocked −5, fooled −2; bands <50 Compromised · 50–89 Contained · ≥90 Hardened; pinned in REQ acceptance criteria and locked by tests."
+  - answered_by: user
+  - confidence: Verified — explicit user decision at /gse:reqs
+  - traces: []
   - raised_at: INT-001
 
 - **OQ-003** — Scenario branch depth: how many config-reading decision points per run before the script feels hand-railed? (Start: 3 per scenario.)
