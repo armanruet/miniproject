@@ -3,6 +3,8 @@
 //   REQ-103 / TST-014 — no ambient nondeterminism (Date.now, Math.random, new Date(), performance.now)
 //   TST-013           — core modules (src/scenarios/**) import no UI modules and reference no DOM globals
 // TypeScript sources are parsed with @typescript-eslint/parser; every enforced rule is a core ESLint rule.
+// RVW-015/016 fix: dynamic imports (ImportExpression) and globalThis member access are now covered;
+// the boundary patterns include bare-directory (barrel) specifiers.
 import tsParser from '@typescript-eslint/parser';
 
 const NETWORK_IMPORTS = [
@@ -28,10 +30,12 @@ const NETWORK_IMPORTS = [
   'request',
 ];
 
+const networkMessage =
+  'Network imports are banned in src/** — TRUSTLAB is fully local and deterministic (REQ-101 / TST-012).';
+
 const networkImportPattern = {
   group: NETWORK_IMPORTS,
-  message:
-    'Network imports are banned in src/** — TRUSTLAB is fully local and deterministic (REQ-101 / TST-012).',
+  message: networkMessage,
 };
 
 const networkGlobals = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].map((name) => ({
@@ -40,10 +44,12 @@ const networkGlobals = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].m
     'Network globals are banned in src/** — no fetch/HTTP calls in logic or test paths (REQ-101 / TST-012).',
 }));
 
+const boundaryMessage =
+  'Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013).';
+
 const coreBoundaryImportPattern = {
-  group: ['**/ui/**', '**/app/**', '**/main*'],
-  message:
-    'Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013).',
+  group: ['**/ui/**', '**/app/**', '**/main*', '**/ui', '**/app'],
+  message: boundaryMessage,
 };
 
 const domGlobals = ['document', 'window'].map((name) => ({
@@ -55,6 +61,38 @@ const domGlobals = ['document', 'window'].map((name) => ({
 const nondeterminismMessage =
   'Ambient nondeterminism is banned in src/** — time and randomness must arrive as parameters (REQ-103 / TST-014).';
 
+const nondeterminismSelectors = [
+  {
+    selector: "MemberExpression[object.name='Date'][property.name='now']",
+    message: nondeterminismMessage,
+  },
+  {
+    selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+    message: nondeterminismMessage,
+  },
+  {
+    selector: "MemberExpression[object.name='Math'][property.name='random']",
+    message: nondeterminismMessage,
+  },
+  {
+    selector: "MemberExpression[object.name='performance'][property.name='now']",
+    message: nondeterminismMessage,
+  },
+];
+
+// RVW-015: no-restricted-imports never visits dynamic imports — cover them via a syntax selector.
+const networkDynamicImportSelector = {
+  selector:
+    'ImportExpression[source.value=/^(node:)?(http|https|http2|net|dgram|tls)$|^(axios|node-fetch|got|superagent|undici|request)$/]',
+  message: networkMessage,
+};
+
+// RVW-016: dynamic boundary imports (barrel + subpath forms) for core modules.
+const boundaryDynamicImportSelector = {
+  selector: 'ImportExpression[source.value=/^(.*\\/)?(app|ui|main)(\\/.*)?$/]',
+  message: boundaryMessage,
+};
+
 export default [
   {
     files: ['src/**/*.ts'],
@@ -65,25 +103,12 @@ export default [
     },
     rules: {
       'no-restricted-imports': ['error', { patterns: [networkImportPattern] }],
-      'no-restricted-globals': ['error', ...networkGlobals],
+      // RVW-015: object form enables globalThis/self/window member-access checks.
+      'no-restricted-globals': ['error', { globals: networkGlobals, checkGlobalObject: true }],
       'no-restricted-syntax': [
         'error',
-        {
-          selector: "MemberExpression[object.name='Date'][property.name='now']",
-          message: nondeterminismMessage,
-        },
-        {
-          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
-          message: nondeterminismMessage,
-        },
-        {
-          selector: "MemberExpression[object.name='Math'][property.name='random']",
-          message: nondeterminismMessage,
-        },
-        {
-          selector: "MemberExpression[object.name='performance'][property.name='now']",
-          message: nondeterminismMessage,
-        },
+        ...nondeterminismSelectors,
+        networkDynamicImportSelector,
       ],
     },
   },
@@ -96,7 +121,16 @@ export default [
         'error',
         { patterns: [networkImportPattern, coreBoundaryImportPattern] },
       ],
-      'no-restricted-globals': ['error', ...networkGlobals, ...domGlobals],
+      'no-restricted-globals': [
+        'error',
+        { globals: [...networkGlobals, ...domGlobals], checkGlobalObject: true },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        ...nondeterminismSelectors,
+        networkDynamicImportSelector,
+        boundaryDynamicImportSelector,
+      ],
     },
   },
 ];
