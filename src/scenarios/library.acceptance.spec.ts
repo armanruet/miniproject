@@ -33,10 +33,10 @@ describe('TST-002 — scenario library exposes exactly four scenarios with pinne
     }
   });
 
-  it('keeps a stable order across repeated imports', async () => {
-    const firstOrder = SCENARIOS.map((scenario) => scenario.id);
-    const reimported = await import('./index');
-    expect(reimported.SCENARIOS.map((scenario) => scenario.id)).toEqual(firstOrder);
+  it('exposes the scenarios in the pinned order (RVW-017 — order pin)', () => {
+    expect(SCENARIOS.map((scenario) => scenario.id)).toEqual(
+      PINNED_FAMILIES.map(([id]) => id),
+    );
   });
 
   it('resolves every scenario via scenarioById (total lookup — design interface)', () => {
