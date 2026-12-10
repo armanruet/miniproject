@@ -23,8 +23,8 @@ tasks:
 
 budget:
   total: 3                                 # sum of selected task complexity (config complexity.budget_per_sprint: 3)
-  consumed: 0                              # sum of completed task complexity
-  remaining: 3                             # total - consumed
+  consumed: 1                              # sum of completed task complexity (TASK-010 produced 2026-12-10)
+  remaining: 2                             # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -64,4 +64,4 @@ risks:
     mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
 
 created: "2026-12-10T13:35:51Z"
-updated: "2026-12-10T14:33:50Z"
+updated: "2026-12-10T14:43:10Z"

@@ -367,7 +367,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "npm test runs Vitest green on the empty suite; npm run dev serves the shell page; a smoke test imports a pure-TS module cleanly."
-    status: planned
+    status: review
     requires_review: false
     delivered_at: null
     completed_at: null
@@ -375,10 +375,10 @@ items:
     origin_ref: "GAP-01"
     git:
       branch: "gse/sprint-01/feat/scaffold"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-feat-scaffold"
+      worktree_status: active
+      last_commit: "061c8ce11e1b2f75c42b73d8b057adec49cd9cb7"
       uncommitted_changes: 0
     github_issue: null
     question: null
@@ -386,11 +386,11 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
+      status: pass
+      campaign_ref: "TCP-001"
+      timestamp: "2026-12-10T14:43:10Z"
+      pass_rate: 100
       code_coverage: null
-      summary: null
+      summary: "TCP-001 — 2/2 specs (TST-001) pass; TST-009/010/011 smoke checks pass; TST-012/013/014 policy probes 10/10; tsc + build green; coverage n/a (no executable statements in the test path yet)"
     created: "2026-12-10T13:23:30Z"
-    updated: "2026-12-10T13:35:51Z"
+    updated: "2026-12-10T14:43:10Z"
