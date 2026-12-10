@@ -21,11 +21,11 @@ Reviewed branches: `gse/sprint-01/feat/scaffold` @ `061c8ce` (diff 20 files, +30
 |----------|-------|----------|-----------|
 | CRITICAL | 0 | 0 | 0 |
 | HIGH | 0 | 0 | 0 |
-| MEDIUM | 4 | 0 | 4 |
+| MEDIUM | 4 | 4 | 0 |
 | LOW | 18 | 0 | 18 |
-| **Total** | **22** | **0** | **22** |
+| **Total** | **22** | **4** | **18** |
 
-**Perspective convergence (deduped at merge):** the missing "import-scan spec" was independently found by five perspectives (2a, 2b, 2c, 2d, 2e); the tautological order test by two (2a, 2e); shallow immutability by two (2a, 2d); the implicit Decision→ToolCall link by two (2a, 2d); the version typo by two (2a, 2b); AC3's naming clause by two (2c, 3). No HIGH/CRITICAL findings. TST-004 verified genuinely load-bearing (fails in all three regression directions); ATDD freeze verified (`2072d3d..0d10e33` touched no acceptance spec); coverage reproduced at 100%.
+**Perspective convergence (deduped at merge):** the missing "import-scan spec" was independently found by five perspectives (2a, 2b, 2c, 2d, 2e); the tautological order test by two (2a, 2e); shallow immutability by two (2a, 2d); the implicit Decision→ToolCall link by two (2a, 2d); the version typo by two (2a, 2b); AC3's naming clause by two (2c, 3). No HIGH/CRITICAL findings. TST-004 verified genuinely load-bearing (fails in all three regression directions); ATDD freeze verified (`2072d3d..0d10e33` touched no acceptance spec); coverage reproduced at 100%. **FIX pass (RVW-014…017): all four MEDIUMs fixed — see Resolution Plan.**
 
 ## Requirements Findings
 
@@ -69,7 +69,7 @@ Reviewed branches: `gse/sprint-01/feat/scaffold` @ `061c8ce` (diff 20 files, +30
 - **Location:** `gse/sprint-01/feat/scaffold` — `eslint.config.js` (boundary group + restricted-imports)
 - **Detail:** probes against the delivered config: `import '../app'` and `import '../ui'` (barrel form) → no error (`**/app/**` matches only inside the directory); `void import('../app/main')` / `import('../main')` (dynamic) → no error (`no-restricted-imports` does not evaluate `ImportExpression`). The probe battery covered subpath forms only, so TST-013 is recorded fully verified — false confidence. Sprint 2's idiomatic `import '../app'` is exactly the evading form.
 - **Suggestion:** add bare-directory variants (`'**/app'`, `'**/ui'`) + an `ImportExpression` selector; extend the probe battery. (Fix feasibility verified in-memory by 2d.)
-- **task:** TASK-010 · **confidence:** Verified · **status:** open
+- **task:** TASK-010 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 20abe47
 
 ### RVW-019 [LOW] — "Immutability by default" stops at the array: nested data and `scenarioById` return are mutable
 
@@ -111,7 +111,7 @@ Reviewed branches: `gse/sprint-01/feat/scaffold` @ `061c8ce` (diff 20 files, +30
 - **Location:** both branches — absent from `src/**`/`tests/**`; declarations in `test-strategy.md` (TST-012 Tool, TST-014) and `reqs.md` (REQ-101/REQ-103 Measurement)
 - **Detail:** both legs were specified as part of the pinned measurements, are absent, and no DEC or campaign note records the drop — the campaigns record the TSTs as fully ✅. The scan spec is precisely the instrument that would backstop RVW-015/016's lint evasions; `npm test` currently contains no REQ-101/103 self-defense at all.
 - **Suggestion:** deliver the two small specs (import scan over `src/**` incl. dynamic imports; module init-order assertion) before DELIVER, or record the re-scope explicitly so DELIVER's coverage gate reads what actually shipped.
-- **task:** TASK-010 · **confidence:** Verified · **status:** open
+- **task:** TASK-010 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 20abe47 (import-scan, `src/policy-guards.spec.ts`) · 5225f8d (load-order, `src/scenarios/load-order.spec.ts`)
 
 ### RVW-017 [MEDIUM] — Tautological assertion: "stable order" test can never fail, and the actual order is unpinned
 
@@ -119,7 +119,7 @@ Reviewed branches: `gse/sprint-01/feat/scaffold` @ `061c8ce` (diff 20 files, +30
 - **Location:** `gse/sprint-01/feat/scenarios` — `src/scenarios/library.acceptance.spec.ts` (stable-order test)
 - **Detail:** the dynamic re-import returns the ESM-cached namespace — the identical `SCENARIOS` array — so the assertion compares the array to itself and cannot fail. No test pins the actual order, so a silent reorder (product-visible to the sprint-2 simulator/picker) passes the whole suite.
 - **Suggestion:** pin the exact order (`expect(SCENARIOS.map(s => s.id)).toEqual([...])`) and/or make the re-import real via `vi.resetModules()`.
-- **task:** TASK-001 · **confidence:** Verified · **status:** open
+- **task:** TASK-001 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 5225f8d
 
 ### RVW-021 [LOW] — Type/lint gates are not chained into `npm test`; "CI-equivalent gate" claim overstated
 
@@ -171,7 +171,7 @@ Reviewed branches: `gse/sprint-01/feat/scaffold` @ `061c8ce` (diff 20 files, +30
 - **Location:** `gse/sprint-01/feat/scaffold` — `eslint.config.js` (network group)
 - **Detail:** verified against the installed ESLint 10.16.0 rule sources: `no-restricted-imports` visits only import/export declarations — **dynamic `import('node:http')` and `require('http')` are never checked**; `no-restricted-globals` is configured in array form leaving `checkGlobalObject: false` — **`globalThis.fetch(...)` passes lint**. The missing import-scan spec (RVW-014) was the layer that would have caught both.
 - **Suggestion:** object-form globals config with `checkGlobalObject: true`; an `ImportExpression` selector; deliver the import-scan spec.
-- **task:** TASK-010 · **confidence:** Verified · **status:** open
+- **task:** TASK-010 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 20abe47
 
 ### RVW-018 [LOW] — Nondeterminism guard (TST-014) enumeration gaps
 
@@ -233,10 +233,10 @@ _None — no guardrail violations detected during this sprint: main-protect held
 
 | Finding ID | Severity | Resolution | Status | Sprint |
 |------------|----------|------------|--------|--------|
-| RVW-014 | MEDIUM | Deliver the import-scan + load-order specs, or record the re-scope (DEC) | open | 1 |
-| RVW-015 | MEDIUM | Fix lint config (object-form globals + ImportExpression selector) | open | 1 |
-| RVW-016 | MEDIUM | Add barrel/dynamic boundary patterns + probes | open | 1 |
-| RVW-017 | MEDIUM | Pin the exact order / real re-import in the test | open | 1 |
+| RVW-014 | MEDIUM | Import-scan spec (`src/policy-guards.spec.ts`) + load-order spec (`src/scenarios/load-order.spec.ts`) delivered | fixed (20abe47 · 5225f8d) | 1 |
+| RVW-015 | MEDIUM | Lint config fixed — object-form globals + `ImportExpression` selector | fixed (20abe47) | 1 |
+| RVW-016 | MEDIUM | Barrel + dynamic boundary patterns added; in-suite probes cover all four evasions | fixed (20abe47) | 1 |
+| RVW-017 | MEDIUM | Exact-order pin + fresh-evaluation stability spec | fixed (5225f8d) | 1 |
 | RVW-018..025, 027..030, 032..034 | LOW | Optional polish via `/gse:fix --severity LOW` | open | 1 |
 | RVW-026, RVW-031 | LOW | Route to COMPOUND consolidation (reqs links, carried layout) | open | 1 |
 | RVW-035 | LOW | DEC entry or accept (user call) | open | 1 |
@@ -257,4 +257,6 @@ _None — no guardrail violations detected during this sprint: main-protect held
 
 ## Notes
 
-_Overall assessment: a strong first sprint with an honest, dense review. Zero HIGH/CRITICAL findings; the four MEDIUMs cluster on one theme — the static-guard layer (lint + the two missing spec legs) is thinner than its declaration. The ATDD discipline, evidence quality, and traceability chains held up under five-perspective scrutiny. The devil's advocate found no hallucinated libraries, no complaisance failures beyond the preview-skip visibility item, and rated the acceptance streak mixed rather than blind. `npm audit` re-verified live at review: 0 vulnerabilities. Recommendation: FIX the four MEDIUMs (small, same-theme: one lint-config pass + one test + two small specs), then DELIVER; LOWs are optional polish, with RVW-026/031 routed to COMPOUND._
+_Overall assessment: a strong first sprint with an honest, dense review. Zero HIGH/CRITICAL findings; the four MEDIUMs clustered on one theme — the static-guard layer (lint + the two missing spec legs) was thinner than its declaration. The ATDD discipline, evidence quality, and traceability chains held up under five-perspective scrutiny. The devil's advocate found no hallucinated libraries, no complaisance failures beyond the preview-skip visibility item, and rated the acceptance streak mixed rather than blind. `npm audit` re-verified live at review: 0 vulnerabilities._
+
+_**FIX pass (RVW-014…017, 2026-12-10):** all four MEDIUMs fixed on two fix branches (`gse/sprint-01/fix/rvw-015` → `20abe47`, `gse/sprint-01/fix/rvw-017` → `5225f8d`), fast-forward-merged back into the feature branches. Root-cause evidence captured per finding (pre-fix reproductions → post-fix verification): lint probes now fire for all four evasion classes; the reorder now fails the pinned-order test. Re-verified after the fix: suites green (9/9 on the scaffold tree, 28/28 on the scenarios tree), lint/tsc/build clean. Remaining: 18 LOWs — optional polish, with RVW-026/031 routed to COMPOUND and RVW-035 a user call._

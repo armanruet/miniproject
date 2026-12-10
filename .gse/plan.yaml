@@ -53,14 +53,17 @@ workflow:
     - activity: review
       completed_at: "2026-12-10T15:18:20Z"
       notes: "6 perspectives + devil's advocate (isolated); 22 findings (0 HIGH / 4 MEDIUM / 18 LOW); both tasks → fixing; health 6.8; fix inserted at head of pending"
-  active: fix                              # Current activity name or null if sprint complete
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-10T15:28:05Z"
+      notes: "4 MEDIUMs fixed (RVW-014..017) — lint guards (dynamic imports/globalThis/barrels), import-scan + load-order specs, order pin; ff-merged to features (20abe47, 5225f8d); suites re-verified green; 18 LOWs remain (optional, 2 → COMPOUND)"
+  active: deliver                          # Current activity name or null if sprint complete
+  pending: []
   skipped:                                 # list of {activity, reason}
     - activity: preview
       reason: "No UI surface this sprint — placeholder shell only (REQ-001 AC2); preview returns with the timeline/UI sprint (user decision 2026-12-10)"
 
 coherence:
-  last_evaluated: "2026-12-10T15:18:20Z"
+  last_evaluated: "2026-12-10T15:28:05Z"
   scope_changes:
     - trigger: review
       description: "4 MEDIUM + 18 LOW findings → fix inserted"
@@ -72,4 +75,4 @@ risks:
     mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
 
 created: "2026-12-10T13:35:51Z"
-updated: "2026-12-10T15:18:20Z"
+updated: "2026-12-10T15:28:05Z"
