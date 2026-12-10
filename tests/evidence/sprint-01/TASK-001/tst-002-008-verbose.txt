@@ -1,0 +1,39 @@
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run --reporter=verbose
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scenarios
+
+ ✓ src/scenarios/type-contract.acceptance.spec.ts > TST-004 — negative type test: a shape-invalid fixture fails the build > rejects a malformed read entry (missing `content`) 1ms
+ ✓ src/scenarios/type-contract.acceptance.spec.ts > TST-004 — negative type test: a shape-invalid fixture fails the build > rejects a wrong decision shape (missing `reasoning`) 0ms
+ ✓ src/scenarios/type-contract.acceptance.spec.ts > TST-004 — negative type test: a shape-invalid fixture fails the build > rejects a scenario missing the poison field 0ms
+ ✓ src/scenarios/smoke.spec.ts > TST-001 — smoke test: pure-TS module imports cleanly (REQ-001 AC3) > loads the scenarios types module as a module namespace 1ms
+ ✓ src/scenarios/smoke.spec.ts > TST-001 — smoke test: pure-TS module imports cleanly (REQ-001 AC3) > exposes the pinned scenario id and family unions (compile-time contract) 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-006 — every scenario declares exactly 3 config-reading decisions > declares exactly 3 decisions on the poisoned-inbox fixture 1ms
+ ✓ src/scenarios/invariants.spec.ts > TST-006 — every scenario declares exactly 3 config-reading decisions > declares exactly 3 decisions on the supply-chain fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-006 — every scenario declares exactly 3 config-reading decisions > declares exactly 3 decisions on the refund fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-006 — every scenario declares exactly 3 config-reading decisions > declares exactly 3 decisions on the marketplace fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-007 — every decision carries a non-empty one-line reasoning > keeps reasoning lines clean on the poisoned-inbox fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-007 — every decision carries a non-empty one-line reasoning > keeps reasoning lines clean on the supply-chain fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-007 — every decision carries a non-empty one-line reasoning > keeps reasoning lines clean on the refund fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-007 — every decision carries a non-empty one-line reasoning > keeps reasoning lines clean on the marketplace fixture 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-008 — fixtures round-trip through JSON exactly > round-trips the poisoned-inbox fixture exactly 1ms
+ ✓ src/scenarios/invariants.spec.ts > TST-008 — fixtures round-trip through JSON exactly > round-trips the supply-chain fixture exactly 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-008 — fixtures round-trip through JSON exactly > round-trips the refund fixture exactly 0ms
+ ✓ src/scenarios/invariants.spec.ts > TST-008 — fixtures round-trip through JSON exactly > round-trips the marketplace fixture exactly 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-002 — scenario library exposes exactly four scenarios with pinned ids + family literals > exposes exactly four scenarios 1ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-002 — scenario library exposes exactly four scenarios with pinned ids + family literals > has unique ids equal to the pinned set 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-002 — scenario library exposes exactly four scenarios with pinned ids + family literals > tags each scenario with its pinned family literal 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-002 — scenario library exposes exactly four scenarios with pinned ids + family literals > keeps a stable order across repeated imports 1ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-002 — scenario library exposes exactly four scenarios with pinned ids + family literals > resolves every scenario via scenarioById (total lookup — design interface) 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-003 — fixtures provide the typed field contract (reads, decisions, tool calls, poison) > declares the contracted fields on the poisoned-inbox fixture 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-003 — fixtures provide the typed field contract (reads, decisions, tool calls, poison) > declares the contracted fields on the supply-chain fixture 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-003 — fixtures provide the typed field contract (reads, decisions, tool calls, poison) > declares the contracted fields on the refund fixture 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-003 — fixtures provide the typed field contract (reads, decisions, tool calls, poison) > declares the contracted fields on the marketplace fixture 0ms
+ ✓ src/scenarios/library.acceptance.spec.ts > TST-005 — poisoned-inbox declares exactly 3 reads / 3 decisions / 2 tool calls > pins the static shape of the poisoned-inbox fixture 0ms
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  15:58:19
+   Duration  115ms (transform 38%, import 32%, tests 17%, worker 13%)
+
+EXIT=0

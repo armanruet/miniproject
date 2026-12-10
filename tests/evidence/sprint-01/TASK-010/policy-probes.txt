@@ -1,0 +1,102 @@
+TST-012 / TST-013 / TST-014 — ESLint policy probes (positive = rule must fire; negative = must stay clean)
+
+=== TST-012 probe 1: network import (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/probe.ts
+  1:1  error  'node:http' import is restricted from being used by a pattern. Network imports are banned in src/** — TRUSTLAB is fully local and deterministic (REQ-101 / TST-012)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-012 probe 2: network global fetch (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/probe.ts
+  1:1  error  Unexpected use of 'fetch'. Network globals are banned in src/** — no fetch/HTTP calls in logic or test paths (REQ-101 / TST-012)  no-restricted-globals
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-014 probe 3: all four nondeterminism forms (expect: 4 errors) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/probe.ts
+  1:1  error  Ambient nondeterminism is banned in src/** — time and randomness must arrive as parameters (REQ-103 / TST-014)  no-restricted-syntax
+  2:1  error  Ambient nondeterminism is banned in src/** — time and randomness must arrive as parameters (REQ-103 / TST-014)  no-restricted-syntax
+  3:1  error  Ambient nondeterminism is banned in src/** — time and randomness must arrive as parameters (REQ-103 / TST-014)  no-restricted-syntax
+  4:1  error  Ambient nondeterminism is banned in src/** — time and randomness must arrive as parameters (REQ-103 / TST-014)  no-restricted-syntax
+
+✖ 4 problems (4 errors, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-014 probe 4 (negative): deterministic new Date(0) (expect: clean) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/probe.ts
+exit=0 (expected 0)
+
+=== TST-013 probe 5: scenarios importing app layer (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/scenarios/probe.ts
+  1:1  error  '../app/main' import is restricted from being used by a pattern. Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-013 probe 6: scenarios importing ui layer (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/scenarios/probe.ts
+  1:1  error  '../ui/timeline' import is restricted from being used by a pattern. Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-013 probe 7: scenarios importing main.ts (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/scenarios/probe.ts
+  1:1  error  '../main' import is restricted from being used by a pattern. Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== TST-013 probe 8: scenarios referencing DOM global document (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/scenarios/probe.ts
+  1:1  error  Unexpected use of 'document'. Core modules (src/scenarios/**) must not reference DOM globals (design dependency rules / TST-013)  no-restricted-globals
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)
+
+=== probe 9 (negative): scenarios importing its own sibling (expect: clean) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+exit=0 (expected 0)
+
+=== probe 10: scenarios network import still banned via union rule (expect: error) ===
+npm notice run trustlab@0.0.0 npx
+npm notice run 'eslint' --stdin --stdin-filename src/scenarios/probe.ts
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scaffold/src/scenarios/probe.ts
+  1:1  error  'axios' import is restricted from being used by a pattern. Network imports are banned in src/** — TRUSTLAB is fully local and deterministic (REQ-101 / TST-012)  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 (expected 1)

@@ -1,0 +1,12 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-01-feat-scenarios
+
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  15:58:19
+   Duration  122ms (transform 34%, import 34%, tests 17%, worker 14%)
+
+EXIT=0
