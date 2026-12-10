@@ -43,4 +43,24 @@ inferred:
 expertise_domains: {}
 
 competency_map:
-  topics: {}
+  topics:
+    gse-one-lifecycle:
+      level: practiced
+      last_session: "2026-12-10"
+      mode: contextual
+      note: "Sprint 1 — full LC01+LC02 cycle executed; 8/8 Gate decisions user-made (DEC-001…008); supervised mode honored end-to-end; zero deferrals"
+    artefact-traceability:
+      level: mentioned
+      last_session: "2026-12-10"
+      mode: quick
+      note: LRN-001
+    coverage-gap-analysis:
+      level: mentioned
+      last_session: "2026-12-10"
+      mode: quick
+      note: LRN-002
+    trust-boundary-validation:
+      level: mentioned
+      last_session: "2026-12-10"
+      mode: quick
+      note: LRN-003

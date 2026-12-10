@@ -112,14 +112,51 @@ Aligned with compound.md activity §2.1–§2.6 — Axe 2 (Methodology Capitaliz
 
 - **Observations collected:** 12
 - **Themes identified:** 6
-- **Route chosen:** _pending — Step 2.3 route Gate presented 2026-12-10; awaiting user choice (GitHub routing hidden: `github.enabled: false`)_
+- **Route chosen:** local export (option 1 — user decision 2026-12-10, after the Discuss summary; GitHub routing hidden: `github.enabled: false`)
 - **References:**
-  - `methodology-feedback.md`: pending
-  - `compound-tickets-draft.yaml`: not produced (GitHub routing hidden)
+  - `methodology-feedback.md`: produced (12 observations, 6 themes)
+  - `compound-tickets-draft.yaml`: not produced (no GitHub routing this sprint)
+
+**Workflow ledger:** 64 raw observations from 7 axes condensed into 7 summary entries for cross-sprint trend analysis (63 sprint-1 activity closures + 1 compound-feed `profile_calibration` entry; the `pedagogy` feed entry is kept as-is; 21 sprint-0 bootstrap raws retained).
 
 ## Axe 3: Competency Capitalization
 
-_Pending — runs after Axe 2 routing (learning-notes aggregation, competency-map update, proactive LEARN proposals as a Gate)._
+_User's learning journey — update notes, competency map, propose next topics.
+Aligned with compound.md activity §3 — Axe 3 (Competency Capitalization) steps._
+
+> Step 3 coach feed (moment: `compound_axe3_feed`): `pedagogy`/propose — competency review + proposals relayed (sprint-1 preamble cap closed 3/3, so this is a notes/Gate feed, not a mid-sprint preamble). `profile_calibration`/skip — no drift; no `/gse:hug --update` warranted. `detected_gaps[]` reviewed — empty, stays empty.
+
+### Learning Notes Updated / Created
+
+| LRN- | Topic                | Source (sprint evidence) | Note file                         |
+|------|----------------------|--------------------------|-----------------------------------|
+| LRN-003 | trust-boundary-validation | Created in sprint 1 — DEC-006/OQ-008 resolution at DESIGN (quick session, 2026-12-10) | `docs/learning/LRN-003.md` |
+| LRN-001 | artefact-traceability | Callback — no update needed: sprint-1 forward-link gaps (RVW-026: `tested_by` ×5, backlog `implements: []`) stress-tested the note's spot-check habit; back-fill landed in the seeded sprint-2 reqs.md | `docs/learning/LRN-001.md` |
+| LRN-002 | coverage-gap-analysis | Callback — no update needed: the ◐→✓ conversion the note predicted ran as designed; the DELIVER must-REQ gate passed | `docs/learning/LRN-002.md` |
+
+**Evidence of growth:** lifecycle operation — all 8 Gate decisions user-made (DEC-001…008), no deferrals under supervised mode; verification discipline — ATDD freeze accepted, guard-layer defects found and fixed with root-cause evidence (`fix_attempts` stayed 0).
+
+### Competency Map Updates
+
+| Area                          | Before      | After       | Evidence            |
+|-------------------------------|-------------|-------------|---------------------|
+| gse-one-lifecycle | not tracked (baseline empty) | practiced | Full LC01+LC02 sprint cycle executed; all 8 Gate decisions user-made (DEC-001…008); no "you decide" deferral |
+| artefact-traceability | not tracked (baseline empty) | mentioned | LRN-001 (sprint 0, quick); sprint-1 forward-link gaps (RVW-026) stress-tested the note's habit; back-fill landed in the seeded sprint-2 reqs.md |
+| coverage-gap-analysis | not tracked (baseline empty) | mentioned | LRN-002 (sprint 0, quick); the ◐→✓ conversion ran as designed; DELIVER must-REQ gate passed |
+| trust-boundary-validation | not tracked (baseline empty) | mentioned | LRN-003 (sprint 1, quick; DEC-006/OQ-008); forward link: sprint 2+ boundary moments |
+
+_Written to `profile.yaml → competency_map.topics` (first population, 2026-12-10)._
+
+### Proactive LEARN Proposals
+
+> Presented at the Step 3 Gate (2026-12-10) — outcomes applied on resume.
+
+1. **Firing-probe verification** — why a guard is only verified when a negative probe shows it firing (evading forms: dynamic import, `globalThis`, barrel imports). Matching goal: Testing & verification · suggested depth: quick. *(Source: sprint-1 top theme — RVW-014…017.)*
+2. **Runtime validation at the first boundary** — deciding and placing the validator (localStorage / report import / user packs). Matching goal: Runtime validation at trust boundaries (proposed) · AI security & prompt injection · suggested depth: deep. *(Source: LRN-003 continuation; DEC-006 review trigger.)*
+
+**Learning-goals evolution (user Gate):** proposed 4th goal — "Runtime validation at trust boundaries" (add-one; the three current goals stay).
+
+**Re-offers queued for sprint 2** (per-topic suppress rule; informational, not part of this Gate): the complexity budget (sprint 0, not-now) · testable acceptance criteria (sprint 1, not-now) · enforcement tiers (sprint 1, not-now).
 
 ## Integration Outcomes
 
@@ -146,7 +183,7 @@ _Pending — runs after Axe 2 routing (learning-notes aggregation, competency-ma
 | Items completed               | 2/2 tasks delivered (TASK-010, TASK-001) · 3/3 pts |
 | Complexity consumed           | 3/3 pts (100%) — ≈0.65 h/pt measured vs the 1 h/pt P10 anchor |
 | Review findings resolved      | 4/22 resolved (all MEDIUM, root-caused); 0 HIGH/CRITICAL; 18 LOW open (optional) |
-| Learning notes generated      | 1 (LRN-003); Axe 3 updates pending |
+| Learning notes generated      | 1 (LRN-003, in-sprint quick); competency map populated (4 topics, first baseline); LEARN proposals at Gate |
 | Health score delta            | 0.0 → 7.5 (sprint start → delivery) |
 
 ### Top 3 Takeaways
