@@ -986,9 +986,101 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T15:32:55Z"
     sprint: 1
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no drift signals; observed behavior matches the declared profile (advanced / supervised / balanced / normal verbosity) through a post-sprint operations session. The deploy interaction surface was operational (training-learner situation, preflight warning, Dockerfile approval) — no deferral pattern ('you decide' / 'go ahead' absent), no verbosity or vocabulary mismatch, no new DECs needed. Watch item for COMPOUND Axe 3 (unchanged, below the 3-signal debounce): sprint-1 pedagogy cap closed at 3/3 (1× quick → LRN-003; 2× not-now); across sprints 0–1: 3× quick / 3× not-now, all deliberate per-topic choices, not drift. profile_drift_signals remains empty — nothing accumulates toward the 3-signal debounce."
+    evidence:
+      - "status.yaml profile_drift_signals: {} — empty"
+      - "deploy session: operational confirmations only (situation/role, preflight warning, Dockerfile approval); no contested calibration surface"
+      - "decisions.md: no new DECs at deploy (DEC-001…008 remain the sprint's user-decided set)"
+      - "status.yaml learning_preambles: sprint-1 offers 3/3 cap (quick → LRN-003; not-now ×2)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — sprint context is closed: sprint 1 completed and delivered (plan.yaml status: completed; workflow active: null; budget 3/3), so this is a post-sprint operations closure that consumes no budget by construction (deploy is an ops module — no TASK transitions, no plan writes; plan.yaml untouched at 15:32:55Z). Trend detection still needs ≥2–3 completed sprints; the sprint-1 close remains the first calibration data point (3/3 pts in 1h57m ≈ 0.65 h/pt vs the P10 anchor of 1 pair-session hour/pt, review included). Forward note for sprint-2 planning: the deploy produced TASK-009's Dockerfile deliverable outside the budget — TASK-009's effective complexity should be recalibrated at planning (see process_deviation block). No velocity_risk signal."
+    evidence:
+      - "plan.yaml: status completed; budget total 3 / consumed 3 / remaining 0; workflow active: null, pending: [] — untouched by deploy"
+      - "backlog.yaml: no status transitions at deploy (TASK-001/TASK-010 delivered; TASK-009 open, sprint: null)"
+      - "plan-summary.md Outcome Metrics: velocity 3/3 pts (100%); period 13:35:51Z → 15:32:55Z ≈ 1h57m ≈ 0.65 h/pt"
+      - "deploy.json: app miniproject-v08 healthy — no sprint-budget impact; sessions_without_progress 0"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:deploy"
+    observation: "advise — deploy closed cleanly as a post-sprint ops activity (training learner mode → phase 6 app-only; preflight ran with one warning — no `start` script, a Vite SPA, not a Node server — handled by the custom Dockerfile; app miniproject-v08 healthy on the first build, HTTP 200; main-protect honored via short branch gse/deploy/dockerfile → merge 60dd73a). The DELIVER-closure advise is half-closed: main + tag v0.1.0 are now pushed (origin/main = 60dd73a; tag v0.1.0 → 022f144) — the sync half is resolved; the cleanup half remains: the two stale remote sprint branches still exist (origin/gse/sprint-01/feat/scaffold + origin/gse/sprint-01/integration @ 8a6a532) — delete when convenient (`git push origin --delete gse/sprint-01/feat/scaffold gse/sprint-01/integration`; config cleanup_on_deliver: true). Minor: `.gse/deploy.json` is written but still untracked (?? in git status) — include it in the closure-records commit so the .gse state files stay versioned like the rest (no secrets inside; tokens stay in the ignored .env)."
+    evidence:
+      - "git: main = 60dd73a = origin/main; tag v0.1.0 pushed (refs/tags/v0.1.0 → c494ed9, peeled 022f144) — DELIVER advise push-half resolved"
+      - "git ls-remote --heads origin: gse/sprint-01/feat/scaffold + gse/sprint-01/integration still present @ 8a6a532 — cleanup half open"
+      - "deploy path: Coolify app healthy first build; https://miniproject-v08.gse.streamtex.org HTTP 200; app_uuid trp8jrz06d9w4m7ox0yyt7iq"
+      - "git status: ?? .gse/deploy.json (untracked; .gitignore does not cover it; git ls-files .gse shows all other state files tracked)"
+      - "plan.yaml untouched by deploy — frozen sprint not mutated (deploy is freeze-exempt)"
+    severity: low
+    decision: advise
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no cross-sprint trend possible (needs ≥3 sprints of history) and the sprint context is closed, so the deploy contributes no new quality data beyond operational health: first-build success and HTTP 200 (the deployment layer carries no tests by design — ops module). The sprint-1 ledger row stands complete: REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 findings · PRODUCE evidence clean (TCP-001 100%; TCP-002 27/27, coverage 100%) · REVIEW 0H/4M/18L → 4 MEDIUMs fixed with root-cause evidence, 18 LOWs carried (RVW-026/031 → COMPOUND; RVW-035 user call). Health 7.5 at delivery. Deploy adds one forward note only: TASK-009's deployment ACs are partially demonstrated live — routed to process_deviation for reconciliation, not a quality signal."
+    evidence:
+      - "deploy.json: applications[0].status healthy; URL HTTP 200 — operational evidence, not test evidence"
+      - "sprint ledger: REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 · PRODUCE TCP-001/TCP-002 100% · REVIEW 0H/4M/18L → FIX 4M fixed, review_findings_open 0"
+      - "status.yaml health: 7.5 (last_computed 15:32:55Z)"
+      - "no review.md / test-reports produced at deploy (ops module, no sprint artefacts)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no gate-sequence trigger: consecutive_acceptances is 0 (reset at the P16 pushback checkpoint, 15:22:40Z) and pushback_dismissed is 1 (below the ≥2 rest-of-sprint suppression). The deploy session's interaction surface was operational (situation/role, preflight warning, Dockerfile approval) — confirmations of a working path, not an acceptance-dense cluster; the sprint is closed, so P16's pushback cycle for sprint 1 is moot (the counter resets at sprint promotion anyway). No coach duplication; nothing accumulates toward the advanced-band threshold 8."
+    evidence:
+      - "status.yaml: consecutive_acceptances 0; pushback_dismissed 1; counters_last_write 2026-12-10T15:22:40Z (pre-deploy)"
+      - "deploy session: operational Gates only; no substantive sprint decisions (sprint closed; no new DECs)"
+      - "prior arc: threshold reached at PRODUCE closure → checkpoint answered at REVIEW closure → reset — full P16 arc already run this sprint"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:deploy"
+    observation: "advise — no methodology-deviation DECs (DEC-001…008 remain scope-shaping / architectural / behavioral; no new DECs at deploy) and no skipped or bypassed activities: deploy is a freeze-exempt ops module and ran its canonical shape (training learner mode → phase 6 app-only; Dockerfile generation is the activity's own Step 3). Two documented adaptations: (a) a custom multi-stage Dockerfile (node:24-slim build → nginx:alpine, port 80, ARG SOURCE_COMMIT) instead of the stock template — the templates were unfit (static would serve unbuilt TS source; node expects a server), and the custom file matches the project's documented deploy target (project.md / TASK-009 scope); (b) short branch gse/deploy/dockerfile → merge to main to honor main-protect. One forward item, first occurrence (not yet a 3× pattern): the deploy-generated Dockerfile front-runs TASK-009 — commit bdb0fff carries `Traces: TASK-009`, but TASK-009 remains open in the pool with no git/evidence fields. Reconcile at sprint-2 planning: the live deploy already demonstrates the deploy path end-to-end (image built on the shared server; / answers 200) — confirm the remaining arm64 leg and the assets < 1 MB AC, then either close TASK-009 with evidence or rescope it, to avoid duplicate work and budget double-counting. RVW-035 (preview-skip DEC entry, 'user call') remains carried, unchanged."
+    evidence:
+      - "decisions.md: no Type: methodology-deviation entries; no new DECs at deploy"
+      - "git: bdb0fff 'gse(deploy): multi-stage Dockerfile (Node build → nginx) + .dockerignore' — Sprint: 1, Traces: TASK-009; merge 60dd73a"
+      - "backlog.yaml TASK-009: status open, sprint: null, git.branch null, test_evidence absent — untouched by deploy"
+      - "deploy skill Step 3 template mapping judged unfit for the Vite SPA (documented in-session); custom Dockerfile shown for approval before commit"
+      - "TASK-009 ACs: / answers 200 (HTTP 200 confirmed); arm64 build and assets < 1 MB to verify at reconciliation"
+    severity: low
+    decision: advise
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no sustainability concern: the whole sprint-1 day (first state write 13:03:35Z → deploy close ~15:43Z ≈ 2h40) carried the full LC01+LC02 cycle (10 activity closures) plus this compact post-sprint ops closure, with one clean pause/resume (13:41Z / 13:44Z); the deploy itself was a ≈5-minute burst (Dockerfile commit 15:41:50Z → deploy.json last_updated 15:43:16Z). No long absence; sessions_without_progress 0. Sprint 1 totals 3 pts — deliberately below spec §8 foundation guidance (15) per DEC-003 (course mini-sprint cadence, user Gate decision), not over-run; no cadence drift from profile. No advice would add signal."
+    evidence:
+      - "timestamps: first state write 13:03:35Z → deploy.json last_updated 15:43:16Z ≈ 2h40; pause/resume 13:41Z / 13:44Z"
+      - "deploy anchors: bdb0fff 15:41:50Z; deploy.json created 15:42:04Z → updated 15:43:16Z"
+      - "plan.yaml budget 3 pts; DEC-003 — mini-sprints at ~3 pts (user-chosen)"
+      - "status.yaml sessions_without_progress: 0; no long-absence signal"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T15:43:16Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:deliver"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:32:55Z"            # ISO 8601 timestamp
+last_activity: "/gse:deploy"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T15:43:16Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1022,6 +1114,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T15:32:55Z"
     sprint: 1
     notes: "v0.1.0 delivered — main @ 022f144; conflict resolved to the fixed config (0-diff verified); 5 backup tags; branches + worktrees cleaned; release.md + plan-summary.md; plan completed; health 7.5; remote not yet synced (advise)"
+  - activity: deploy
+    completed_at: "2026-12-10T15:43:16Z"
+    sprint: 1
+    notes: "Training learner deploy — miniproject-v08 healthy at https://miniproject-v08.gse.streamtex.org (HTTP 200, first build); custom multi-stage Dockerfile (node:24-slim → nginx) via branch+merge (bdb0fff, 60dd73a); main + v0.1.0 pushed to origin (sync advise resolved); stale remote branches + TASK-009 reconciliation → carried"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
