@@ -16,7 +16,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Four scenarios load as typed data; each is tagged by family and defines its reads, decisions, tool calls and poison content."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -24,10 +24,10 @@ items:
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-01/feat/scenarios"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-01-feat-scenarios"
+      worktree_status: active
+      last_commit: "4e86f31b4fca2dcc2f35f19b1b4b648ae7eccdbb"
       uncommitted_changes: 0
     github_issue: null
     question: null
@@ -35,14 +35,14 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
-      code_coverage: null
-      summary: null
+      status: pass
+      campaign_ref: "TCP-002"
+      timestamp: "2026-12-10T14:59:33Z"
+      pass_rate: 100
+      code_coverage: 100
+      summary: "TCP-002 — 27/27 specs (TST-001…008) pass; coverage 100% (7/7 statements); lint + tsc + build exit 0; policy spot-checks (TST-012/013/014) fire over the new modules"
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:35:51Z"
+    updated: "2026-12-10T14:59:33Z"
 
   - id: TASK-002
     title: "Deterministic simulator — seed + scenario + agent config produce one ordered timeline"
