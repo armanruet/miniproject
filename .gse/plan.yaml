@@ -1,0 +1,56 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+# This is the AUTHORITATIVE schema — plan.md and spec reference this template.
+
+version: 1
+id: "PLN-001"                              # PLN-NNN — artefact ID for traceability
+sprint: 1                                  # Sprint number (integer, 1+)
+mode: full                                 # full | lightweight (micro has no plan.yaml)
+status: active                             # active | completed | abandoned
+goal: "Sprint 1 — Foundation: runnable toolchain + scenario library"
+
+tasks:
+  # list of:
+  - id: TASK-010                           # Must exist in backlog.yaml
+    order: 1                               # Execution priority (integer, 1+)
+    complexity: 1                          # Points (P10 unit) — 1 pt ≈ 1 pair-session hour
+    branch: gse/sprint-01/feat/scaffold    # Git branch name (planned, not yet created)
+  - id: TASK-001
+    order: 2
+    complexity: 2
+    branch: gse/sprint-01/feat/scenarios
+
+budget:
+  total: 3                                 # sum of selected task complexity (config complexity.budget_per_sprint: 3)
+  consumed: 0                              # sum of completed task complexity
+  remaining: 3                             # total - consumed
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:                               # list of {activity, completed_at, notes}
+    - activity: collect
+      completed_at: "2026-12-10T13:16:20Z"
+      notes: "Internal inventory — greenfield baseline; INT-001 + state files only"
+    - activity: assess
+      completed_at: "2026-12-10T13:28:24Z"
+      notes: "Gap analysis — 8/9 goals partial, GAP-01 → TASK-010"
+    - activity: plan
+      completed_at: "2026-12-10T13:35:51Z"
+      notes: "Sprint 1 planned — 3 pts (TASK-010, TASK-001); OQ-005/OQ-006 resolved (DEC-002, DEC-003)"
+  active: reqs                             # Current activity name or null if sprint complete
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []                              # list of {activity, reason}
+
+coherence:
+  last_evaluated: "2026-12-10T13:35:51Z"
+  scope_changes: []
+  alerts: []
+
+risks:
+  - description: "Course deadline vs 23-pt pool at a 3-pt cadence — partial delivery may be required"
+    likelihood: medium
+    mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
+
+created: "2026-12-10T13:35:51Z"
+updated: "2026-12-10T13:35:51Z"

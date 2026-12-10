@@ -3,7 +3,7 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                        # filled by /gse:hug from VERSION registry at project init
-current_sprint: 0                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_sprint: 1                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
@@ -69,6 +69,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: quick
     lrn_ref: "LRN-002"
     timestamp: "2026-12-10T13:28:24Z"
+  - topic: "The complexity budget — what a point measures for the AI+user pair (≈ 1 pair-session hour, review included), and why a 23-pt pool against a small budget makes deferral the design"
+    offered_at: "2026-12-10T13:34:05Z"
+    sprint: 0
+    response: not-now
+    lrn_ref: null
+    timestamp: "2026-12-10T13:34:05Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -281,22 +287,77 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T13:28:24Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no drift signals; observed behavior matches the declared profile (neutral supervised gates; quick-depth learning choices)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no sprint history (sprint 1 just activated; 0/3 pts consumed). Continuity: cadence now 3 pts/sprint per DEC-003; deadline risk recorded in plan.yaml.risks"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:plan"
+    observation: "skip — sequence canonical (completed: collect, assess, plan); no skipped or re-run activities"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no quality data (0 pts consumed; no produce/review/tests yet)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:plan"
+    observation: "skip — consecutive_acceptances 2, far below the advanced/expert threshold (8); window responses read as healthy engagement"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no deviations (workflow.skipped empty; DEC-002/003 are plan gates, not bypasses)"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:plan"
+    observation: "skip — first project day, healthy cadence; sprint 1 = deliberate 3-pt budget (DEC-003), not over-run"
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-10T13:36:42Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:assess"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:28:24Z"            # ISO 8601 timestamp
+last_activity: "/gse:plan"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:36:42Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                       # list of { activity, completed_at, sprint, notes }
-  - activity: "/gse:collect"
-    completed_at: "2026-12-10T13:16:20Z"
-    sprint: 0
-    notes: "Internal inventory — greenfield; INT-001 + 6 state files; no sprint dirs / learning notes / external sources / dependencies; git clean, 1 commit unpushed"
-  - activity: "/gse:assess"
-    completed_at: "2026-12-10T13:28:24Z"
-    sprint: 0
-    notes: "Gap analysis — 9 goals: 8 partial (planned in pool), 1 uncovered (GAP-01 scaffold) → TASK-010 seeded; 6 OQs routed REQS/DESIGN/PLAN; 0 external sources"
+activity_history: []                   # list of { activity, completed_at, sprint, notes }
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

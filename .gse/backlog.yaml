@@ -9,22 +9,22 @@ items:
     title: "Scenario library — four typed-JSON scenarios tagged by family"
     description: "Poisoned Inbox (prompt injection), Supply-Chain Sabotage (data exfiltration), The Generous Refund (excessive permissions), Marketplace Trap (browser agent). Scenario data as typed JSON."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: must
     complexity: 2
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Four scenarios load as typed data; each is tagged by family and defines its reads, decisions, tool calls and poison content."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/scenarios"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -42,7 +42,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-10T13:35:51Z"
 
   - id: TASK-002
     title: "Deterministic simulator — seed + scenario + agent config produce one ordered timeline"
@@ -360,22 +360,22 @@ items:
     title: "Project scaffold — Vite + TypeScript + Vitest wiring, app entry shell"
     description: "Initialize the toolchain: Vite + strict TypeScript config, Vitest wired for pure-TS logic modules, npm scripts (dev/build/test), minimal app entry (index.html + main.ts shell). Closes GAP-01 from the /gse:assess gap analysis (2026-12-10) — without it no other code task can start."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: must
     complexity: 1
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "npm test runs Vitest green on the empty suite; npm run dev serves the shell page; a smoke test imports a pure-TS module cleanly."
-    status: open
+    status: planned
     requires_review: false
     delivered_at: null
     completed_at: null
     origin: plan
     origin_ref: "GAP-01"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/scaffold"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -393,4 +393,4 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:23:30Z"
-    updated: "2026-12-10T13:23:30Z"
+    updated: "2026-12-10T13:35:51Z"

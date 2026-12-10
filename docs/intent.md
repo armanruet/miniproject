@@ -73,11 +73,23 @@ _Structured ambiguities auto-consumed by the activity-entry scan (spec P6). Each
 - **OQ-005** — Scenario count: ship 4, demo 2 — confirm at planning?
   - resolves_in: PLAN
   - impact: scope-shaping
-  - status: pending
+  - status: resolved
+  - resolved_at: "2026-12-10"
+  - resolved_in: PLAN
+  - answer: "Confirm — all four scenarios ship in the product; the live demo covers two (Poisoned Inbox, The Generous Refund)."
+  - answered_by: user
+  - confidence: Verified — explicit user decision at /gse:plan --strategic
+  - traces: [DEC-002]
   - raised_at: INT-001
 
 - **OQ-006** — Sprint method details (~3 points per sprint, course timing) — confirm before planning?
   - resolves_in: PLAN
   - impact: scope-shaping
-  - status: pending
+  - status: resolved
+  - resolved_at: "2026-12-10"
+  - resolved_in: PLAN
+  - answer: "~3 points per sprint (course cadence) — budget_per_sprint set to 3."
+  - answered_by: user
+  - confidence: Verified — explicit user decision at /gse:plan --strategic
+  - traces: [DEC-003]
   - raised_at: INT-001
