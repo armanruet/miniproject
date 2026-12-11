@@ -48,13 +48,20 @@ workflow:
     - activity: produce
       completed_at: "2026-12-11T08:40:21Z"
       notes: "TASK-015 slice produced (ATDD: specs e030cc4 frozen → impl e0b8235); TST-027 + firing evidence (0778d49); TCP-003 — 76/76 green, coverage 100% stmts; budget 3/3"
-  active: review
+    - activity: review
+      completed_at: "2026-12-11T08:55:21Z"
+      notes: "Sprint-2 review — 6 perspectives + DA (isolated); 22 findings (0H/5M/17L, RVW-054…075); TASK-015 → fixing; FIX inserted"
+  active: fix
   pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:40:21Z"
-  scope_changes: []
+  last_evaluated: "2026-12-11T08:55:21Z"
+  scope_changes:
+    - timestamp: "2026-12-11T08:55:21Z"
+      trigger: review
+      description: "22 findings (0 HIGH / 5 MEDIUM / 17 LOW) → fix inserted"
+      budget_impact: "0"
   alerts: []
 
 risks:

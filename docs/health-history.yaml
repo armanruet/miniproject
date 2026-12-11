@@ -1,0 +1,15 @@
+# GSE-One Health History
+# One row per sprint at its latest health computation (/gse:health Step 6).
+# Read by /gse:health --trend and the dashboard.
+
+sprints:
+  - sprint: 1
+    timestamp: "2026-12-10T15:32:55Z"
+    overall: 7.5
+    dimensions: {requirements_coverage: 10, test_pass_rate: 10, design_debt: 6.0, review_findings: 4.6, complexity_budget: 0.0, traceability: 10, git_hygiene: 9.6, ai_integrity: 9.4}
+    note: "Sprint-1 delivery — retro row (initialized 2026-12-11 from status.yaml)"
+  - sprint: 2
+    timestamp: "2026-12-11T08:55:21Z"
+    overall: 7.0
+    dimensions: {requirements_coverage: 10, test_pass_rate: 10, design_debt: 5.5, review_findings: 0.9, complexity_budget: 0.0, traceability: 10, git_hygiene: 10.0, ai_integrity: 9.2}
+    note: "Sprint-2 review close (5 open MEDIUMs — FIX pending)"

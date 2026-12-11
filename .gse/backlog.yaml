@@ -485,7 +485,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "Running Poisoned Inbox at seed 7 with the default config shows the ordered timeline as a plain list on the page — each event with its policy verdict — plus the executed-actions count."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -511,7 +511,7 @@ items:
       code_coverage: 100
       summary: "TCP-003 — 76/76 specs green (TST-015…027 + carried suites); coverage 100% stmts/lines; firing checks RED→GREEN for both guards; lint/tsc/build/audit clean"
     created: "2026-12-11T07:47:09Z"
-    updated: "2026-12-11T08:40:21Z"
+    updated: "2026-12-11T08:55:21Z"
 
   - id: TASK-016
     title: "Public-repo credential hygiene — ignore the course file names"
