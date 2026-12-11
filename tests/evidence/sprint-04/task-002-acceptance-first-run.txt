@@ -1,0 +1,17 @@
+# TST-053/054 first run (ATDD Step 3.1 expected-fail check) — TASK-002 / REQ-003
+# Verdict: pass-first — the generic engine delivered with TASK-015 already satisfies AC5/AC2-generalized;
+# kept as regression pins (test-after path). Non-vacuity proven by task-002-firing-probes.txt (3 mutants, 3 RED).
+# Branch: gse/sprint-04/feat/simulator-full — 2026-12-11
+
+$ npx vitest run src/simulator/run.acceptance.spec.ts
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/simulator/run.acceptance.spec.ts
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-simulator-full
+
+
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+   Start at  15:18:46
+   Duration  107ms (tests 32%, import 31%, transform 30%, worker 8%)
+

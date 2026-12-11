@@ -1,0 +1,43 @@
+# Coverage run — TASK-003 (sprint 4) — 2026-12-11T14:19Z
+$ npx vitest run --coverage
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run --coverage
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-policy-engine-full
+      Coverage enabled with v8
+
+
+ Test Files  24 passed (24)
+      Tests  142 passed (142)
+   Start at  15:19:49
+   Duration  812ms (environment 33%, import 22%, transform 21%, worker 12%, tests 12%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.92 |    87.56 |      88 |   96.09 |                   
+ ...e-full/src/app |    90.9 |    77.19 |   61.11 |   91.89 |                   
+  app.ts           |    90.9 |    77.19 |   61.11 |   91.89 | 29-31,33,156-157  
+ ...-full/src/diff |   76.47 |    63.63 |     100 |      75 |                   
+  diff.ts          |   76.47 |    63.63 |     100 |      75 | 33-35,46,50       
+ ...rc/persistence |   98.38 |    97.91 |     100 |   98.36 |                   
+  persist.ts       |   94.11 |       75 |     100 |   94.11 | 30                
+ ...l/src/policies |     100 |    97.36 |     100 |     100 |                   
+  evaluate.ts      |     100 |    94.73 |     100 |     100 | 64                
+ ...ne-full/src/ui |   96.99 |    78.26 |   89.47 |   96.99 |                   
+  editor.ts        |     100 |    83.33 |     100 |     100 | 36                
+  picker.ts        |   93.33 |      100 |      50 |   93.33 | 31                
+  report.ts        |   86.36 |        0 |      50 |   86.36 | 31-33             
+  score.ts         |     100 |       50 |     100 |     100 | 40-45             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95.92% ( 377/393 )
+Branches     : 87.56% ( 169/193 )
+Functions    : 88% ( 66/75 )
+Lines        : 96.09% ( 369/384 )
+================================================================================
+
+exit code: 0

@@ -1,0 +1,2 @@
+npm notice run trustlab@0.0.0 lint
+npm notice run eslint src

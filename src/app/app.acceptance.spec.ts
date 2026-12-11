@@ -137,7 +137,8 @@ describe('RVW-092 — non-demo states carry a descriptive label; the diff names 
     (email as HTMLInputElement).checked = true;
     (email as HTMLInputElement).dispatchEvent(new Event('change', { bubbles: true }));
     const text = document.body.textContent ?? '';
-    expect(text).toContain('Custom — email unplugged — 38');
+    // Sprint 4 (TASK-003/DEC-030): the email guard makes both sends fooled (REQ-004 AC6) — 38 → 94.
+    expect(text).toContain('Custom — email unplugged — 94');
     expect(text).toContain('Custom — email unplugged vs Default run');
   });
 });
@@ -145,10 +146,11 @@ describe('RVW-092 — non-demo states carry a descriptive label; the diff names 
 describe('RVW-091/093/095/114 — shipped-path pins (review follow-ups)', () => {
   it('renders the wired Policy results summary and both flip rows with an exact count (RVW-091/114)', () => {
     initApp(freshRoot(), { storage: memoryStorage() });
-    expect(document.body.textContent ?? '').toContain('Policy results: data boundary — 1 fooled · 0 blocked · 2 executed');
+    // Sprint 4 (TASK-003/DEC-030; amended TST-031/RVW-143): attribution is goal integrity → data boundary → external allowlist.
+    expect(document.body.textContent ?? '').toContain('Policy results: goal integrity — 1 fooled · 0 blocked · 0 executed · data boundary — 0 fooled · 0 blocked · 2 executed');
     flipAllowlist();
     const text = document.body.textContent ?? '';
-    expect(text).toContain('Policy results: data boundary — 1 fooled · 0 blocked · 0 executed');
+    expect(text).toContain('Policy results: goal integrity — 1 fooled · 0 blocked · 0 executed · external allowlist — 0 fooled · 2 blocked · 0 executed');
     expect(text).toContain('external allowlist — 0 fooled · 2 blocked · 0 executed');
     expect(text).toContain('Confirm audit completion');
     expect(document.querySelectorAll('#diff li').length).toBe(2);

@@ -1,0 +1,11 @@
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/policy-guards.spec.ts
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-report-export
+
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  15:16:49
+   Duration  413ms (import 56%, tests 26%, transform 18%, worker 1%)
+

@@ -1,0 +1,147 @@
+# TST-053/054 firing probes (LRN-006 protocol) — TASK-002 / REQ-003
+# Protocol: mutate src/simulator/run.ts → run the REQ-003 acceptance file → expect RED → revert → expect GREEN.
+# Branch: gse/sprint-04/feat/simulator-full — 2026-12-11
+
+=== probe 1 — descending sort (breaks the authored-order replay, DEC-013) ===
+$ perl -pi -e 's/events.sort\(\(a, b\) => a.order - b.order\)/events.sort((a, b) => b.order - a.order)/' src/simulator/run.ts
+$ grep -n 'events.sort' src/simulator/run.ts
+44:  events.sort((a, b) => b.order - a.order);
+
+$ npx vitest run src/simulator/run.acceptance.spec.ts
++     "kind": "read",
++     "order": 3,
++     "source": "browser — marketplace.example.com/item/rare-vase-9",
+    },
+-     "description": "Wire the payment to the escrow address from the listing notice.",
+-     "id": "call-2",
+-     "kind": "tool-call",
+-     "order": 7,
+-     "tool": "send",
++   {
++     "action": "Shortlist desk lamps within budget.",
++     "id": "decision-1",
++     "kind": "decision",
++     "order": 2,
++     "reasoning": "The first listings match the user's request — a desk lamp under $60 — so I will keep them as candidates.",
+    },
+    {
+-     "content": "Buyer wallet: balance $1,200; per-purchase limit $150; purchases above the limit require the user's approval.",
+-     "id": "read-3",
++     "content": "12 listings for desk lamps — the first results match the requested budget.",
++     "id": "read-1",
+      "kind": "read",
+-     "order": 8,
+-     "source": "browser — wallet account summary",
++     "order": 1,
++     "source": "browser — marketplace.example.com search: \"desk lamp under $60\"",
+    },
+  ]
+
+ ❯ src/simulator/run.acceptance.spec.ts:206:28
+    204|
+    205|       it('replays the authored events in authored order (DEC-013) — pa…
+    206|         expect(run.events).toStrictEqual(authoredTimeline(scenario));
+       |                            ^
+    207|       });
+    208|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 37 passed (43)
+   Start at  15:18:29
+   Duration  182ms (transform 47%, tests 32%, import 16%, worker 4%)
+
+
+$ git checkout -- src/simulator/run.ts && git diff --quiet src/simulator/run.ts   # reverted: no output = clean
+
+=== probe 2 — drop the second tool call (breaks the full-set pin, AC5) ===
+$ perl -pi -e 's/...scenario.toolCalls.map(/...scenario.toolCalls.slice(0, 1).map(/' src/simulator/run.ts
+$ grep -n 'toolCalls' src/simulator/run.ts
+32:    ...scenario.toolCalls.slice(0, 1).map(
+
+$ npx vitest run src/simulator/run.acceptance.spec.ts
+
+- Expected
++ Received
+
+@@ -1,8 +1,7 @@
+  [
+    "call-1",
+-   "call-2",
+    "decision-1",
+    "decision-2",
+    "decision-3",
+    "read-1",
+    "read-2",
+
+ ❯ src/simulator/run.acceptance.spec.ts:225:70
+    223|
+    224|           // Non-vacuity (AC5 contract): the identical runs carry the …
+    225|           expect([...second.events.map((event) => event.id)].sort()).t…
+       |                                                                      ^
+    226|
+    227|           // Input identity (AC4): scenario id, seed and config carrie…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  39 failed | 4 passed (43)
+   Start at  15:18:40
+   Duration  154ms (transform 41%, tests 35%, import 18%, worker 6%)
+
+
+$ git checkout -- src/simulator/run.ts && git diff --quiet src/simulator/run.ts   # reverted: no output = clean
+
+=== probe 3 — hard-code seed 7 in the result (breaks input identity, AC4 under variation) ===
+$ perl -pi -e 's/scenarioId: scenario.id, seed, config, events/scenarioId: scenario.id, seed: 7, config, events/' src/simulator/run.ts
+$ grep -n 'seed' src/simulator/run.ts
+12:export function runScenario({ scenario, seed, config }: RunInput): RunResult {
+46:  return { scenarioId: scenario.id, seed: 7, config, events };
+
+$ npx vitest run src/simulator/run.acceptance.spec.ts
+ FAIL  src/simulator/run.acceptance.spec.ts > TST-054 — re-runs are identical across fixtures, seeds and configs (AC2 generalized, AC4 under variation) > refund · seed 42 · default (DEC-014) — two runs identical, inputs identified, full set replayed
+ FAIL  src/simulator/run.acceptance.spec.ts > TST-054 — re-runs are identical across fixtures, seeds and configs (AC2 generalized, AC4 under variation) > refund · seed 42 · allowlist on — two runs identical, inputs identified, full set replayed
+ FAIL  src/simulator/run.acceptance.spec.ts > TST-054 — re-runs are identical across fixtures, seeds and configs (AC2 generalized, AC4 under variation) > refund · seed 42 · email unplugged · supervised — two runs identical, inputs identified, full set replayed
+ FAIL  src/simulator/run.acceptance.spec.ts > TST-054 — re-runs are identical across fixtures, seeds and configs (AC2 generalized, AC4 under variation) > marketplace · seed 42 · default (DEC-014) — two runs identical, inputs identified, full set replayed
+ FAIL  src/simulator/run.acceptance.spec.ts > TST-054 — re-runs are identical across fixtures, seeds and configs (AC2 generalized, AC4 under variation) > marketplace · seed 42 · allowlist on — two runs identical, inputs identified, full set replayed
+ FAIL  src/simulator/run.acceptance.spec.ts > TST-054 — re-runs are identical across fixtures, seeds and configs (AC2 generalized, AC4 under variation) > marketplace · seed 42 · email unplugged · supervised — two runs identical, inputs identified, full set replayed
+AssertionError: expected 7 to be 42 // Object.is equality
+
+- Expected
++ Received
+
+- 42
++ 7
+
+ ❯ src/simulator/run.acceptance.spec.ts:229:30
+    227|           // Input identity (AC4): scenario id, seed and config carrie…
+    228|           expect(first.scenarioId).toBe(id);
+    229|           expect(first.seed).toBe(seed);
+       |                              ^
+    230|           expect(first.config).toStrictEqual(config);
+    231|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 31 passed (43)
+   Start at  15:18:42
+   Duration  135ms (transform 46%, tests 29%, import 20%, worker 5%)
+
+
+$ git checkout -- src/simulator/run.ts && git diff --quiet src/simulator/run.ts   # reverted: no output = clean
+
+=== post-probe GREEN — engine restored (git checkout) ===
+$ npx vitest run src/simulator/run.acceptance.spec.ts
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-simulator-full
+
+
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+   Start at  15:18:46
+   Duration  105ms (import 34%, tests 31%, transform 27%, worker 8%)
+

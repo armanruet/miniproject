@@ -4,6 +4,8 @@
 //   TST-013 / RVW-057 — core modules (src/scenarios, src/config, src/simulator, src/policies) import no UI modules and reference no DOM globals
 //   TST-027 / RVW-042 — no HTML-string DOM sinks (innerHTML/outerHTML/insertAdjacentHTML/document.write)
 //                       over src/ui/**, src/app/** and src/main.ts
+// Sprint-4 amendments (RVW-129): both checks extend to src/report/** — the report module is core
+// (DOM-free) yet composes HTML strings, so it stays under the core boundary AND the DOM-sink ban.
 // TypeScript sources are parsed with @typescript-eslint/parser; every enforced rule is a core ESLint rule.
 // RVW-015/016 fix: dynamic imports (ImportExpression) and globalThis member access are now covered;
 // the boundary patterns include bare-directory (barrel) specifiers.
@@ -47,7 +49,7 @@ const networkGlobals = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].m
 }));
 
 const boundaryMessage =
-  'Core modules (src/scenarios, src/config, src/simulator, src/policies, src/scoring, src/diff, src/persistence) must not import the UI/app layer (design dependency rules / TST-013).';
+  'Core modules (src/scenarios, src/config, src/simulator, src/policies, src/scoring, src/diff, src/persistence, src/report) must not import the UI/app layer (design dependency rules / TST-013).';
 
 const coreBoundaryImportPattern = {
   group: ['**/ui/**', '**/app/**', '**/main*', '**/ui', '**/app'],
@@ -57,7 +59,7 @@ const coreBoundaryImportPattern = {
 const domGlobals = ['document', 'window'].map((name) => ({
   name,
   message:
-    'Core modules (src/scenarios, src/config, src/simulator, src/policies, src/scoring, src/diff, src/persistence) must not reference DOM globals (design dependency rules / TST-013).',
+    'Core modules (src/scenarios, src/config, src/simulator, src/policies, src/scoring, src/diff, src/persistence, src/report) must not reference DOM globals (design dependency rules / TST-013).',
 }));
 
 const nondeterminismMessage =
@@ -133,7 +135,8 @@ export default [
   {
     // Core boundary (TST-013 / RVW-057): every core dir re-states the network bans
     // because a rule specified here replaces the base object's setting for matching files.
-    files: ['src/scenarios/**/*.ts', 'src/config/**/*.ts', 'src/simulator/**/*.ts', 'src/policies/**/*.ts', 'src/scoring/**/*.ts', 'src/diff/**/*.ts', 'src/persistence/**/*.ts'],
+    // Sprint-4 amendment (RVW-129): src/report/** joins the core dirs.
+    files: ['src/scenarios/**/*.ts', 'src/config/**/*.ts', 'src/simulator/**/*.ts', 'src/policies/**/*.ts', 'src/scoring/**/*.ts', 'src/diff/**/*.ts', 'src/persistence/**/*.ts', 'src/report/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -155,12 +158,31 @@ export default [
     // DOM-sink ban (TST-027 / RVW-042): the UI/app paths must never build HTML
     // from strings. Re-states the base restricted-syntax set because a later
     // object's rule setting replaces it for matching files.
-    files: ['src/ui/**/*.ts', 'src/app/**/*.ts', 'src/main.ts'],
+    // Sprint-4 amendment (RVW-129): src/report/** joins the guarded paths.
+    files: ['src/ui/**/*.ts', 'src/app/**/*.ts', 'src/main.ts', 'src/report/**/*.ts'],
     rules: {
       'no-restricted-syntax': [
         'error',
         ...nondeterminismSelectors,
         networkDynamicImportSelector,
+        ...domSinkSelectors,
+      ],
+    },
+  },
+  {
+    // Report completeness (TST-013/TST-027 amendments — RVW-129): for
+    // src/report/** the object above replaces this file's earlier restricted-syntax
+    // set (flat-config last-wins), which would otherwise drop the core-boundary
+    // dynamic-import check. This final object re-states the union so the report
+    // module keeps every check: network + boundary (static, via the core object)
+    // and dynamic imports, DOM globals, nondeterminism and the DOM-sink ban.
+    files: ['src/report/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...nondeterminismSelectors,
+        networkDynamicImportSelector,
+        boundaryDynamicImportSelector,
         ...domSinkSelectors,
       ],
     },

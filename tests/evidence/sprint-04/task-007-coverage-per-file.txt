@@ -1,0 +1,7 @@
+file | stmts | branches | funcs (coverage-final.json, authoritative; HEAD 1a93c5a)
+src/app/app.ts | 93.33% (98/105) | 76.71% (56/73) | 77.27% (17/22)
+src/report/export.ts | 100.00% (48/48) | 100.00% (24/24) | 100.00% (13/13)
+src/report/parse.ts | 96.43% (27/28) | 91.67% (11/12) | 100.00% (2/2)
+src/report/types.ts | 100.00% (3/3) | 100% (0/0) | 100% (0/0)
+src/report/validate.ts | 99.22% (128/129) | 97.78% (88/90) | 100.00% (9/9)
+src/ui/report.ts | 100.00% (82/82) | 72.73% (8/11) | 100.00% (7/7)

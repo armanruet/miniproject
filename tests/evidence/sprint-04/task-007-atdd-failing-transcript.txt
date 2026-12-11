@@ -1,0 +1,49 @@
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/report/report.acceptance.spec.ts src/ui/report.acceptance.spec.ts
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-report-export
+
+ ❯ src/report/report.acceptance.spec.ts (0 test)
+ ❯ src/ui/report.acceptance.spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/report/report.acceptance.spec.ts [ src/report/report.acceptance.spec.ts ]
+Error: Cannot find module './export' imported from /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-report-export/src/report/report.acceptance.spec.ts
+ ❯ src/report/report.acceptance.spec.ts:15:1
+     13| import { scenarioById } from '../scenarios';
+     14| import { runScenario } from '../simulator/run';
+     15| import { buildReport } from './export';
+       | ^
+     16| import type { RunSnapshot } from './export';
+     17| import { parseReport } from './parse';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/ui/report.acceptance.spec.ts [ src/ui/report.acceptance.spec.ts ]
+Error: Failed to resolve import "../report/export" from "src/ui/report.acceptance.spec.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-report-export/src/ui/report.acceptance.spec.ts:16:28
+  12 |  import { DEFAULT_CONFIG } from "../config/default-config";
+  13 |  import { evaluateRun } from "../policies/evaluate";
+  14 |  import { buildReport } from "../report/export";
+     |                               ^
+  15 |  import { MAX_REPORT_BYTES, parseReport } from "../report/parse";
+  16 |  import { scenarioById } from "../scenarios";
+ ❯ TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:8826:39
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:8823:14
+ ❯ resolveId ../../node_modules/vite/dist/node/chunks/node.js:27787:18
+ ❯ ../../node_modules/vite/dist/node/chunks/node.js:27886:23
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:27859:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:8596:14
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:19144:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  15:11:12
+   Duration  644ms (environment 99%, worker 1%)
+
+vitest exit=1

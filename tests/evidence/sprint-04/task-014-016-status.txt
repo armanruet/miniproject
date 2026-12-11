@@ -1,0 +1,35 @@
+# TASK-014/016 — repo-state checks (sprint 4, 2026-12-11)
+# (a) git status --porcelain — after .gitignore update + git rm --cached .DS_Store, before commit 1:
+D  .DS_Store
+M  .gitignore
+# (b) .DS_Store untrack + ignore proofs:
+#   git ls-files .DS_Store -> empty (no longer tracked; disk presence below)
+#   git check-ignore .DS_Store node_modules:
+.DS_Store
+node_modules
+#   git status --ignored --porcelain -- .DS_Store node_modules:
+!! .DS_Store
+!! node_modules
+#   ls -la .DS_Store:
+-rw-r--r--@ 1 arman  staff  8196 Dec 11 15:13 .DS_Store
+# (c) git status --porcelain — after commit 1 (only the pending transcripts; no .DS_Store line):
+?? tests/evidence/sprint-04/task-014-016-check-ignore.txt
+?? tests/evidence/sprint-04/task-014-016-npm-test.txt
+# (d) ignore-rule detail — git check-ignore -v (the three credential names):
+.gitignore:2:.env	.env
+.gitignore:3:.env.training	.env.training
+.gitignore:4:env-training.txt	env-training.txt
+# (e) credential names in tracked trees — matches per ref, all zero (__tmp_int is an ephemeral ref present at scan time):
+__tmp_int: 0
+gse/sprint-04/chore/hygiene: 0
+gse/sprint-04/chore/vitest-exclude: 0
+gse/sprint-04/feat/policy-engine-full: 0
+gse/sprint-04/feat/report-export: 0
+gse/sprint-04/feat/simulator-full: 0
+gse/sprint-04/integration: 0
+main: 0
+origin/gse/sprint-01/feat/scaffold: 0
+origin/gse/sprint-01/integration: 0
+origin/main: 0
+# (f) full-history object scan (git rev-list --all --objects | grep -F -f <names>) — output empty; grep exit code:
+grep exit code: 1 (1 = no match — no credential-file path ever committed)

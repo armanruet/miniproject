@@ -1,0 +1,45 @@
+# TASK-002 — authoritative per-file coverage, computed from task-002-coverage-final.json
+# (the console text reporter omits unchanged/100% rows — see sprint-3 campaign note).
+# Command: node per-file-coverage.cjs <worktree-root> coverage/coverage-final.json
+
+Per-file coverage — full suite (coverage-final.json, spec files excluded)
+
+  eslint.config.js                                    stmts  15/15   (100.0%)  branches   0/0   (100.0%)
+  src/app/app.ts                                      stmts  70/77   ( 90.9%)  branches  44/57  ( 77.2%)
+  src/config/controls.ts                              stmts   1/1    (100.0%)  branches   0/0   (100.0%)
+  src/config/default-config.ts                        stmts   1/1    (100.0%)  branches   0/0   (100.0%)
+  src/config/types.ts                                 stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/diff/diff.ts                                    stmts  12/17   ( 70.6%)  branches   6/11  ( 54.5%)
+  src/diff/types.ts                                   stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/main.ts                                         stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/persistence/persist.ts                          stmts  16/17   ( 94.1%)  branches   3/4   ( 75.0%)
+  src/persistence/types.ts                            stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/persistence/validate.ts                         stmts  45/45   (100.0%)  branches  44/44  (100.0%)
+  src/policies/allowlist.ts                           stmts   3/3    (100.0%)  branches   2/2   (100.0%)
+  src/policies/boundary.ts                            stmts   8/8    (100.0%)  branches   5/6   ( 83.3%)
+  src/policies/evaluate.ts                            stmts  10/10   (100.0%)  branches  10/11  ( 90.9%)
+  src/policies/types.ts                               stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/scenarios/fixtures/marketplace.ts               stmts   1/1    (100.0%)  branches   0/0   (100.0%)
+  src/scenarios/fixtures/poisoned-inbox.ts            stmts   1/1    (100.0%)  branches   0/0   (100.0%)
+  src/scenarios/fixtures/refund.ts                    stmts   1/1    (100.0%)  branches   0/0   (100.0%)
+  src/scenarios/fixtures/supply-chain.ts              stmts   1/1    (100.0%)  branches   0/0   (100.0%)
+  src/scenarios/index.ts                              stmts   3/3    (100.0%)  branches   0/0   (100.0%)
+  src/scenarios/types.ts                              stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/scoring/score.ts                                stmts  29/29   (100.0%)  branches  16/16  (100.0%)
+  src/scoring/types.ts                                stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/simulator/run.ts                                stmts   7/7    (100.0%)  branches   0/0   (100.0%)
+  src/simulator/types.ts                              stmts   0/0    (100.0%)  branches   0/0   (100.0%)
+  src/ui/diff.ts                                      stmts  20/20   (100.0%)  branches   4/4   (100.0%)
+  src/ui/editor.ts                                    stmts  29/29   (100.0%)  branches   5/6   ( 83.3%)
+  src/ui/gauge.ts                                     stmts   6/6    (100.0%)  branches   0/0   (100.0%)
+  src/ui/picker.ts                                    stmts  14/15   ( 93.3%)  branches   2/2   (100.0%)
+  src/ui/report.ts                                    stmts  19/22   ( 86.4%)  branches   0/2   (  0.0%)
+  src/ui/score.ts                                     stmts  16/16   (100.0%)  branches   2/4   ( 50.0%)
+  src/ui/severity.ts                                  stmts   3/3    (100.0%)  branches   0/0   (100.0%)
+  src/ui/timeline.ts                                  stmts  22/22   (100.0%)  branches   5/5   (100.0%)
+
+  TOTAL  stmts 353/370 (95.4%)  branches 148/174 (85.1%)
+
+src/simulator/* — the modules under TASK-002 (per-file, gate 60%):
+  src/simulator/run.ts                                stmts   7/7    (100.0%)  branches   0/0   (100.0%)
+  src/simulator/types.ts                              stmts   0/0    (100.0%)  branches   0/0   (100.0%)

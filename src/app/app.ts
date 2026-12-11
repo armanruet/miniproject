@@ -12,10 +12,23 @@ import { evaluateRun } from '../policies/evaluate';
 import type { EvaluatedRun } from '../policies/types';
 import { loadState, saveState } from '../persistence/persist';
 import type { PersistedRunInput, PersistedState } from '../persistence/types';
+import { buildReport } from '../report/export';
+import type { RunSnapshot } from '../report/export';
+import { readReportFile } from '../report/parse';
+import type { ReportPayload } from '../report/types';
 import { scenarioById } from '../scenarios';
+import { band, score } from '../scoring/score';
 import { runScenario } from '../simulator/run';
 import { renderDiff } from '../ui/diff';
 import { renderEditor } from '../ui/editor';
+import { renderGauge } from '../ui/gauge';
+import { renderPicker } from '../ui/picker';
+import {
+  downloadReport,
+  renderImportedPair,
+  renderReportControls,
+  setReportFeedback,
+} from '../ui/report';
 import { renderScores } from '../ui/score';
 import { renderTimeline } from '../ui/timeline';
 
@@ -49,6 +62,8 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
 
   let notice: string | null = null;
   let runs: PersistedRunInput[] = [DEFAULT_RUN];
+  let importedPayload: ReportPayload | null = null;
+  let reportFeedback: string | null = null;
   if (storage === null) {
     notice =
       "Saved runs couldn't be restored — storage is unavailable in this browser. Starting from the default run.";
@@ -90,6 +105,50 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
   function timelineLabelFor(config: RunConfig): string {
     const label = labelFor(config);
     return label === 'Default run' ? 'default config' : label.toLowerCase();
+  }
+
+  function reportPairLabel(latest: PersistedRunInput): string {
+    if (runs.length >= 2) {
+      return `${labelFor(runs[1].config)} vs ${labelFor(runs[0].config)}`;
+    }
+    return `${labelFor(latest.config)} (single run)`;
+  }
+
+  function snapshotOf(input: PersistedRunInput): RunSnapshot {
+    return { input, events: evaluatedOf(input).events, configLabel: labelFor(input.config) };
+  }
+
+  function handleExport(): void {
+    const first = runs[0] ?? DEFAULT_RUN;
+    const second = runs[1] ?? first;
+    const html = buildReport(snapshotOf(first), snapshotOf(second));
+    downloadReport(`trustlab-report-${second.scenarioId}.html`, html);
+  }
+
+  function importFailureMessage(errors: string[]): string {
+    const first = errors[0] ?? '';
+    if (first.startsWith('size:')) {
+      return 'That file is too large — accepted form: a TRUSTLAB report .html file of at most 256 KB.';
+    }
+    if (first.startsWith('read:')) {
+      return 'That file could not be read — accepted form: a TRUSTLAB report .html file (≤ 256 KB).';
+    }
+    return 'That file is not a valid TRUSTLAB report — accepted form: one .html file exported from this lab (≤ 256 KB).';
+  }
+
+  async function handleImport(file: File): Promise<void> {
+    const result = await readReportFile(file);
+    if (result.ok) {
+      importedPayload = result.payload;
+      reportFeedback = 'Report imported — the snapshot below is read-only (not re-verified).';
+      setReportFeedback(root, reportFeedback);
+      root.querySelector('#report-import-view')?.remove();
+      renderImportedPair(root, result.payload);
+      root.querySelector<HTMLElement>('#report-import-view-heading')?.focus();
+    } else {
+      reportFeedback = importFailureMessage(result.errors);
+      setReportFeedback(root, reportFeedback);
+    }
   }
 
   function applyChange(next: RunConfig): void {
@@ -140,6 +199,27 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
       seed: latest.seed,
       configLabel: timelineLabelFor(latest.config),
     });
+
+    renderPicker(root, latest.scenarioId, () => undefined); // PREVIEW: TASK-005 — selection runs the scenario at PRODUCE.
+
+    const latestEvaluated = evaluatedOf(latest);
+    const latestScore = score(latestEvaluated);
+    renderGauge(root, latestScore, band(latestScore));
+
+    renderReportControls(
+      root,
+      {
+        onExport: handleExport,
+        onImport: (file) => {
+          void handleImport(file);
+        },
+      },
+      { pairLabel: reportPairLabel(latest) },
+    );
+    setReportFeedback(root, reportFeedback);
+    if (importedPayload !== null) {
+      renderImportedPair(root, importedPayload);
+    }
   }
 
   render();
