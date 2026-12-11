@@ -513,6 +513,62 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: true
     count_raw_entries: 6
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "skip — merge_strategy drift 1/3 materialized — below the 3-signal threshold; no other dimension drifted this session."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "skip — Sprint 3 frozen (completed); no new velocity data at session boundary — cross-sprint velocity was covered by this session's compound Axe 2 feed (not duplicated)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "skip — Pause requested while the compound writer was in-flight — deferred to the writer's completion boundary by design (checkpoint-first); compound committed cleanly (0e97062), pause finalized after (c7094d6); zero cost, no stale-write collision. Assessed as a note, not a signal (by-design recovery, first occurrence). Deploy-tooling recurrence #2 already recorded at this session's deploy close."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "skip — No new quality data this session (sprint 3 frozen; review and deliver completed before this sitting) — trends covered by compound Axe 2 (not duplicated)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "skip — All session gates decided substantively (deploy preflight + 4 compound gates: route, DA split → DEC-026, queue, goals); no dismissals, no Discuss usage; counters unmoved (consecutive_acceptances 0; pushback_dismissed 1 already dispositioned via the T6 export). No drift."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "skip — No recurring methodology-deviation pattern at session boundary — DA step-budget recurrence #3 already dispositioned via compound Axe 2; the single pause-during-writer event is a by-design deferral (noted under workflow_health). User-chosen deploy-before-compound order was deliberate and cost-free."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "skip — Second sitting today, ~35 min (11:55Z–12:30Z) after the 10:56Z pause; bounded, ends at a clean completion boundary; no overrun, no long absence, no cadence drift — healthy pattern."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:32:00Z"
+    sprint: 3
+    summarized: false
 
 last_activity: "/gse:compound"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T12:30:05Z"            # ISO 8601 timestamp
