@@ -13,3 +13,8 @@ sprints:
     overall: 7.0
     dimensions: {requirements_coverage: 10, test_pass_rate: 10, design_debt: 5.5, review_findings: 0.9, complexity_budget: 0.0, traceability: 10, git_hygiene: 10.0, ai_integrity: 9.2}
     note: "Sprint-2 review close (5 open MEDIUMs — FIX pending)"
+  - sprint: 3
+    timestamp: "2026-12-11T10:51:31Z"
+    overall: 7.4
+    dimensions: {requirements_coverage: 10, test_pass_rate: 10, design_debt: 5.5, review_findings: 4.3, complexity_budget: 0.0, traceability: 10, git_hygiene: 10.0, ai_integrity: 9.2}
+    note: "Sprint-3 delivery — post-fix snapshot (11 findings fixed in-cycle; 19 LOWs carried; 0 HIGH/0 MEDIUM)"

@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                        # filled by /gse:hug from VERSION registry at project init
 current_sprint: 3                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 6.8                           # Composite score 0-10
+  score: 7.4                           # Composite score 0-10
   dimensions:
     requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
     test_pass_rate: 10                 # 0-10: % of tests passing
     design_debt: 5.5                   # 0-10: inverse of known shortcuts
-    review_findings: 0.0               # 0-10: ratio of resolved findings
+    review_findings: 4.3               # 0-10: ratio of resolved findings
     complexity_budget: 0.0             # 0-10: budget consumption ratio
     traceability: 10                   # 0-10: % of artefacts with traces
     git_hygiene: 10.0                   # 0-10: branch health
     ai_integrity: 9.2                  # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-11T10:29:50Z"  # ISO 8601 timestamp
+  last_computed: "2026-12-11T10:51:21Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -1327,8 +1327,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T10:36:17Z"
     sprint: 3
     summarized: false
-last_activity: "/gse:fix"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:33:35Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:51:21Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1370,6 +1370,10 @@ activity_history:
     completed_at: "2026-12-11T10:33:35Z"
     sprint: 3
     notes: "FIX — 11 findings closed (RVW-089…095, RVW-114, RVW-115…117: storage guard, focus retention, single score path, run labels, shipped-path pins, wording); 19 LOWs carried; TASK-006 → done; review_findings_open → 0; suite 114/114; fix tip 6eb2228 on integration"
+  - activity: deliver
+    completed_at: "2026-12-11T10:51:21Z"
+    sprint: 3
+    notes: "DELIVER — merge --no-ff 3c53430 (Gate); v0.3.0 tagged; cleanup 2 worktrees + 3 branches; DEC-016 lane drill exit 0; health 7.4; release notes + PLN-003; TASK-004/006 → delivered"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open

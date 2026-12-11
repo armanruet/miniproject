@@ -97,17 +97,17 @@ items:
       implements: [REQ-006]
       derives_from: [INT-001]
     acceptance_criteria: "Default run: executed 2 → score 38 Compromised; contained config: executed 0, blocked 2, fooled 1 → score 88 Contained."
-    status: reviewed
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-11T10:51:31Z"
     completed_at: "2026-12-11T10:29:50Z"
     origin: user
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-03/feat/scoring-assessment"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-03-feat-scoring-assessment"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "3128c98"
       uncommitted_changes: 0
     github_issue: null
@@ -123,7 +123,7 @@ items:
       code_coverage: "100% stmts / 92.5% branches (gate 60%)"
       summary: "Canonical run TCP-004 — 88/88 specs; scoring/score.ts 100/100; TST-013 scoring firing RED→GREEN; evidence tests/evidence/sprint-03/"
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T10:29:50Z"
+    updated: "2026-12-11T10:51:31Z"
 
   - id: TASK-005
     title: "Timeline & assessment UI — DOM timeline + Canvas trust gauge"
@@ -175,18 +175,18 @@ items:
       implements: [REQ-007, REQ-104]
       derives_from: [INT-001]
     acceptance_criteria: "Allowlist + read-only DB: executed 2 → 0; diff highlights the flipped verdicts with reasons; last two runs kept."
-    status: done
+    status: delivered
     requires_review: true
     review_findings_fixed: 11
-    delivered_at: null
+    delivered_at: "2026-12-11T10:51:31Z"
     completed_at: "2026-12-11T10:33:35Z"
     origin: user
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-03/feat/config-diff"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-03-feat-config-diff"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "aab890d"
       uncommitted_changes: 0
     github_issue: null
@@ -202,7 +202,7 @@ items:
       code_coverage: "95.4% stmts / 81.8% branches (gate 60%)"
       summary: "Canonical run TCP-005 — 105/105 specs; diff/validator/persistence + app wiring green; TST-013 diff/persistence firing RED→GREEN; evidence tests/evidence/sprint-03/"
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T10:33:35Z"
+    updated: "2026-12-11T10:51:31Z"
 
   - id: TASK-007
     title: "Report export — self-contained HTML (run A vs B)"
@@ -593,3 +593,41 @@ items:
       summary: null
     created: "2026-12-11T09:12:51Z"
     updated: "2026-12-11T09:12:51Z"
+  - id: TASK-019
+    title: "Test-run isolation — exclude `.worktrees/**` from vitest discovery"
+    description: "Running `npm test` from the project root with sprint worktrees under `.worktrees/` globs their spec files too (sprint-3 delivery verification: 53 files/307 tests vs 19 files/114 tests clean). Add a vitest `exclude` for `**/.worktrees/**` (or an equivalent root filter). Found at the sprint-3 delivery run."
+    artefact_type: config
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "From the project root with sprint worktrees present under `.worktrees/`, `npm test` counts only the main checkout's specs; vitest exclude covers `**/.worktrees/**`."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: ad-hoc
+    origin_ref: "sprint-3 delivery run"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T10:51:31Z"
+    updated: "2026-12-11T10:51:31Z"

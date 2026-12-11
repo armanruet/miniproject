@@ -7,7 +7,7 @@ version: 1
 id: "PLN-003"
 sprint: 3
 mode: full
-status: active
+status: completed
 goal: "Sprint 3 — The config-diff demo: reconfigure → same-seed re-run → verdict diff (score bands; the run flips to Contained)"
 
 tasks:
@@ -55,12 +55,15 @@ workflow:
     - activity: fix
       completed_at: "2026-12-11T10:33:35Z"
       notes: "FIX — 8 MEDIUMs + 3 wording corrections closed (regression tests 82daa37 + patches 6eb2228; suite 114/114); TASK-006 → done; 19 LOWs carried"
-  active: deliver
+    - activity: deliver
+      completed_at: "2026-12-11T10:51:05Z"
+      notes: "DELIVER — merge --no-ff 3c53430 (Gate-approved); v0.3.0 tagged; cleanup: 2 worktrees + 3 branches (4 backup tags); DEC-016 lane drill outcome (exit 0) recorded; release notes + PLN-003 snapshot"
+  active: ""
   pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T10:33:35Z"
+  last_evaluated: "2026-12-11T10:51:05Z"
   scope_changes:
     - timestamp: "2026-12-11T09:25:47Z"
       trigger: plan-budget-calibration
@@ -84,4 +87,4 @@ risks:
     mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
 created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T10:33:35Z"
+updated: "2026-12-11T10:51:05Z"
