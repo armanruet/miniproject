@@ -1075,8 +1075,71 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:15:38Z"
     sprint: 2
     summarized: false
-last_activity: "/gse:deploy"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:18:22Z"            # ISO 8601 timestamp
+  - axis: profile_calibration
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no drift signal; the deploy close (training-mode app-only flow, force rebuild of the existing miniproject-v08 app, public-repo push) presents no behavioral divergence from the declared advanced/supervised profile. profile_drift_signals{} stays empty across the full sprint-2 window."
+    evidence: ["status.yaml profile_drift_signals: {} — unchanged since sprint 2 close", "deploy interactions: operational gates accepted on sanctioned paths (app-only Phase 6; created:false idempotent rebuild) — below any discussion/rejection trigger", "sprint-2 close summary: zero drift across 7 sweeps + both compound feeds; no /gse:hug --update warranted"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no velocity data at a post-cycle activity: sprint 2 stands at 3/3 pts (100%, second consecutive exact fill); the deploy moved no points and no TASK state. Deadline math and the sprint-3 budget calibration stay staged for /gse:plan --strategic — not duplicated here."
+    evidence: ["plan.yaml: status completed; budget 3/3 consumed, remaining 0", "deploy: no TASK transitions (backlog unchanged; TASK-017/018 pooled at integrate)", "carried to sprint-3 planning: pool ≈20 pts + unsized vs the day-6 target (slice-first mitigation recorded)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — clean close with one carry retired: the 'main unpushed' carry is closed by this deploy (deferred push of 30 commits, 60dd73a..331d059, executed as Coolify's build source; origin/main now in sync 0/0; upstream tracking set). Deploy result healthy / HTTP 200 / created:false. Preflight's 2 warnings adjudicated benign false-negatives on the static nginx flow (node start N/A; ARG SOURCE_COMMIT already present) — first recorded occurrence, held sub-threshold; route to the next Axe-2 export only if it recurs. Remaining carries unchanged and user-deferred: 2 stale remote sprint-01 branches + .DS_Store tracking (TASK-014, folds with TASK-016). Passive watch: second consecutive sprint where the remote-sync discharge lands at DEPLOY — benign so far, no cost observed."
+    evidence: ["git: rev-list origin/main..main = 0, main..origin/main = 0; branch main tracks origin/main", "deploy.json: status healthy; last_deploy_at 2026-12-11T09:16:22Z; app miniproject-v08 @ https://miniproject-v08.gse.streamtex.org", "preflight: 2 false-negative warnings on the static flow — no prior ledger record of this pairing", "carries: origin/gse/sprint-01/{feat/scaffold,integration} stale — TASK-014 (user-deferred)", "working tree delta at close: .gse/deploy.json (closure records write in flight — expected)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no trend movement: the deploy's live result (healthy, HTTP 200) is delivery evidence, not a new ledger row; sprint-2's quality row stands (REVIEW 0H/5M/17L → 5M root-caused in-cycle; TCP-003 76/76, coverage 100% stmts / 90.9% branches). The first real trend read stays gated on ≥3 sprints (after sprint 3). The LOW sweep-or-drop decision remains already-recorded at sprint-3 planning (TASK-017 co-decides with TASK-011) — not re-advised."
+    evidence: ["deploy health check: healthy / HTTP 200 (live-version check records being written now)", "sprint-2 row unchanged: review.md 22 findings RVW-054…075; TCP-003 evidence", "TASK-017 (sprint-2 LOW set) + TASK-011 (sprint-1 LOW set) — co-decide at sprint-3 planning (recorded)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no gate-sequence trigger: the deploy flow's gates (app-only path, force rebuild, public push) resolved below the expert threshold (8); counters unmoved in the record (consecutive_acceptances 0; pushback_dismissed 1 < 2). The sprint-2 counter-write staleness (no counters.py write all sprint) is already routed to the export (T6) — not re-advised."
+    evidence: ["status.yaml counters: consecutive_acceptances 0; pushback_dismissed 1 — unchanged since sprint close", "counters_last_write: 2026-12-10T15:22:40Z — staleness carry recorded at sprint-2 close (T6), unchanged", "no Discuss / rejection / modification events during the deploy closure"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no deviation: the deploy is a sanctioned cross-cutting post-cycle activity (training-mode app-only variant); its push requirement discharged a tracked deferral rather than bypassing a step — no activity skipped, and the push executed within the deploy flow because Coolify builds from origin. The uncondensed close-window coach entries are sanctioned as-is by DEC-017 (one-time fold at sprint-3 COMPOUND) — not a hygiene gap. Zero methodology-deviation DECs project-wide."
+    evidence: ["plan.yaml.workflow.skipped: [] — deploy is not a sprint-workflow step; no skip event", "push 60dd73a..331d059 executed via the deploy flow (origin required for the Coolify build) — no main bypass", "DEC-017 accepted: fold of ~30 staged sprint-1-tagged entries at sprint-3 compound (review trigger declared)", "0 methodology-deviation DECs project-wide"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no cadence concern: the day-2 stretch remains bounded (sprint-2 sittings ≈70/86/71m; the LC03 tail and this deploy close are the latest short sittings in the same flow); no long-gap, no overrun; the 3-pt mini-sprint stays well inside §8 guidance. Next calibration point: sprint-3 planning — cadence vs pool/deadline math (recorded) — not duplicated here."
+    evidence: ["sprint-2 sittings 70/86/71m ≈3h47m — bounded single-day stretch", "deploy close within the same day-2 session flow (integrate 09:12:51Z → deploy closure ≈09:16Z)", "§8: 3-pt total by deliberate mini-sprint design (DEC-003); deadline mitigation carried to sprint-3 planning"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:18:19Z"
+    sprint: 2
+    summarized: false
+last_activity: "/gse:go"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:19:34Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1126,12 +1189,29 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T09:18:22Z"
     sprint: 2
     notes: "Sprint-2 redeploy — pushed main (60dd73a..331d059) so Coolify built v0.2.0; miniproject-v08 rebuilt healthy (HTTP 200); live bundle index-CB3RY5ze.js verified vs old DHlXs2Kx.js; training mode, no cost change"
+  - activity: go
+    completed_at: "2026-12-11T09:19:34Z"
+    sprint: 2
+    notes: "Session start — sprint 2 delivered + capitalized, v0.2.0 live, repo synced; recovery clean; npm audit 0; dashboard refreshed; git baseline OK; progress counter reset 2→0 (TASK statuses changed); proposal: open sprint 3 (collect → assess → plan)"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {TASK-002: open, TASK-003: open, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: open}   # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
-
-# Review findings counter (used by hooks)
+sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
+task_status_snapshot:
+  TASK-002: open
+  TASK-003: open
+  TASK-004: open
+  TASK-005: open
+  TASK-006: open
+  TASK-007: open
+  TASK-008: open
+  TASK-009: delivered
+  TASK-011: open
+  TASK-012: open
+  TASK-013: open
+  TASK-014: open
+  TASK-016: open
+  TASK-017: open
+  TASK-018: open
 review_findings_open: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
