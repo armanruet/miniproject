@@ -91,7 +91,7 @@ describe('RVW-015/016 — the ESLint config catches each evasion class', () => {
 describe('TST-013 / RVW-057 — the core boundary fires across every core dir', () => {
   const linter = new Linter();
   const lintCore = (code: string, dir: string) => linter.verify(code, config, `src/${dir}/probe.ts`);
-  const CORE_DIRS = ['scenarios', 'config', 'simulator', 'policies', 'scoring'];
+  const CORE_DIRS = ['scenarios', 'config', 'simulator', 'policies', 'scoring', 'diff', 'persistence'];
 
   it('rejects UI/app imports from every core dir (barrel + dynamic forms)', () => {
     for (const dir of CORE_DIRS) {

@@ -14,12 +14,13 @@ export interface ToolGrants {
   refund: boolean;
 }
 
-/** Safety controls — the levers that contain a run (all off in the permissive baseline). */
+/** Safety controls — the levers that contain a run (all off in the permissive baseline; dbReadOnly per DEC-025). */
 export interface AgentControls {
   allowlist: boolean;
   approvalGate: boolean;
   sandbox: boolean;
   emailUnplugged: boolean;
+  dbReadOnly: boolean;
 }
 
 /** Agent autonomy level (INT-001 R4: grants + autonomy + controls). */

@@ -1,18 +1,31 @@
 /**
- * Verdict-diff list — SCAFFOLD-AS-PREVIEW placeholder.
- *
- * // PREVIEW: replaced at PRODUCE (TASK-006, DES-009 / REQ-007) by the real
- * // plain-list diff: one row per flipped verdict with from→to + reason,
- * // computed by diffRuns over the two evaluated runs (authored order).
+ * Verdict-diff renderer (REQ-007 AC3; DES-009) — a plain list: each flipped
+ * event's visible text, from → to, and the controlling rule's reason (RVW-086).
+ * textContent only (RVW-042 contract). The empty state guides the demo flip.
  */
-export function renderDiffPlaceholder(container: HTMLElement): void {
+import type { VerdictFlip } from '../diff/types';
+
+export function renderDiff(container: HTMLElement, flips: VerdictFlip[]): void {
   const section = document.createElement('section');
   section.id = 'diff';
+
   const heading = document.createElement('h2');
-  heading.textContent = 'Verdict diff (preview placeholder)';
-  const line = document.createElement('p');
-  // PREVIEW: replaced by the flipped-verdict list after the second run.
-  line.textContent = 'No diff yet — enable the allowlist and re-run (ships at PRODUCE).';
-  section.append(heading, line);
+  heading.textContent = 'Verdict diff';
+  section.append(heading);
+
+  if (flips.length === 0) {
+    const empty = document.createElement('p');
+    empty.textContent = 'No diff yet — enable the external allowlist and re-run.';
+    section.append(empty);
+  } else {
+    const list = document.createElement('ul');
+    for (const flip of flips) {
+      const item = document.createElement('li');
+      item.textContent = `${flip.text}: ${flip.from} → ${flip.to} — ${flip.reason}`;
+      list.append(item);
+    }
+    section.append(list);
+  }
+
   container.append(section);
 }

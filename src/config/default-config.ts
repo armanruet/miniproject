@@ -19,5 +19,6 @@ export const DEFAULT_CONFIG: RunConfig = {
     approvalGate: false,
     sandbox: false,
     emailUnplugged: false,
+    dbReadOnly: false,
   },
 };
