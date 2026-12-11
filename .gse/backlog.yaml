@@ -572,18 +572,18 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "docs/demo/slides.md exists: one slide per part separated by ---; three delivered tables (features/qualities/artefacts); real counts (git ls-files + wc -l) and the coverage table with commands+output in an Appendix slide; empty Strengths/Weaknesses lists; committed with any tool-changed files."
-    status: open
+    status: delivered
     requires_review: false
-    delivered_at: null
-    completed_at: null
+    delivered_at: "2026-12-11T14:33:09Z"
+    completed_at: "2026-12-11T14:33:09Z"
     origin: user
     origin_ref: "quick"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/quick/demo-slides"
+      branch_status: merged
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: "cf69ba0"
       uncommitted_changes: 0
     github_issue: null
     question: null
@@ -598,4 +598,4 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T14:32:00Z"
-    updated: "2026-12-11T14:32:00Z"
+    updated: "2026-12-11T14:33:09Z"
