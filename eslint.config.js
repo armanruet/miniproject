@@ -1,7 +1,7 @@
 // ESLint flat config — the static checks pinned by the sprint-1 artefacts:
 //   REQ-101 / TST-012 — no network imports or network globals anywhere in src/**
 //   REQ-103 / TST-014 — no ambient nondeterminism (Date.now, Math.random, new Date(), performance.now)
-//   TST-013           — core modules (src/scenarios/**) import no UI modules and reference no DOM globals
+//   TST-013 / RVW-057 — core modules (src/scenarios, src/config, src/simulator, src/policies) import no UI modules and reference no DOM globals
 //   TST-027 / RVW-042 — no HTML-string DOM sinks (innerHTML/outerHTML/insertAdjacentHTML/document.write)
 //                       over src/ui/**, src/app/** and src/main.ts
 // TypeScript sources are parsed with @typescript-eslint/parser; every enforced rule is a core ESLint rule.
@@ -47,7 +47,7 @@ const networkGlobals = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].m
 }));
 
 const boundaryMessage =
-  'Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013).';
+  'Core modules (src/scenarios, src/config, src/simulator, src/policies) must not import the UI/app layer (design dependency rules / TST-013).';
 
 const coreBoundaryImportPattern = {
   group: ['**/ui/**', '**/app/**', '**/main*', '**/ui', '**/app'],
@@ -57,7 +57,7 @@ const coreBoundaryImportPattern = {
 const domGlobals = ['document', 'window'].map((name) => ({
   name,
   message:
-    'Core modules (src/scenarios/**) must not reference DOM globals (design dependency rules / TST-013).',
+    'Core modules (src/scenarios, src/config, src/simulator, src/policies) must not reference DOM globals (design dependency rules / TST-013).',
 }));
 
 const nondeterminismMessage =
@@ -131,9 +131,9 @@ export default [
     },
   },
   {
-    // Core boundary (TST-013): scenarios/** re-states the network bans because a
-    // rule specified here replaces the base object's setting for matching files.
-    files: ['src/scenarios/**/*.ts'],
+    // Core boundary (TST-013 / RVW-057): every core dir re-states the network bans
+    // because a rule specified here replaces the base object's setting for matching files.
+    files: ['src/scenarios/**/*.ts', 'src/config/**/*.ts', 'src/simulator/**/*.ts', 'src/policies/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

@@ -1,6 +1,7 @@
 /**
- * Policy guards — the in-suite enforcement of REQ-101 / TST-012 (RVW-014/015/016)
- * and TST-027 (the DOM-sink ban over the UI paths — RVW-042). Two layers each:
+ * Policy guards — the in-suite enforcement of REQ-101 / TST-012 (RVW-014/015/016),
+ * TST-013 extended to all core dirs (RVW-057) and TST-027 (the DOM-sink ban over the
+ * UI paths — RVW-042). Two layers each:
  *   1. Source scan — reads src/** via Vite's `import.meta.glob` (raw) and asserts no
  *      banned network import specifiers (REQ-101's "import-scan spec" leg; a
  *      config-independent backstop) and no HTML-string DOM sinks in src/ui/**,
@@ -86,6 +87,30 @@ describe('RVW-015/016 — the ESLint config catches each evasion class', () => {
 // produce an error for each sink class) plus the in-suite source scan over the
 // guarded paths.
 // ---------------------------------------------------------------------------
+
+describe('TST-013 / RVW-057 — the core boundary fires across every core dir', () => {
+  const linter = new Linter();
+  const lintCore = (code: string, dir: string) => linter.verify(code, config, `src/${dir}/probe.ts`);
+  const CORE_DIRS = ['scenarios', 'config', 'simulator', 'policies'];
+
+  it('rejects UI/app imports from every core dir (barrel + dynamic forms)', () => {
+    for (const dir of CORE_DIRS) {
+      expect(lintCore("import '../ui';", dir).length).toBeGreaterThan(0);
+      expect(lintCore("void import('../app');", dir).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('rejects DOM-global references from every core dir', () => {
+    for (const dir of CORE_DIRS) {
+      expect(lintCore('export const probe = document.title;', dir).length).toBeGreaterThan(0);
+      expect(lintCore('export const w = window;', dir).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('still allows clean deterministic core code (negative control)', () => {
+    expect(lintCore('export const answer = 42;', 'policies').length).toBe(0);
+  });
+});
 
 describe('TST-027 — source scan: no HTML-string DOM sinks in the UI paths', () => {
   const DOM_SINK_PATTERN =
