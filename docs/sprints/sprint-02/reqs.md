@@ -77,7 +77,7 @@ gse:
   2. Given the same inputs, when the run executes twice, then both timelines are identical event-for-event (kind, order, text) — no ambient nondeterminism.
   3. Given a decision event, when it is emitted, then it carries its one-line reasoning string (DEC-008).
   4. Given a completed run, when the timeline is inspected, then it identifies its inputs — scenario id, seed and config — as run metadata (shareable-run identity, INT-001).
-- **Traces:** derives_from (TASK-015) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-015) | tested_by (TST-015, TST-016, TST-017, TST-018) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Policy verdicts for the slice scenario
 
@@ -94,7 +94,7 @@ gse:
   1. Given a completed Poisoned Inbox run (default config), when the policies evaluate it, then every event carries exactly one verdict from {clear, fooled, blocked, executed}.
   2. Given both tool calls of the scenario (`call-1`, `call-2`), when evaluated under the default config, then both are `executed` (executed count: 2) — the demo's failure state.
   3. Given the same run re-evaluated, when verdicts are computed, then they are identical (rules only, no heuristics).
-- **Traces:** derives_from (TASK-015) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-015) | tested_by (TST-019, TST-020, TST-021) | supersedes (—) | superseded_by (—)
 
 ### REQ-005 — Plain-list timeline on the page
 
@@ -112,7 +112,7 @@ gse:
   2. Given a policy verdict, when the row renders, then the verdict text appears on the row of its event.
   3. Given the completed run, when the list renders, then the executed-actions count is displayed (2 under the default config).
   4. Given any event row, when it renders, then it shows the event's kind and its text — read content / decision action with its reasoning line / tool-call description; the decision reasoning line is present (DEC-008).
-- **Traces:** derives_from (TASK-015) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-015) | tested_by (TST-022, TST-023, TST-024, TST-025, TST-026) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -168,9 +168,9 @@ _None yet._
 |---------|-----------|----------|--------|-------|--------|---------------|
 | REQ-001 | toolchain | sprint 1 | DES-001 | TST-001, TST-009, TST-010, TST-011 | approved | — |
 | REQ-002 | scenarios | sprint 1 | DES-002, DES-003, DES-004 | TST-002…008 | approved | — |
-| REQ-003 | simulator | sprint 2 | — | — | approved | — |
-| REQ-004 | policy-engine | sprint 2 | — | — | approved | — |
-| REQ-005 | timeline-ui | sprint 2 | — | — | approved | — |
+| REQ-003 | simulator | sprint 2 | — | TST-015, TST-016, TST-017, TST-018 | approved | — |
+| REQ-004 | policy-engine | sprint 2 | — | TST-019, TST-020, TST-021 | approved | — |
+| REQ-005 | timeline-ui | sprint 2 | — | TST-022, TST-023, TST-024, TST-025, TST-026 | approved | — |
 | REQ-101 | toolchain | sprint 1 | —      | TST-012 | approved | — |
 | REQ-102 | toolchain | sprint 1 | —      | TST-011 | approved | — |
 | REQ-103 | toolchain | sprint 1 | —      | TST-014 | approved | — |

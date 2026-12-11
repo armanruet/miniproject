@@ -23,7 +23,7 @@ health:
     traceability: 10                   # 0-10: % of artefacts with traces
     git_hygiene: 9.6                   # 0-10: branch health
     ai_integrity: 9.4                  # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-10T15:32:55Z"  # ISO 8601 timestamp
+  last_computed: "2026-12-11T08:40:21Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -50,7 +50,7 @@ counters_last_write: "2026-12-10T15:22:40.684004Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity (cleared 2026-12-10 after TASK-001 scope reconciliation; baseline was c14f725f0c8fc6a4a800e1bcc8cde6e7191b87de)
+activity_start_sha: "c26070c60e9300fe92ba87aa87385b8bf06d643e"                 # HEAD SHA at the start of the current creator activity (cleared 2026-12-10 after TASK-001 scope reconciliation; baseline was c14f725f0c8fc6a4a800e1bcc8cde6e7191b87de)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -1266,8 +1266,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:tests"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:24:42Z"            # ISO 8601 timestamp
+last_activity: "/gse:produce"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:40:21Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1289,6 +1289,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:24:42Z"
     sprint: 2
     notes: "Test strategy updated in place (jsdom per-file for the slice's UI specs; 60% target scoped to the new modules; E2E/visual still deferred) + 13 TSTs derived (TST-015…027: simulator ordering/determinism/reasoning/run-identity; policy invariants incl. executed 2; jsdom render suite + injection-payload probe; TST-027 DOM-sink ban policy test accepted); auto-review passes: no triggers (13 < 20; domain not listed as security-sensitive); B1 firing-probe quick delivered (LRN-006)"
+  - activity: produce
+    completed_at: "2026-12-11T08:40:21Z"
+    sprint: 2
+    notes: "TASK-015 slice produced — ATDD (specs e030cc4 frozen → impl e0b8235 → policy+firing 0778d49); TCP-003 76/76 green (coverage 100% stmts, 90.9% branches); TST-026/027 firing checks RED→GREEN; jsdom dev-only; 5 PREVIEW markers replaced; TASK → review; inform-tier 7 pending the gate"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change

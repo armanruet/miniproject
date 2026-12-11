@@ -18,8 +18,8 @@ tasks:
 
 budget:
   total: 3
-  consumed: 0
-  remaining: 3
+  consumed: 3
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -45,12 +45,15 @@ workflow:
     - activity: tests
       completed_at: "2026-12-11T08:24:42Z"
       notes: "Strategy updated (carried; jsdom per-file, 60% scoped) + TST-015…027 derived; TST-027 DOM-sink policy test accepted; auto-review zero triggers; B1 firing-probe quick delivered"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-11T08:40:21Z"
+      notes: "TASK-015 slice produced (ATDD: specs e030cc4 frozen → impl e0b8235); TST-027 + firing evidence (0778d49); TCP-003 — 76/76 green, coverage 100% stmts; budget 3/3"
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:24:42Z"
+  last_evaluated: "2026-12-11T08:40:21Z"
   scope_changes: []
   alerts: []
 
