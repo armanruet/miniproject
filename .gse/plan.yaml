@@ -40,12 +40,15 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-11T09:41:12Z"
       notes: "REQS — REQ-006 (scoring), REQ-007 (config-diff), REQ-104 (boundary validation) approved; elicitation: diff plain-list · editor subset (DEC-020) · score text-lines; score pinned 38 (DEC-021); analyst RVW-076…078 resolved; OQ-013 → DESIGN"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-11T09:47:58Z"
+      notes: "DESIGN — DES-008…011 + DEC-022…025 (persistence inputs-only · hand-rolled validator · dbReadOnly · report-import posture); security pass 0H/1M/2L — RVW-079 closed by amendment, 080/081 noted; OQ-009 + OQ-013 resolved"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T09:25:47Z"
+  last_evaluated: "2026-12-11T09:47:58Z"
   scope_changes:
     - timestamp: "2026-12-11T09:25:47Z"
       trigger: plan-budget-calibration
@@ -65,4 +68,4 @@ risks:
     mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
 created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T09:41:12Z"
+updated: "2026-12-11T09:47:58Z"

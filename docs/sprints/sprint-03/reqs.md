@@ -211,7 +211,7 @@ gse:
 - **Category:** reliability
 - **Metric:** behaviour on malformed persisted input (localStorage: config + last two runs)
 - **Target:** malformed, absent or inaccessible persisted state never crashes the app — fall back to defaults with a visible notice when storage access throws (disabled storage / SecurityError; QuotaExceededError on write); validation happens once at the load site (no downstream casts, no re-checks) (RVW-078 resolution)
-- **Measurement:** negative tests (truncated JSON, wrong shapes, prototype-polluting keys, storage access throwing) against the load-site validator; DEC-006 re-opened at this boundary (approach decided at DESIGN — OQ-013)
+- **Measurement:** negative tests (truncated JSON, wrong shapes, prototype-polluting keys in key **and value position** — e.g., `scenarioId: "constructor"` — a non-finite seed, one nested `__proto__` case, storage access throwing) against the load-site validator; DEC-006 re-opened at this boundary (approach decided at DESIGN — OQ-013; membership pins per RVW-079)
 - **Priority:** Must
 - **Traces:** derives_from (TASK-006, DEC-006) | tested_by (—) | supersedes (—) | superseded_by (—)
 
@@ -256,5 +256,11 @@ _No pending requirements questions from earlier sprints. OQ-007/OQ-008 resolved 
 - **OQ-013** — Validator approach at the first runtime boundary (localStorage config + last two runs): hand-rolled shape checks, or a small dependency (e.g., zod)?
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-104
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Hand-rolled shape checks — no dependency (zero-dep posture; one small closed schema; budget fully allocated)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at DESIGN (sprint 3)"
+  - traces: [DEC-023]

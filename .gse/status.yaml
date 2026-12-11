@@ -1201,8 +1201,71 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:20:37Z"
     sprint: 2
     summarized: false
-last_activity: "/gse:reqs"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:41:12Z"            # ISO 8601 timestamp
+  - axis: profile_calibration
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — no drift signal at this close: profile_drift_signals{} stayed empty through the whole sprint-3 LC01 window (collect → assess → plan → reqs); every user-facing decision — DEC-018/019 planning Gates, DEC-020/021 and the REQ-006/007/104 approvals at elicitation, the analyst amendments — matches the declared advanced/supervised profile. Nothing to compare; no /gse:hug --update warranted."
+    evidence: ["status.yaml profile_drift_signals: {} — unchanged through the window", "Sprint-3 window: 4 Gate decisions all user-decided (DEC-018, DEC-019, DEC-020, DEC-021); REQS elicitation pins (diff plain-list, editor subset, score text-lines) all user-chosen", "No repeated-simplification, vocabulary-mismatch, or deferral patterns observed across the four closures"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — no velocity movement in this window: PLAN committed 5 pts (TASK-004 2 + TASK-006 3), REQS consumed 0; first consumption lands at PRODUCE. The widened-budget calibration (DEC-018, sprint-4 review trigger) is dispositioned — not duplicated; historical baseline stands at two exact fills (3/3 = 100%). The first real ≥3-sprint trend read stays gated to after sprint 3 closes."
+    evidence: ["plan.yaml budget: total 5 · consumed 0 · remaining 5 (tasks TASK-004 + TASK-006)", "DEC-018: budget 3→5 — Gate tier, coach-advised; review trigger recorded at sprint-4 planning", "plan-summaries sprint 1–2: velocity_points 3/3 and 3/3 (≈0.39 h/pt measured)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — the full LC01 window ran canonically (collect → assess → plan → reqs; no skips, re-runs, or out-of-sequence transitions; workflow.skipped: [], active: design; pending: preview → tests → produce → review → deliver). Held sub-threshold, no advise: (a) two-lane topology for sprint 3 — integration forked at the plan commit (c95fdba) and trails main by 3 record-lane commits; sprint-2's lane-discipline advice stays dispositioned via the armed DELIVER lane check (custom_checks #2 + DEC-016 drill) — not re-raised; (b) cosmetic record note — plan.yaml.coherence.last_evaluated (09:25:47Z) trails the reqs-closure plan write (09:41:12Z), single occurrence, for the next compound/audit sweep. Remote sync: a push-per-closure cadence emerged this window (5 pushes; origin/main 0/0) — first inverted datapoint against sprint-2's 'sync discharges at DEPLOY' passive watch. Tracked carries unchanged: TASK-014/016 hygiene set open; 2 stale remote sprint-01 branches remain user-deferred."
+    evidence: ["plan.yaml: workflow.completed [collect, assess, plan, reqs]; active design; pending [preview, tests, produce, review, deliver]; skipped []", "git: integration tip c95fdba (plan commit); rev-list integration..main = 3 (records: PLN-003 activation + reqs closure + notes pin); main...origin/main = 0/0", "config.yaml review.custom_checks #2 — lane check before DELIVER (DEC-016 drill) armed", "push reflog: one push per closure/record commit — 09:20:34 / 09:21:16 / 09:26:03 / 09:41:32 / 09:42:17Z", "plan.yaml.coherence.last_evaluated 09:25:47Z vs updated 09:41:12Z"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — new data point, no action: the sprint-3 requirements-phase row reads 0 HIGH / 1 MEDIUM / 2 LOW (RVW-076…078), all three resolved by amendment before approval — consistent with the project-wide 0 CRITICAL/HIGH stability across sprints 1–2. The first real ≥3-sprint trend read remains gated to after sprint 3 closes; the waived LOW ledger (DEC-019) is dispositioned — not re-raised."
+    evidence: ["docs/sprints/sprint-03/reqs.md: RVW-076/077/078 resolutions inline; file status: approved", "plan.yaml workflow note: 'analyst pass 0H/1M/2L all fixed by amendment pre-persist'", "Sprint-1/2 rows: REQS 0H/1M/6L · REVIEW 0H/4M/18L; REVIEW 0H/5M/17L — 0 HIGH both sprints"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — no gate-sequence trigger: the window's four Gates (DEC-018/019 at PLAN, DEC-020/021 at REQS) all closed on sanctioned paths (user-decided options; no rejection or modification clusters); counters read unchanged (consecutive_acceptances 0; pushback_dismissed 1 < 2, expert band 8). P16 counter-write staleness stays a tracked disposition (Axe-2 export) — not re-raised."
+    evidence: ["status.yaml counters: consecutive_acceptances 0; pushback_dismissed 1 — unchanged; counters_last_write 2026-12-10T15:22:40Z (stale carry, already routed)", "DEC-018/019/020/021 — all Gate tier, all 'Decided by: user'", "No threshold event; no Discuss/deferral cluster across the window"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — zero methodology-deviation DECs project-wide (DEC-012 remains the sole historical record); the window's four DECs are all Type: behavioral (PLAN/REQS sanctioned paths). Nothing bypassed or silently skipped across the LC01 window; the explicit LOW-ledger waiver (DEC-019) executed as a user Gate, not a deviation — dispositioned, not re-raised."
+    evidence: ["0 methodology-deviation DECs project-wide; DEC-018/019/020/021 all type: behavioral", "plan.yaml.workflow.skipped: [] — no skip events in the window", "DEC-019 recorded as a Gate decision with a declared review trigger"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — cadence sustainable and bounded: the whole LC01 window ran in one sitting (four closures, 09:20→09:41Z), continuing the day's established rhythm; sprint-3 total of 5 pts sits inside §8 caps (foundation 15 / feature 12 / stabilization 8) by explicit calibration — dispositioned, not re-raised. No long-gap, no over-run; the deadline math carries unchanged with its recorded slice-first mitigation."
+    evidence: ["activity_history + plan.yaml: collect 09:20:11Z → reqs 09:41:12Z (~21 min for four closures)", "plan.yaml.budget: 5 pts total vs §8 feature guidance 12 — within caps (DEC-018)", "No long-absence detection; same-day continuation of bounded sittings"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:43:31Z"
+    sprint: 3
+    summarized: false
+last_activity: "/gse:design"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:47:58Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1216,6 +1279,10 @@ activity_history:
     completed_at: "2026-12-11T09:41:12Z"
     sprint: 3
     notes: "Sprint-3 REQS — 3 REQs approved (REQ-006/007/104); DEC-020/021; analyst pass 0H/1M/2L all fixed by amendment; OQ-013 → DESIGN; requirements test-driven — ACs become the TST specs"
+  - activity: design
+    completed_at: "2026-12-11T09:47:58Z"
+    sprint: 3
+    notes: "Sprint-3 design — DES-008…011; DEC-022 inputs-only persistence · DEC-023 hand-rolled validator · DEC-024 report-import posture · DEC-025 dbReadOnly; design security pass 0H/1M/2L (RVW-079 closed by amendment); OQ-009/OQ-013 resolved; workflow active: preview"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open

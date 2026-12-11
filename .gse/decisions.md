@@ -540,3 +540,103 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [REQ-006, TASK-004, docs/project.md]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-022 — Persistence strategy at the runtime boundary: inputs only, re-execute on load
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** localStorage stores run **inputs only** — `{version: 1, runs: [{scenarioId, seed, config}]}` (≤2 runs); on load the deterministic simulator re-executes them to reproduce the runs.
+- **Context:** REQ-104 validates the persisted payload; the simulator's determinism (REQ-103) makes re-execution an exact reproduction at a fraction of the payload size.
+- **Options considered:** (a) inputs-only + re-execute — adopted; (b) store evaluated runs (outputs) — rejected: bigger payload, whole-structure validation, stored verdicts drift from later rule changes.
+- **Chosen:** inputs-only.
+- **Rationale:** determinism is the product's core guarantee; restored runs stay faithful to the current rules (a teaching lab shows live rules); validation scope stays small and closed.
+- **Consequence horizon:**
+  - **Now:** smallest stored payload; REQ-104's negative-test matrix operates on run inputs.
+  - **3 months:** schema version gates future migrations as the config grows.
+  - **1 year:** if rules change, restored runs reflect the new rules — deliberate for a teaching lab.
+- **Reversibility:** Low cost
+- **Review trigger:** if stored outputs become a product requirement (exact historical verdict replay), revisit with a versioned store.
+- **Traces:**
+  - derives_from: [REQ-104, REQ-103]
+  - impacts: [DES-010, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-023 — Runtime validator: hand-rolled shape checks (OQ-013 resolution)
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** The boundary validator is hand-rolled (`src/persistence/validate.ts`) — explicit shape checks + version gate + whitelist-copy; no dependency is added.
+- **Context:** One small closed schema guards the localStorage boundary; the project maintains zero runtime dependencies; the sprint budget is fully allocated (5/5) — a utility dep costs +1 pt.
+- **Options considered:** (a) hand-rolled — adopted; (b) zod — rejected: first runtime dep, +1 pt against a full budget, no proportionate benefit for one small payload.
+- **Chosen:** hand-rolled.
+- **Rationale:** smallest surface, zero supply-chain addition, testable with the REQ-104 negative matrix.
+- **Consequence horizon:**
+  - **Now:** ~40 lines + tests; no dependency.
+  - **3 months:** if schemas multiply (report import, user packs), reconsider a validation library then.
+  - **1 year:** zero-dep posture maintained unless complexity proves otherwise.
+- **Reversibility:** Low cost
+- **Review trigger:** when a second/third boundary schema lands (report import — TASK-007).
+- **Traces:**
+  - derives_from: [OQ-013, REQ-104]
+  - impacts: [DES-010, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-024 — Report-import posture resolved (OQ-009 resolution)
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** OQ-009 resolved now: for the report slice, **design requirements** = validation-first at parse; `textContent` rendering of imported strings; prototype-polluting-key rejection; whitelist-copy on import. **Implementation notes** = the file-size cap value; JSON-escaping details on export.
+- **Context:** The report import is the product's only untrusted-input path; resolving the posture while the boundary validator patterns are fresh (DEC-023) keeps the report slice inheriting a settled contract.
+- **Options considered:** (a) resolve now with the requirements/notes split — adopted; (b) keep pending for the report slice's design — rejected: defers a cheap, well-understood pin.
+- **Chosen:** resolve now.
+- **Rationale:** requirements stay normative for TASK-007; notes leave implementation freedom without ambiguity.
+- **Consequence horizon:**
+  - **Now:** the report slice inherits a pinned posture.
+  - **3 months:** the posture's negative tests follow REQ-104's pattern.
+  - **1 year:** imported data flows through the same validated-boundary discipline as local state.
+- **Reversibility:** Low cost
+- **Review trigger:** TASK-007's design — realize the requirements; confirm the notes at implementation.
+- **Traces:**
+  - derives_from: [OQ-009]
+  - impacts: [TASK-007]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-025 — Config model: controls.dbReadOnly for the DB grant (DEC-020 subset)
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** Add `controls.dbReadOnly: boolean` (default `false`, permissive) to `RunConfig`; the editor row shows read-only/read-write; no verdict effect this slice — its policy effect lands with the full P2–P5 set.
+- **Context:** The DEC-020 demo subset includes the DB grant; no RunConfig field backed it; no live policy consumes a DB posture yet (the allowlist is the pinned flip lever — REQ-007 AC2).
+- **Options considered:** (a) `controls.dbReadOnly` — adopted: a containment control, consistent with the controls model; (b) extend `grants` (`db: read-only | read-write`) — rejected: breaks the boolean grants vocabulary (INT-001 R4).
+- **Chosen:** `controls.dbReadOnly`.
+- **Rationale:** containment levers live in `controls` by the sprint-2 model (DEC-014); the field persists and round-trips now, ready for the full policy set.
+- **Consequence horizon:**
+  - **Now:** editable + persisted + validated; no verdict change.
+  - **3 months:** wired into the permission-scope policy when P2 lands.
+  - **1 year:** one of the standard containment controls in the editor.
+- **Reversibility:** Low cost
+- **Review trigger:** the full P2–P5 slice — wire the field to the permission-scope policy.
+- **Traces:**
+  - derives_from: [REQ-007, DEC-020]
+  - impacts: [DES-011, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
