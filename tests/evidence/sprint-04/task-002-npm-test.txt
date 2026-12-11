@@ -1,0 +1,11 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-simulator-full
+
+
+ Test Files  19 passed (19)
+      Tests  150 passed (150)
+   Start at  15:20:06
+   Duration  703ms (environment 51%, import 19%, transform 18%, tests 10%, worker 3%)
+
