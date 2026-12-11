@@ -1,0 +1,14 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-report-export
+
+
+ Test Files  24 passed (24)
+      Tests  162 passed (162)
+   Start at  15:17:01
+   Duration  1.40s (environment 50%, import 22%, transform 15%, tests 11%, worker 2%)
+
+    Isolate  24 workers spawned · ~291ms startup each (spawn + environment, per file)
+             at least ~485ms faster with isolate: false — reuses workers across files instead of one per file
+
