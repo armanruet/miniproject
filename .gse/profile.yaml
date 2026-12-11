@@ -30,6 +30,7 @@ dimensions:
     - "Testing & verification"
     - "AI security & prompt injection"
     - "Runtime validation at trust boundaries"
+    - "Delivery & repository topology"
   contextual_tips: true
   emoji: true
 
@@ -49,34 +50,39 @@ competency_map:
       level: practiced
       last_session: "2026-12-11"
       mode: contextual
-      note: "Sprint 2 — second full LC01+LC02 cycle; all sprint-2 Gate decisions user-made (OQ-010/011/012 → DEC-013/014/015; merge via DEC-016); no deferrals under supervised mode"
+      note: "Sprint 3 — third full cycle; full canonical sequence, no skips; all Gate decisions user-made (incl. merge --no-ff); lane drill #2 clean (v0.3.0)"
     artefact-traceability:
       level: mentioned
       last_session: "2026-12-11"
       mode: quick
-      note: "LRN-001 — sprint-2 callback: RVW-054 (record drift — OQ statuses vs reality) caught in-cycle; forward links back-filled at consolidation"
+      note: "Sprint-3 callback — reconciliations 17/17 (TASK-004) + 29/29 (TASK-006) clean; RVW-097 carried-overview drift folded at consolidation (sprint-4 seeds)"
     coverage-gap-analysis:
       level: mentioned
       last_session: "2026-12-11"
       mode: quick
-      note: "LRN-002 — sprint-2 callback: pooled-gap discipline held (0 new gaps at ASSESS; partials pooled); DELIVER must-REQ gate passed"
+      note: "Sprint-3 callback — pooled-gap discipline held a third time (4/9 covered, 0 new gaps); DELIVER must-REQ gate passed"
     trust-boundary-validation:
-      level: mentioned
+      level: practiced
       last_session: "2026-12-11"
-      mode: quick
-      note: "LRN-003 — sprint-2 callback: boundary not yet reached (no localStorage/report import this slice); B2 queued for the persistence/report slice"
+      mode: deep
+      note: "LRN-003 forward link fired — boundary crossed (localStorage); hand-rolled validator shipped (DEC-023); B2 deep session delivered (LRN-007); report-import boundary next (DEC-024, RVW-113)"
     testable-acceptance-criteria:
       level: practiced
       last_session: "2026-12-11"
       mode: quick
-      note: "LRN-004 delivered at REQS; criteria became TST-015…027 nearly verbatim; undefined-input catch (RVW-036/037 → OQ-011/012)"
+      note: "Sprint-3 callback — ATDD executed twice with frozen transcripts (3fbf139, 25ffd96); REQ-006/007/104 criteria became TST-028…042 near-verbatim"
     allowlist-policy:
       level: practiced
       last_session: "2026-12-11"
       mode: quick
-      note: "LRN-005 delivered at DESIGN; DEC-014/015 decided with the deny-by-default rationale live"
+      note: "Sprint-3 callback — deny-by-default now visible in the product (the config-diff flip, 38 → 88); LRN-005 forward link closed"
     firing-probe-verification:
       level: practiced
       last_session: "2026-12-11"
       mode: quick
-      note: "LRN-006 delivered at TESTS; protocol executed at PRODUCE (TST-026/027 RED→GREEN); sprint-1 theme discharged"
+      note: "Sprint-3 callback — protocol recurred on the new modules; TST-013 extension firing-verified RED→GREEN; DA reproduction held"
+    scoring-and-assessment:
+      level: mentioned
+      last_session: "2026-12-11"
+      mode: contextual
+      note: "New (evidence-only, no session) — score formula/bands user-pinned at REQS (DEC-021); violation grouping via the DEC-015 mapping; the 38 → 88 flip shipped"

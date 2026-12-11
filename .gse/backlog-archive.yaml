@@ -3,6 +3,7 @@
 # Same YAML format as backlog.yaml; kept for traceability and history.
 # First archival: 2026-12-11 (sprint 1 — TASK-001, TASK-010).
 # Second archival: 2026-12-11 (sprint 2 — TASK-015).
+# Third archival: 2026-12-11 (sprint 3 — TASK-004, TASK-006).
 
 items:
   - id: TASK-001
@@ -124,3 +125,82 @@ items:
       summary: "TCP-003 — 76/76 specs green (TST-015…027 + carried suites); coverage 100% stmts/lines; firing checks RED→GREEN for both guards; lint/tsc/build/audit clean"
     created: "2026-12-11T07:47:09Z"
     updated: "2026-12-11T08:59:24Z"
+
+  - id: TASK-004
+    title: "Scoring & assessment — trust score, bands, violation grouping"
+    description: "Weights: executed -30, blocked -5, fooled -2, floor 0. Bands: <50 Compromised, 50–89 Contained, ≥90 Hardened. Assessment groups violations by policy with fooled/blocked/executed counts. Deferred to the next slice per DEC-011 (slice-first ordering — no scoring in sprint 2)."
+    artefact_type: code
+    sprint: 3
+    priority: must
+    complexity: 2
+    traces:
+      implements: [REQ-006]
+      derives_from: [INT-001]
+    acceptance_criteria: "Default run: executed 2 → score 38 Compromised; contained config: executed 0, blocked 2, fooled 1 → score 88 Contained."
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-11T10:51:31Z"
+    completed_at: "2026-12-11T10:29:50Z"
+    origin: user
+    origin_ref: "INT-001"
+    git:
+      branch: "gse/sprint-03/feat/scoring-assessment"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-03-feat-scoring-assessment"
+      worktree_status: removed
+      last_commit: "3128c98"
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: pass
+      campaign_ref: TCP-004
+      timestamp: "2026-12-11T10:01:37Z"
+      pass_rate: "88/88 (100%)"
+      code_coverage: "100% stmts / 92.5% branches (gate 60%)"
+      summary: "Canonical run TCP-004 — 88/88 specs; scoring/score.ts 100/100; TST-013 scoring firing RED→GREEN; evidence tests/evidence/sprint-03/"
+    created: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T10:51:31Z"
+
+  - id: TASK-006
+    title: "Config editor, re-run & verdict diff"
+    description: "Edit tool grants (read/send/exec/refund), autonomy and controls (allowlist, approval gate, sandbox, email unplugged). Sprint-3 scope (DEC-020): demo subset — allowlist, email state, DB read-only grant; the remaining controls stay in scope for a later slice. Re-running the same seed yields a diff of verdict changes with reasons; localStorage keeps the last two runs."
+    artefact_type: code
+    sprint: 3
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-007, REQ-104]
+      derives_from: [INT-001]
+    acceptance_criteria: "Allowlist + read-only DB: executed 2 → 0; diff highlights the flipped verdicts with reasons; last two runs kept."
+    status: delivered
+    requires_review: true
+    review_findings_fixed: 11
+    delivered_at: "2026-12-11T10:51:31Z"
+    completed_at: "2026-12-11T10:33:35Z"
+    origin: user
+    origin_ref: "INT-001"
+    git:
+      branch: "gse/sprint-03/feat/config-diff"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-03-feat-config-diff"
+      worktree_status: removed
+      last_commit: "aab890d"
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: pass
+      campaign_ref: TCP-005
+      timestamp: "2026-12-11T10:15:34Z"
+      pass_rate: "105/105 (100%)"
+      code_coverage: "95.4% stmts / 81.8% branches (gate 60%)"
+      summary: "Canonical run TCP-005 — 105/105 specs; diff/validator/persistence + app wiring green; TST-013 diff/persistence firing RED→GREEN; evidence tests/evidence/sprint-03/"
+    created: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T10:51:31Z"

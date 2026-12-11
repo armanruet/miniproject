@@ -640,3 +640,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [DES-011, TASK-006]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-026 — Devil's-advocate pass: two-phase checkpointed budget (split, budget unchanged)
+
+- **Sprint:** 3
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:compound
+- **Branch:** main
+- **Decision:** Adopt the two-phase checkpointed devil's-advocate pass as the default: the DA run splits into a findings phase and a verification sweep, each checkpointed, with the total step budget unchanged.
+- **Context:** The DA step-budget truncation reached its 3rd consecutive sprint (sprint 1: REVIEW+FIX close; sprint 2: REVIEW margin; sprint 3: fix-close margin) — every occurrence hit the tail after the findings set was complete. Sprint 2's methodology export (T4) proposed a scoped/checkpointed budget; sprint 3 staged the decision (raise the budget / split the pass / accept with stated rationale) at this compound.
+- **Options considered:** (a) split the pass into two checkpointed phases (findings → verification sweep), budget unchanged; (b) raise the DA step budget; (c) accept with stated rationale.
+- **Chosen:** (a) split — cost-neutral, deterministic completion exactly at the observed failure seam.
+- **Excluded alternative:** Narrowing the DA's verification scope (skipping independent reproduction) — excluded because reproduction is the pass's core value (the sprint's DA re-verified 105/105 and caught RVW-114); the friction was pass completion, not scope.
+- **Rationale:** All three occurrences truncated at the tail, never during findings; a mid-pass checkpoint makes the verification sweep completable/resumable without budget inflation. Matches the sprint-2 T4 proposal. (c) is defensible only if the course window closes the project first.
+- **Consequence horizon:**
+  - **Now:** DA runs checkpoint at the findings→verification seam; the verification sweep resumes from the checkpoint instead of truncating.
+  - **3 months:** DA passes complete deterministically at unchanged cost; the recurring tail-truncation signal retires.
+  - **1 year:** the two-phase DA shape is the standard for long verification passes; budget questions resolved by checkpointing rather than budget inflation.
+- **Reversibility:** Low cost
+- **Review trigger:** next DA pass (sprint-4 review) — verify the checkpoint lands at the findings→verification seam and the pass completes.
+- **Traces:**
+  - derives_from: [PLN-002, PLN-003]
+  - impacts: []
+- **Status:** accepted
+- **Decided by:** user
