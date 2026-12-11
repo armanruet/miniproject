@@ -403,6 +403,75 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 1
     summarized: false
 
+  # --- 2026-12-11 /gse:pause session-boundary check (axes 2–8; compound mid-flight at the Axe-3 gate) ---
+  - axis: profile_calibration
+    moment: "session_boundary:/gse:pause"
+    observation: "skip — no new drift signals: the deliberate 'local export' route choice, the Axe-3 gate deferral and the CLI workaround all match the declared advanced/supervised profile; profile_drift_signals stays empty."
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "session_boundary:/gse:pause"
+    observation: "skip — no active sprint (compound mid-flight), so no new velocity data. Forward note for sprint-2 planning: the LC03 compound has spanned multiple sessions (draft + run + resume) and is still unfinished, on top of the ≈1h57m measured cycle — the 0.65 h/pt first calibration understates close-to-close cost; recalibrate at the sprint-planning gate."
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "session_boundary:/gse:pause"
+    observation: "advise — compound close-out is the only open work, and its state was already disturbed once (stale-write clobber, repaired in e5cf6a8); the continuation now spans two channels (app paused; CLI carries the compound), so a second writer collision is possible."
+    evidence: ["e5cf6a8: 'pause state restored after stale-write clobber' — two writers crossed state once", "checkpoint documents the CLI continuation (app subagent tool-call path truncates session IDs)", "remaining work: Axe-3 gate (deferred) + Steps 4/4.5/5"]
+    severity: medium
+    decision: advise
+    recommended_action: "On resume: /gse:resume first (reloads state from disk), then finish the compound in the single documented CLI channel — avoid keeping the app session and the CLI session active at the same time."
+    dismissible: true
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "session_boundary:/gse:pause"
+    observation: "skip — no new quality data since sprint close (single-point row stands: 0H/4M/18L, health 7.5, trend improving); open items already tracked (18 LOW optional; RVW-035 DEC user call; TASK-009 reconciliation)."
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "session_boundary:/gse:pause"
+    observation: "skip — Axe-3 gate deferred (not dismissed); re-present on resume; no threshold impact (consecutive_acceptances 0, pushback_dismissed 1 < 2); sprint-2 watch: recurring acceptance-dense cluster."
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "session_boundary:/gse:pause"
+    observation: "advise — the compound-resume subagent session-ID truncation incident (ses_… → ses) exists only in the checkpoint note; it is not in the Axe-2 feedback export, whose T3 'Agent-runtime reliability' theme already carries two other runtime incidents."
+    evidence: ["checkpoint RUNTIME NOTE: app subagent tool-call path truncates session IDs; CLI continuation documented", "methodology-feedback.md: 12 observations / 6 themes — T3 covers the guardrail false positive + DA step-budget only", "route: local export; the checkpoint is not part of the consolidated feedback record"]
+    severity: low
+    decision: advise
+    recommended_action: "Before finalizing the compound (Steps 4/4.5), add the truncation incident to the local export (T3 or a new observation) so the feedback record stays complete."
+    dismissible: true
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "session_boundary:/gse:pause"
+    observation: "skip — 2 consecutive project days, bounded sittings (≈3h max on day 1; short day-2 morning check-in); no over-run, no absence; point totals below §8 guidance by DEC-003 — no cadence concern."
+    evidence: []
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T05:47:11Z"
+    sprint: 1
+    summarized: false
+
 last_activity: "/gse:deploy"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-10T15:43:16Z"            # ISO 8601 timestamp
 
