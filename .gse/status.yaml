@@ -1209,6 +1209,10 @@ activity_history:
     completed_at: "2026-12-11T14:18:41Z"
     sprint: 4
     notes: "PRODUCE TASK-007 — report export/import + validated boundary produced + merged to integration (3832c75 tests · 1a93c5a code · 3ab5e04 evidence · TCP-007); 162/162; firing extension RED→GREEN; deltas: policy-guards spec extension (mandated), frozen-spec arity fix (review-flagged); budget 3/19; next: TASK-005"
+  - activity: produce
+    completed_at: "2026-12-11T14:19:07Z"
+    sprint: 4
+    notes: "PRODUCE TASK-014+016 — folded hygiene pass produced + merged (76035a2 + eac7580 · TCP-010); credential names 3/3, .DS_Store untracked, full-history scan clean; remote-branch deletion pending user approval; budget 5/19; next: TASK-005"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:

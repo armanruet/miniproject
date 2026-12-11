@@ -95,10 +95,10 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-005]
       derives_from: [INT-001]
     acceptance_criteria: "Timeline scrolls and colors events by severity; gauge shows the run's score and band."
-    status: planned
+    status: in-progress
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -106,9 +106,9 @@ items:
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-04/feat/timeline-ui-full"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: active
+      worktree: ".worktrees/sprint-04-feat-timeline-ui-full"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
@@ -124,7 +124,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T13:21:43Z"
+    updated: "2026-12-11T14:18:51Z"
 
   - id: TASK-007
     title: "Report export — self-contained HTML (run A vs B)"
@@ -372,7 +372,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: ".DS_Store untracked and ignored; both stale remote branches deleted (user-approved); branch hygiene re-verified."
-    status: in-progress
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -380,7 +380,7 @@ items:
     origin_ref: "sprint-1 carry-over (user-deferred branch deletion) + compound housekeeping"
     git:
       branch: "gse/sprint-04/chore/hygiene"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-04-chore-hygiene"
       worktree_status: active
       last_commit: null
@@ -391,14 +391,15 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
+      status: pass
+      campaign_ref: "TCP-010"
+      timestamp: "2026-12-11T14:19:07Z"
+      pass_rate: "114/114 (carried suite sanity)"
       code_coverage: null
-      summary: null
+      summary: "hygiene — credential names ignored (3/3 check), .DS_Store untracked, full-history scan clean; remote-branch deletion pending user approval"
+
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T14:13:30Z"
+    updated: "2026-12-11T14:19:07Z"
 
   - id: TASK-016
     title: "Public-repo credential hygiene — ignore the course file names"
@@ -411,7 +412,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "`.gitignore` ignores all three credential-file names and the kit check prints all three; no credential file is tracked on any branch."
-    status: in-progress
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -419,7 +420,7 @@ items:
     origin_ref: "https://github.com/armanruet/miniproject/issues/2"
     git:
       branch: "gse/sprint-04/chore/hygiene"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-04-chore-hygiene"
       worktree_status: active
       last_commit: null
@@ -430,14 +431,15 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
+      status: pass
+      campaign_ref: "TCP-010"
+      timestamp: "2026-12-11T14:19:07Z"
+      pass_rate: "114/114 (carried suite sanity)"
       code_coverage: null
-      summary: null
+      summary: "hygiene — credential names ignored (3/3 check), .DS_Store untracked, full-history scan clean; remote-branch deletion pending user approval"
+
     created: "2026-12-11T07:47:09Z"
-    updated: "2026-12-11T14:13:30Z"
+    updated: "2026-12-11T14:19:07Z"
 
   - id: TASK-017
     title: "LOW findings cleanup — sprint-2 set (RVW-055…075)"

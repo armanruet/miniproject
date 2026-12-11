@@ -58,8 +58,8 @@ tasks:
 
 budget:
   total: 19
-  consumed: 3
-  remaining: 16
+  consumed: 5
+  remaining: 14
   # Over-budget vs the config default (5) — explicit acceptance DEC-027 (sanctioned deadline exception; cut-line armed)
 
 workflow:
@@ -91,7 +91,7 @@ workflow:
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T14:18:41Z"
+  last_evaluated: "2026-12-11T14:19:07Z"
   scope_changes:
     - timestamp: "2026-12-11T13:21:43Z"
       trigger: plan-over-budget-acceptance
@@ -115,4 +115,4 @@ risks:
     mitigation: "DEC-024 posture + new review custom check (report-import boundary hygiene); negative tests at TESTS; TASK-012 folds the validator follow-through"
 
 created: "2026-12-11T13:21:43Z"
-updated: "2026-12-11T14:18:41Z"
+updated: "2026-12-11T14:19:07Z"
