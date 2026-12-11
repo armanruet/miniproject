@@ -77,11 +77,15 @@
 
 **Strengths**
 
--
+- **Deadline control — the cut-line.** At the 19-pt sprint-4 gate, the explicit over-budget acceptance and the armed cut-line made the deadline risk visible — and the pace felt controlled. The cut-line never fired; knowing it was armed is what kept the final push calm.
+- **Learning at the exact moment.** The prompt-injection-defense session arrived at the report-boundary design — before the decisions were locked — so the lesson shaped the actual choices instead of arriving after them (LRN-009).
+- **Parallel production — four runners.** Four isolated productions ran at once (report · P1–P5 · simulator · hygiene) and merged cleanly — v0.4.0 live in about 40 minutes.
 
 **Weaknesses**
 
--
+- **Bookkeeping weight.** Evidence transcripts, record commits, state-file sweeps and the ledger are constant — every task closure was roughly five record operations. Traceability is real, but at deadline pace it reads as overhead.
+- **The end-tail doesn't fit the clock.** Review → compound → integrate is real work after the "done" — at the deadline it all had to be deferred (DEC-032), so the sprint's own hygiene lands late, in the successor sprint.
+- **Tooling and state friction.** protect-main refusing chained commits, shell permission denials mid-flow, phase-cursor slips, and branch docs going stale against main (the lane reconciliation) — small fights, repeatedly.
 
 ---
 
