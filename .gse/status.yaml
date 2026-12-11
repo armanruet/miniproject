@@ -1265,6 +1265,91 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T08:23:23Z"
     sprint: 2
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:produce"
+    observation: "No drift signals at this closure — profile_drift_signals{} stays empty; the produce closure's user-facing surface (7 inform-tier decisions accepted as a batch; scope reconciliation aligned with no Gate required) matches the declared advanced/supervised profile — the sanctioned batch-accept path retaining per-decision promote rights, consistent with sprint-1 behavior."
+    evidence:
+      - "status.yaml profile_drift_signals: {} — unchanged across today's sweeps"
+      - "produce-TASK-015.md: Inform-tier Decisions (7) — accepted as a batch by the user; Scope Reconciliation — 37 deltas aligned, no Gate"
+      - "learning_preambles: all sprint-2 offers accepted quick (LRN-004/005/006); cap closed 3/3 — consistent with the established pattern"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:produce"
+    observation: "Second consecutive exact budget fill — sprint 2 consumed 3/3 (100%) at production close (sprint 1: 3/3 delivered). Raw front-half span: PLAN→PRODUCE-close ≈51m (07:49:17Z→08:40:21Z) vs sprint 1's ≈90m for the same 3 pts — and sprint 2 includes an extra preview step in the sequence. REVIEW/DELIVER tail still pending; full-cycle recalibration stays scheduled at sprint close (compound sweep) — not duplicated here. No velocity_risk; no stall (TASK-015 moved this activity)."
+    evidence:
+      - "plan.yaml.budget: consumed 3 / remaining 0 (total 3); TASK-015 (3 pts) produced, status review"
+      - "plan.yaml.workflow: plan 07:49:17Z → produce 08:40:21Z ≈ 51m; sprint-1 plan-summary: PLAN 13:35:51Z → produce 15:05:56Z ≈ 90m (3/3 delivered)"
+      - "sprint-1 calibration 0.65 h/pt (1h57m PLAN→DELIVER) — sharpened next at the close sweep"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:produce"
+    observation: "Produce closure completed its canonical sequence — ATDD held (specs e030cc4 committed failing/frozen → impl e0b8235 green without touching them → policy+firing 0778d49), scope reconciliation aligned (37 deltas, no Gate), inform-tier batch accepted, TASK-015 → review, closure records committed (main db0933d). The slice is squashed onto gse/sprint-02/integration (301e2aa) — REVIEW works from the post-closure branch state; feature branch retained at 0778d49. Three declared handoffs await REVIEW (executed-count position ↔ frozen TST-024; authored-order map; 4 unregistered unit specs — deliberately no invented TST ids). No skips, re-runs, or out-of-sequence steps (workflow.skipped: []). Carries unchanged, user-deferred: main 17 commits ahead of origin/main; 2 stale remote sprint-01 branches."
+    evidence:
+      - "produce-TASK-015.md: Scope Reconciliation 'No Gate required'; manual-testing block; 7 inform-tier decisions"
+      - "git: main@db0933d 'gse(produce): TASK-015 closure records — TCP-003, traceability fills, review transition'; gse/sprint-02/integration@301e2aa 'squash-merge TASK-015 vertical slice into integration' (49 files, +3049/−187 vs scaffold base); feature 0778d49; worktrees clean"
+      - "campaign TCP-003 Notes: ATDD frozen-diff verified clean; firing protocol per LRN-006 (byte-identical restoration); jsdom dev-only (0 bundle occurrences); three flags handed to REVIEW/UX"
+      - "plan.yaml.workflow: produce completed 08:40:21Z; active: review; skipped: []; closure records fully committed (working tree clean at sweep)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:produce"
+    observation: "First sprint-2 production row — strongest yet and fully green: TCP-003 76/76 specs (incl. carried sprint-1 suites 35/35), coverage 100% stmts/lines · 90.9% branches, lint/tsc/build clean, audit 0; both new guards firing-verified RED→GREEN with byte-identical restoration (LRN-006 protocol executed, not just described). Zero HIGH project-wide to date; sprint-2 rows so far: REQS 0H/3M/3L · DESIGN 0H/1M/5L · PREVIEW 0H/3M/3L · PRODUCE 0 failures. Still below the ≥3-sprint trend threshold — first real trend read at sprint close; the sprint-1 watch theme (static-guard verification depth) is discharged into evidence — the firing-probe pattern holds."
+    evidence:
+      - "campaign-2026-12-11-TASK-015.md: 76/76 (100%), 0 failed; coverage 100% stmts (72/72) / 90.9% branches (two defensive totality guards); six firing-check transcripts"
+      - "produce-TASK-015.md: TST-027 RED→GREEN; lint · tsc · build exit 0; audit 0 vulnerabilities"
+      - "ledger: sprint-1 production rows 100% (TCP-001/TCP-002); REVIEW 0H/4M/18L → 4M root-caused fixed"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:produce"
+    observation: "No gate-sequence trigger — the closure's gates resolved on sanctioned paths (scope reconciliation: no Gate required; inform-tier batch accepted) with P16 counters unmoved (consecutive_acceptances 0; pushback_dismissed 1 < 2; no counters.py write). Any gate-sequence engagement check for counter transitions belongs to its own dispatch — not duplicated; counter-staleness backstop already logged at the 07:31:32Z go sweep. Sprint-2 watch (recurring acceptance-dense cluster) carries unchanged."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0 / pushback_dismissed 1; counters_last_write still 2026-12-10T15:22:40Z"
+      - "produce-TASK-015.md: 'No Gate required' (scope reconciliation); inform-tier batch accepted"
+      - "workflow_observations: engagement watch carried from sprint-1 close; staleness note at 07:31:32Z go sweep"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:produce"
+    observation: "No deviations — closure used only sanctioned paths (ATDD commit sequence; scope reconciliation; inform-tier summary; TASK-015 → review per the lifecycle machine); zero methodology-deviation DECs added (DEC-012 remains the single resolved historical record). plan.yaml.workflow.skipped: [] — no skips across sprint 2 to date."
+    evidence:
+      - "0 methodology-deviation DECs from this closure"
+      - "plan.yaml.workflow: collect→assess→plan→reqs→design→preview→tests→produce; skipped: []"
+      - "backlog TASK-015.status: review — canonical planned→in-progress→review path"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:produce"
+    observation: "No sustainability trigger — mid-sprint activity closure, not a session boundary; continuous bounded morning sitting (go 07:31:32Z → produce close 08:40:21Z ≈ 70m), the project day's second bounded sitting. Sprint total stands at 3 pts (deliberate mini-sprint per DEC-003/PLN-002) — §8 point-total read and deadline-math recheck stay scheduled at sprint close per the promotion advise. No over-run, no absence; no stall signal — TASK-015's transition to review is progress the next go/resume check will see."
+    evidence:
+      - "activity flow 07:31:32Z→08:40:21Z (≈70m) plus closure/sweep tail — bounded"
+      - "plan.yaml.budget: 3/3 consumed; sprint total 3 pts"
+      - "workflow_observations: sustainability advise delivered at promotion 07:42:06Z — not duplicated"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:45:00Z"
+    sprint: 2
+    summarized: false
 
 last_activity: "/gse:produce"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T08:40:21Z"            # ISO 8601 timestamp
