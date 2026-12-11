@@ -85,6 +85,6 @@ describe('TST-042 — reload restores the last two runs; malformed state falls b
     initApp(freshRoot(), { storage: s });
     const text = document.body.textContent ?? '';
     expect(text).toContain("Saved runs couldn't be restored");
-    expect(text).toContain('Trust score: 38');
+    expect(text).toContain('Default run — 38 · Compromised');
   });
 });
