@@ -560,3 +560,42 @@ items:
 
     created: "2026-12-11T10:51:31Z"
     updated: "2026-12-11T14:02:42Z"
+
+  - id: TASK-020
+    title: "Final demo slides — docs/demo/slides.md (7-minute deck)"
+    description: "Write the final demo slides in Markdown from the project's GSE-One files and code: intro · delivered (features/qualities/artefacts tables) · numbers (git ls-files + wc -l; coverage) · GSE-One strengths/weaknesses (presenter-written). Quick path (frozen sprint): pool task, delivered on its own."
+    artefact_type: doc
+    sprint: null
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "docs/demo/slides.md exists: one slide per part separated by ---; three delivered tables (features/qualities/artefacts); real counts (git ls-files + wc -l) and the coverage table with commands+output in an Appendix slide; empty Strengths/Weaknesses lists; committed with any tool-changed files."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "quick"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T14:32:00Z"
+    updated: "2026-12-11T14:32:00Z"
