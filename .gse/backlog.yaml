@@ -13,22 +13,22 @@ items:
     title: "Deterministic simulator — seed + scenario + agent config produce one ordered timeline"
     description: "Pure TypeScript simulator; same seed + scenario + config reproduces identical events, order and text. Emits reads, decisions and tool calls as timeline events. First slice (TASK-015, DEC-011) covers a minimal subset — Poisoned Inbox, seed 7, default config; the remaining scope stays here."
     artefact_type: code
-    sprint: null
+    sprint: 4
     priority: must
     complexity: 3
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Seed 7 + Poisoned Inbox + default config → exactly 8 timeline events (3 reads, 3 decisions, 2 tool calls); re-run → identical events, order, text."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/feat/simulator-full"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -46,28 +46,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-003
     title: "Policy engine — P1–P5 evaluated on every event"
     description: "Five policies: data boundary, permission scope, goal integrity, external allowlist, high-impact gate. Rules only, never heuristics; every event gets one verdict: clear / fooled / blocked / executed. Slice-first (DEC-011): the first slice ships only the policies the Poisoned Inbox scenario trips; the full P1–P5 scope stays here."
     artefact_type: code
-    sprint: null
+    sprint: 4
     priority: must
     complexity: 3
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Allowlist on → both poison sends blocked; email unplugged → fooled only; verdicts pinned per fixture."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/feat/policy-engine-full"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -85,28 +85,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-005
     title: "Timeline & assessment UI — DOM timeline + Canvas trust gauge"
     description: "Scrollable severity-colored timeline: read → decision → tool call → policy verdict. Canvas trust gauge and risk strip; scenario picker. Slice-first (DEC-011): sprint 2 ships only the plain-list timeline inside TASK-015; severity colors, gauge and picker stay here."
     artefact_type: code
-    sprint: null
+    sprint: 4
     priority: must
     complexity: 3
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Timeline scrolls and colors events by severity; gauge shows the run's score and band."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/feat/timeline-ui-full"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -124,28 +124,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-007
     title: "Report export — self-contained HTML (run A vs B)"
     description: "Export a self-contained .html with embedded JSON of both runs; the file parses back to both timelines exactly. Works offline."
     artefact_type: code
-    sprint: null
+    sprint: 4
     priority: must
     complexity: 2
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Exported report round-trips: parsing it back yields both timelines' exact verdicts."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/feat/report-export"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -163,28 +163,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-008
     title: "Test suite — determinism, pinned verdicts, score bounds, diff, report round-trip"
     description: "Vitest specs for logic: seed determinism, pinned policy verdicts per fixture, score bounds, diff correctness, report round-trip — no network in CI."
     artefact_type: test
-    sprint: null
+    sprint: 4
     priority: must
     complexity: 2
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Suite green; every pinned fixture assertion deterministic across repeated runs."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/test/suite-closeout"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -202,7 +202,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-009
     title: "Deploy — multi-stage Dockerfile (Node build → nginx:alpine)"
@@ -286,22 +286,22 @@ items:
     title: "Runtime validator at the first trust boundary (DEC-006 follow-through)"
     description: "Add and place a runtime validator at the first real boundary — localStorage, report import or user packs (DEC-006 deferred runtime validation until then; review trigger recorded). Sprint-1 Technical Debt row 2, routed by /gse:integrate. Pairs with the queued LEARN session 'Runtime validation at the first boundary'."
     artefact_type: code
-    sprint: null
+    sprint: 4
     priority: should
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: [DEC-006]
     acceptance_criteria: "At the first boundary, parsed data passes a runtime validator with negative tests (malformed input rejected); DEC-006 revisited in light of the placement decision."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "DEC-006 (sprint-01); review trigger recorded"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/feat/report-boundary-validator"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -319,28 +319,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-013
     title: "Close REQ-101 / REQ-002 measurement gaps (offline test + AC3 naming)"
     description: "Run a network-denied suite (or add an equivalent negative-build check) to measure REQ-101's offline constraint, and pin REQ-002 AC3's naming clause or amend its wording (RVW-028 / RVW-029). Sprint-1 Technical Debt row 3, routed by /gse:integrate."
     artefact_type: test
-    sprint: null
+    sprint: 4
     priority: should
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "REQ-101 offline constraint verified by a network-denied suite run (or equivalent negative check); REQ-002 AC3 wording pinned or amended; both gaps closed."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-028, RVW-029"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/test/measurement-gaps"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -358,28 +358,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-014
     title: "Repo hygiene — untrack .DS_Store; delete stale remote sprint branches"
     description: "Housekeeping: untrack the committed .DS_Store and add it to .gitignore; delete the two stale remote sprint branches (origin/gse/sprint-01/feat/scaffold, origin/gse/sprint-01/integration @ 8a6a532 — deletion user-deferred). Sprint-1 Technical Debt rows 4-5 (housekeeping half — TASK-009 reconciliation stays on its own pool item). Routed by /gse:integrate."
     artefact_type: config
-    sprint: null
+    sprint: 4
     priority: could
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: ".DS_Store untracked and ignored; both stale remote branches deleted (user-approved); branch hygiene re-verified."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "sprint-1 carry-over (user-deferred branch deletion) + compound housekeeping"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/chore/hygiene"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -397,28 +397,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-016
     title: "Public-repo credential hygiene — ignore the course file names"
     description: "Advisor ticket #2 (accepted 2026-12-11): the public repository must ignore the course credential file names — add `.env`, `.env.training` and `env-training.txt` to `.gitignore`, run the kit's check (it must print all three names), and keep the course file outside the project folder once its lines live in `.env`. No leak exists today on any branch (advisor-verified; re-checked locally) — preventive. Folds with the TASK-014 hygiene pass."
     artefact_type: config
-    sprint: null
+    sprint: 4
     priority: should
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "`.gitignore` ignores all three credential-file names and the kit check prints all three; no credential file is tracked on any branch."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: advisor
     origin_ref: "https://github.com/armanruet/miniproject/issues/2"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/chore/hygiene"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -436,7 +436,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:47:09Z"
-    updated: "2026-12-11T07:47:09Z"
+    updated: "2026-12-11T13:21:43Z"
 
   - id: TASK-017
     title: "LOW findings cleanup — sprint-2 set (RVW-055…075)"
@@ -481,22 +481,22 @@ items:
     title: "Evidence hygiene — pre/post hashes in the firing protocol + artifact-aware coverage caveats (RVW-073/074)"
     description: "Amend the firing-probe protocol (LRN-006 and its test-strategy references) to capture pre/post shasum in transcripts; annotate 0-statement artifact rows (e.g., src/main.ts) with the campaign's caveat instead of a raw 100 % row. Sprint-2 Technical Debt row 2, routed by /gse:integrate (2026-12-11)."
     artefact_type: doc
-    sprint: null
+    sprint: 4
     priority: could
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "Firing protocol retains pre/post hashes in future transcripts; artifact-aware coverage caveats defined and applied at the next test touch."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-073, RVW-074"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/docs/evidence-hygiene"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -514,27 +514,27 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T09:12:51Z"
-    updated: "2026-12-11T09:12:51Z"
+    updated: "2026-12-11T13:21:43Z"
   - id: TASK-019
     title: "Test-run isolation — exclude `.worktrees/**` from vitest discovery"
     description: "Running `npm test` from the project root with sprint worktrees under `.worktrees/` globs their spec files too (sprint-3 delivery verification: 53 files/307 tests vs 19 files/114 tests clean). Add a vitest `exclude` for `**/.worktrees/**` (or an equivalent root filter). Found at the sprint-3 delivery run."
     artefact_type: config
-    sprint: null
+    sprint: 4
     priority: should
     complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "From the project root with sprint worktrees present under `.worktrees/`, `npm test` counts only the main checkout's specs; vitest exclude covers `**/.worktrees/**`."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: ad-hoc
     origin_ref: "sprint-3 delivery run"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/chore/vitest-exclude"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -552,4 +552,4 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T10:51:31Z"
-    updated: "2026-12-11T10:51:31Z"
+    updated: "2026-12-11T13:21:43Z"

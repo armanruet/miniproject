@@ -4,87 +4,103 @@
 # This is the AUTHORITATIVE schema — plan.md and spec reference this template.
 
 version: 1
-id: "PLN-003"
-sprint: 3
+id: "PLN-004"
+sprint: 4
 mode: full
-status: completed
-goal: "Sprint 3 — The config-diff demo: reconfigure → same-seed re-run → verdict diff (score bands; the run flips to Contained)"
+status: active
+goal: "Sprint 4 — the final push: complete the product per the card (report · full policies P1–P5 · full simulator · full timeline UI) + remaining debts; delivered before day-6 11:30"
 
 tasks:
-  - id: TASK-004
+  - id: TASK-019
     order: 1
-    complexity: 2
-    branch: gse/sprint-03/feat/scoring-assessment
-  - id: TASK-006
+    complexity: 1
+    branch: gse/sprint-04/chore/vitest-exclude
+  - id: TASK-007
     order: 2
+    complexity: 2
+    branch: gse/sprint-04/feat/report-export
+  - id: TASK-003
+    order: 3
     complexity: 3
-    branch: gse/sprint-03/feat/config-diff
+    branch: gse/sprint-04/feat/policy-engine-full
+  - id: TASK-002
+    order: 4
+    complexity: 3
+    branch: gse/sprint-04/feat/simulator-full
+  - id: TASK-005
+    order: 5
+    complexity: 3
+    branch: gse/sprint-04/feat/timeline-ui-full
+  - id: TASK-008
+    order: 6
+    complexity: 2
+    branch: gse/sprint-04/test/suite-closeout
+  - id: TASK-012
+    order: 7
+    complexity: 1
+    branch: gse/sprint-04/feat/report-boundary-validator
+  - id: TASK-013
+    order: 8
+    complexity: 1
+    branch: gse/sprint-04/test/measurement-gaps
+  - id: TASK-014
+    order: 9
+    complexity: 1
+    branch: gse/sprint-04/chore/hygiene
+  - id: TASK-016
+    order: 10
+    complexity: 1
+    branch: gse/sprint-04/chore/hygiene
+  - id: TASK-018
+    order: 11
+    complexity: 1
+    branch: gse/sprint-04/docs/evidence-hygiene
 
 budget:
-  total: 5
-  consumed: 5
-  remaining: 0
+  total: 19
+  consumed: 0
+  remaining: 19
+  # Over-budget vs the config default (5) — explicit acceptance DEC-027 (sanctioned deadline exception; cut-line armed)
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-11T09:20:11Z"
-      notes: "Sprint-3 opening — internal inventory: 107 project files (src 28 / tests 30 / docs 38); sprint-01+02 complete (v0.2.0 live); sprint-03 seeded; audit 0; 0 runtime deps"
+      completed_at: "2026-12-11T12:58:15Z"
+      notes: "Sprint-4 opening — internal inventory: 164 project files; sprint-04 seeded; 0 runtime deps; carries: the 11 pool items"
     - activity: assess
-      completed_at: "2026-12-11T09:21:04Z"
-      notes: "Gap analysis — 4/9 covered (up from 2/9), 5/9 partial all pooled, 0 uncovered, 0 new gaps"
+      completed_at: "2026-12-11T13:01:22Z"
+      notes: "Gap analysis — 4/9 covered, 5/9 partial all pooled, 0 uncovered, 0 new gaps"
     - activity: plan
-      completed_at: "2026-12-11T09:25:47Z"
-      notes: "Sprint 3 planned — 5 pts (config-diff demo: TASK-004 + TASK-006; budget widened 3→5 per DEC-018); LOW ledger waived (DEC-019); integration branch gse/sprint-03/integration"
-    - activity: reqs
-      completed_at: "2026-12-11T09:41:12Z"
-      notes: "REQS — REQ-006 (scoring), REQ-007 (config-diff), REQ-104 (boundary validation) approved; elicitation: diff plain-list · editor subset (DEC-020) · score text-lines; score pinned 38 (DEC-021); analyst RVW-076…078 resolved; OQ-013 → DESIGN"
-    - activity: design
-      completed_at: "2026-12-11T09:47:58Z"
-      notes: "DESIGN — DES-008…011 + DEC-022…025 (persistence inputs-only · hand-rolled validator · dbReadOnly · report-import posture); security pass 0H/1M/2L — RVW-079 closed by amendment, 080/081 noted; OQ-009 + OQ-013 resolved"
-    - activity: preview
-      completed_at: "2026-12-11T09:53:17Z"
-      notes: "PREVIEW — scaffold-as-preview (cce68a6): editor/score/diff placeholders, build 0 + suite 79/79; UX pass 0H/3M/5L — pins: both-run score labels (RVW-082), order score→violations→editor→diff→timeline (RVW-084); RVW-083 + LOWs → UX Notes"
-    - activity: tests
-      completed_at: "2026-12-11T09:54:35Z"
-      notes: "TESTS — strategy updated (carried; 60% target extends to the new modules) + TST-028…042 derived + TST-013 boundary amendment accepted (scoring/diff/persistence); auto-review zero triggers; posture auto (ATDD)"
-    - activity: produce
-      completed_at: "2026-12-11T10:16:00Z"
-      notes: "Both tasks produced — TASK-004 (scoring; TCP-004) and TASK-006 (config-diff, persistence; TCP-005); 105/105 specs · coverage 95.4% stmts · budget 5/5; both at review"
-    - activity: fix
-      completed_at: "2026-12-11T10:33:35Z"
-      notes: "FIX — 8 MEDIUMs + 3 wording corrections closed (regression tests 82daa37 + patches 6eb2228; suite 114/114); TASK-006 → done; 19 LOWs carried"
-    - activity: deliver
-      completed_at: "2026-12-11T10:51:05Z"
-      notes: "DELIVER — merge --no-ff 3c53430 (Gate-approved); v0.3.0 tagged; cleanup: 2 worktrees + 3 branches (4 backup tags); DEC-016 lane drill outcome (exit 0) recorded; release notes + PLN-003 snapshot"
-  active: ""
-  pending: []
+      completed_at: "2026-12-11T13:21:43Z"
+      notes: "Sprint 4 planned — FULL COVERAGE: all 11 pool items (19 pts); over-budget accepted (DEC-027; default 5 kept); cut-line armed (T1 ≈21:00 / T2 ≈09:00); card core never cut; integration branch gse/sprint-04/integration"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T10:51:05Z"
+  last_evaluated: "2026-12-11T13:21:43Z"
   scope_changes:
-    - timestamp: "2026-12-11T09:25:47Z"
-      trigger: plan-budget-calibration
-      description: "Budget widened 3 → 5 (DEC-018, DEC-003 review trigger) to hold the config-diff demo whole"
-      budget_impact: "+2 pts"
-    - timestamp: "2026-12-11T10:29:50Z"
-      trigger: review
-      description: "Sprint-3 review — 30 findings (0 HIGH / 8 MEDIUM / 22 LOW) → fix inserted"
-      budget_impact: "0"
+    - timestamp: "2026-12-11T13:21:43Z"
+      trigger: plan-over-budget-acceptance
+      description: "Sprint 4 planned at 19 pts against the 5-pt default — explicit over-budget acceptance per user directive (full card coverage before deadline); DEC-027; DEC-018 review discharged ('keep 5 — sanctioned exception')"
+      budget_impact: "+14 pts vs default"
+    - timestamp: "2026-12-11T13:21:43Z"
+      trigger: plan-cut-line
+      description: "Clock-triggered cut-line armed: T1 ≈21:00 (drop debts first — TASK-013/018/014·016, then TASK-008); T2 ≈09:00 (unproduced drops per cut-line; close runs on done work). Card core (TASK-007/003/002/005) never cut."
+      budget_impact: "conditional -1…-6 pts"
   alerts: []
 
 risks:
-  - description: "Course deadline vs remaining scope — roughly one sprint fits before the day-6 11:30 target; the pool cannot fit either way"
+  - description: "Fixed 19-pt scope vs a one-day-and-a-half window — the end-loaded close (review/fix/deliver) is the fatigue-and-balloon risk"
     likelihood: high
-    mitigation: "Slice-first (DEC-011): this sprint is the strongest remaining demo increment (the config-diff centrepiece from project.md); partial delivery expected and demoable"
-  - description: "First runtime boundary crossed — TASK-006 reads/writes localStorage and can receive malformed state"
+    mitigation: "Clock-triggered cut-line (debts → TASK-008); mid-sprint full-suite checkpoint; DEC-026 two-phase DA; close on the freshest block; partial delivery sanctioned"
+  - description: "Full P1–P5 policy expansion changes verdict distributions across scenarios — ripple risk into pinned fixtures"
     likelihood: medium
-    mitigation: "DEC-006 trigger: runtime-validator placement decided at DESIGN (pairs with TASK-012); negative tests at TESTS; B2 deep LEARN session queued for this boundary"
-  - description: "Shared-surface overlap — TASK-004 and TASK-006 both touch src/main.ts / src/ui/"
+    mitigation: "Slice pins stay stable by design (P2/P3/P5 rules do not fire on the Poisoned-Inbox slice path); regression suite at each step; sequential tasks through gse/sprint-04/integration"
+  - description: "Report import is the second trust boundary — malformed payloads must fail modeled, not crash"
     likelihood: medium
-    mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
+    mitigation: "DEC-024 posture + new review custom check (report-import boundary hygiene); negative tests at TESTS; TASK-012 folds the validator follow-through"
 
-created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T10:51:05Z"
+created: "2026-12-11T13:21:43Z"
+updated: "2026-12-11T13:21:43Z"

@@ -666,3 +666,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: []
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-027 — Sprint 4 plan: full-coverage scope with explicit over-budget acceptance (deadline exception)
+
+- **Sprint:** 4
+- **Type:** scope
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic
+- **Branch:** gse/sprint-04/integration
+- **Decision:** Plan sprint 4 as the full-coverage sprint — all 11 remaining pool items (TASK-002/003/005/007/008 + TASK-012/013/014/016/018/019, 19 pts) — against the 5-pt default budget, accepted explicitly as the sanctioned deadline exception. The default budget stays 5; a clock-triggered cut-line is armed (T1 ≈21:00: drop debts first — TASK-013/018/014·016, then TASK-008; T2 ≈09:00: unproduced items drop per cut-line; the close runs on done work). Card core (TASK-007/003/002/005) never cut.
+- **Context:** User directive: after sprint 4 the product must be ready per the card (`docs/project.md` R1–R4); course delivery at day-6 11:30 leaves exactly one sprint. Plan Step 4 (Hard guardrail) fired: 19 > 5. Coach retrospective (sprint-promotion call, 2026-12-11T13:20:36Z) advised: high-severity velocity read ("~3.8× budget; plausible only with the cut-line intact; the correct mechanism is explicit acceptance; capture planned-vs-actual at close"), medium sustainability (clock-triggered cut-line; close on the freshest block; no all-nighter) and medium workflow (sequencing 019→007→003→002→005→008→debts; mid-sprint full-suite checkpoint; DEC-026 two-phase DA at review).
+- **Options considered:** (a) full coverage, over-budget accepted; (b) card core only (13 pts); (c) defer to two sprints; (d) widen the budget constant 5→19.
+- **Chosen:** (a).
+- **Excluded alternative:** (c) two sprints — excluded: impossible before the deadline; the real alternative was (b) card-core-only, which the user overrode (debts included). (d) excluded: an unmeasured 4× widening would corrupt the capacity model (DEC-018's discipline: no widening without a probe event; the "capacity probe" — first non-exact fill — now fires accidentally in sprint 4 and its actuals get captured for the post-course read).
+- **Rationale:** Deadline-driven completion; explicit acceptance keeps the calibration model honest (default 5; three exact fills stand as capacity data), makes review pressure visible by design, and equips the sprint with a real safety valve (cut-line) instead of silent over-scoping.
+- **Consequence horizon:**
+  - **Now:** plan.yaml PLN-004 carries 19/5; early `budget_pressure` alerts expected (Inform-tier by contract); REVIEW will flag the over-budget by design; mid-sprint full-suite checkpoint; close protections (DEC-026 DA split).
+  - **3 months:** the calibration record shows one sanctioned exception with planned-vs-actual captured; capacity model unchanged.
+  - **1 year:** if over-budget-at-deadline repeats as a pattern, it reads as scope inflation — flagged for the post-course calibration sweep; otherwise it stays a single annotated exception.
+- **Reversibility:** Low cost — the cut-line steps down the scope at any moment; unproduced items return to the pool.
+- **Review trigger:** sprint-4 close (/gse:compound) — capture planned-vs-actual (points, hours, findings, cut-line firings); DEC-018 review discharged here as "keep 5 — sprint 4 = sanctioned exception".
+- **Traces:**
+  - derives_from: [PLN-004, DEC-018]
+  - impacts: [TASK-002, TASK-003, TASK-005, TASK-007, TASK-008, TASK-012, TASK-013, TASK-014, TASK-016, TASK-018, TASK-019]
+- **Status:** accepted
+- **Decided by:** user
