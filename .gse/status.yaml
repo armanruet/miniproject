@@ -117,6 +117,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: quick
     lrn_ref: "LRN-005"
     timestamp: "2026-12-11T08:07:57Z"
+  - topic: "Firing-probe verification — designing the DOM-sink ban policy test (RVW-042) so it must fail when the ban is absent."
+    offered_at: "2026-12-11T08:14:25Z"
+    sprint: 2
+    response: quick
+    lrn_ref: "LRN-006"
+    timestamp: "2026-12-11T08:24:42Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -1159,9 +1165,109 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T08:12:33Z"
     sprint: 2
     summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:tests"
+    observation: "B1 'Firing-probe verification' (quick, ACCEPTED) has reached its scheduled just-in-time context — /gse:tests is deriving the sprint-2 slice's test set, including the DOM-sink ban policy test candidate (RVW-042): the project's first probe-design moment, where the test's subject is whether a guard fires, so the concept shapes the spec before it freezes at PRODUCE. Proposed topic: 'Firing-probe verification — designing the DOM-sink ban policy test (RVW-042) so it must fail when the ban is absent: assert the guard fires on an adversarial DOM-sink payload and stays silent on benign writes.'"
+    evidence:
+      - "Queue: B1 accepted (quick), scheduled for 'its first probe/test-fire context'; preview-start note set its just-in-time home = TESTS/PRODUCE"
+      - "Live match: TESTS derives TST-015+ for REQ-003/004/005, incl. the RVW-042 DOM-sink ban policy probe and the slice's guard-ish specs — probe design is happening now"
+      - "Goal overlap: learning_goals 'Testing & verification' and 'AI security & prompt injection' are both exercised by the RVW-042 policy probe"
+      - "Safeguards clear: no covering LRN on topic, no prior not-interested/not-now for it, sprint cap 2/3 (one slot available), detected_gaps empty, axis enabled"
+    severity: low
+    decision: propose
+    timestamp: "2026-12-11T08:14:25Z"
+    sprint: 2
+    summarized: false
+    topic: "Firing-probe verification"
+    suggested_depth: quick
+    response: quick
+    lrn_ref: "LRN-006"
+  - axis: profile_calibration
+    moment: "activity_close:/gse:tests"
+    observation: "No drift signals at this closure — the TESTS interactions match the declared advanced/supervised profile: B1 'Firing-probe verification' was delivered at its scheduled moment (quick session accepted) and the TST-027 proposal gate closed accepted without friction; nothing new versus today's steady-state sweeps — profile_drift_signals{} stays empty."
+    evidence:
+      - "learning_preambles: B1 'Firing-probe verification' — quick acceptance delivered in-activity, LRN-006 written; consistent with the established pattern (all sprint-2 preambles accepted quick, no declines)"
+      - "status.yaml profile_drift_signals: {} — unchanged across today's sweeps (07:25Z–08:12Z)"
+      - "TST-027 accepted at its proposal gate — no rephrasing, vocabulary, or verbosity friction observed"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:tests"
+    observation: "Velocity is not computable at TESTS close — sprint 2 remains pre-PRODUCE (budget 0/3 consumed; TASK-015 not started), so there is no throughput or estimate-vs-consumed signal to trend yet; the recalibration was discharged at the sprint-promotion gate and the next velocity read lands with PRODUCE/sprint close."
+    evidence:
+      - "plan.yaml: PLN-002 active; budget 0/3, remaining 3; TASK-015 (3 pts, vertical slice) awaiting PRODUCE — ATDD with TASK-015's acceptance specs first"
+      - "workflow_observations 07:42:06Z: recalibration advise delivered at sprint promotion — not duplicated here"
+      - "status.yaml sessions_without_progress: 2 — benign interregnum analyzed at the 07:31:32Z go sweep; unchanged"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:tests"
+    observation: "TESTS closed canonically — carried strategy updated in place (sprint-2 revisions: jsdom per-file for the slice's UI specs; 60% coverage target scoped to the new modules; E2E/visual deferrals remain documented strategy posture) and 13 TSTs derived (TST-015…027) covering all three slice REQs plus the RVW-042 policy guard; auto-review passes fired zero triggers by design (13 < 20; domain not security-sensitive; no quality-gap tests); no skips, re-runs, or out-of-sequence steps."
+    evidence:
+      - "test-strategy.md: REQ-003/004/005 → TST-015…027 — simulator ordering/determinism/reasoning/run-identity; policy invariants (one verdict per event, pinned 5/1/2 profile with executed 2, identical re-evaluation); jsdom timeline UI (ordered list, verdict text, count, row content, injection-payload probe); TST-027 = DOM-sink ban policy test from RVW-042, accepted at proposal gate"
+      - "Auto-review passes: no triggers fired (domain not in the security-sensitive list; 13 TSTs < 20; no quality-gap tests) — canonical result, nothing to escalate"
+      - "plan.yaml.workflow: tests closing — pending advances to [produce, review, deliver]; skipped: [] (no skips in sprint 2); the E2E/visual deferral is strategy content, not a workflow skip"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:tests"
+    observation: "No trend movement possible below the ≥3-sprint threshold, but the closure adds a constructive data point — the RVW-042 MEDIUM (DESIGN security pass) completed its loop into an executable policy test (TST-027), and the 13 derived TSTs pin observable invariants (ordering, determinism, single-verdict, re-evaluation identity) ahead of PRODUCE; sprint-2 rows stand at 0 HIGH throughout."
+    evidence:
+      - "TST-027 mechanizes RVW-042 end-to-end: design finding → ESLint DOM-sink ban + injection-payload spec (design closure) → executable policy test"
+      - "sprint-2 rows so far: REQS 0H/3M/3L · DESIGN 0H/1M/5L · PREVIEW 0H/3M/3L · TESTS: no findings row (auto-review zero triggers by design)"
+      - "1 closed sprint of comparable history — first real trend read lands after sprint 2 closes"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:tests"
+    observation: "No gate-sequence trigger — the activity's single proposal gate (TST-027) closed accepted, and the P16 counters held below all thresholds (consecutive_acceptances 0; pushback_dismissed 1 < 2); no dismissal or near-threshold acceptance run; the sprint-2 watch (recurring acceptance-dense cluster) carries unchanged."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0 / pushback_dismissed 1 — no counters.py write recorded for this activity, no thresholds in play"
+      - "TST-027 acceptance is a designed proposal gate (review finding → test), consistent with this morning's gate cadence — not a rubber-stamp cluster"
+      - "B1 quick session accepted — engagement-positive; logged under the pedagogy axis"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:tests"
+    observation: "No deviations — TESTS ran its canonical flow (strategy update → TST derivation → auto-review passes → closure); the RVW-042 → TST-027 conversion is the sanctioned design-finding→test path; DEC-012 remains the single resolved historical deviation record project-wide."
+    evidence:
+      - "0 methodology-deviation DECs from this closure — journal holds only DEC-012 (sprint-1 preview skip, formally recorded at sprint-2 planning)"
+      - "plan.yaml.workflow.skipped: [] — no skips in sprint 2 so far"
+      - "Auto-review trigger set computed per spec and none fired — the pass ran as specified, nothing bypassed"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:tests"
+    observation: "No sustainability trigger — mid-sprint activity closure, not a session boundary; continuous bounded morning flow (go 07:31Z → preview close 08:13Z → tests close ≈08:23Z); budget 0/3 consumed pre-PRODUCE — no cadence or §8 point-total concern."
+    evidence:
+      - "activity flow: collect 07:37:44Z → assess 07:41:38Z → plan 07:49:17Z → reqs 07:54:44Z → design 08:05:40Z → preview 08:13:37Z → tests closing — short bounded sittings"
+      - "plan.yaml budget: 0/3 consumed; TASK-015 (3 pts) enters PRODUCE next — no overrun signal"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:23:23Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:preview"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:13:37Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:24:42Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1179,6 +1285,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:13:37Z"
     sprint: 2
     notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers committed on integration 685083f); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs approved as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved; inform-tier 3 accepted"
+  - activity: tests
+    completed_at: "2026-12-11T08:24:42Z"
+    sprint: 2
+    notes: "Test strategy updated in place (jsdom per-file for the slice's UI specs; 60% target scoped to the new modules; E2E/visual still deferred) + 13 TSTs derived (TST-015…027: simulator ordering/determinism/reasoning/run-identity; policy invariants incl. executed 2; jsdom render suite + injection-payload probe; TST-027 DOM-sink ban policy test accepted); auto-review passes: no triggers (13 < 20; domain not listed as security-sensitive); B1 firing-probe quick delivered (LRN-006)"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change

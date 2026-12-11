@@ -42,12 +42,15 @@ workflow:
     - activity: preview
       completed_at: "2026-12-11T08:13:37Z"
       notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs parked as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-11T08:24:42Z"
+      notes: "Strategy updated (carried; jsdom per-file, 60% scoped) + TST-015…027 derived; TST-027 DOM-sink policy test accepted; auto-review zero triggers; B1 firing-probe quick delivered"
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:13:37Z"
+  last_evaluated: "2026-12-11T08:24:42Z"
   scope_changes: []
   alerts: []
 
