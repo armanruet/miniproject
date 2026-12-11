@@ -1,0 +1,88 @@
+$ npx vitest run src/policy-guards.spec.ts -t "TST-027"
+# Firing check (LRN-006) — TASK-015 phase 2, TST-027 / eslint.config.js.
+# STATE: the DOM-sink selectors were temporarily removed from the src/ui+app+main ESLint object.
+# EXPECTED: the firing probes go RED (the ban produces no errors while it is absent).
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/policy-guards.spec.ts -t TST-027
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+ ❯ src/policy-guards.spec.ts (16 tests | 5 failed | 7 skipped) 68ms
+   ❯ TST-027 — the DOM-sink ban fires on each sink class in the guarded paths (7)
+     × rejects an innerHTML assignment in src/ui/** 56ms
+     × rejects an outerHTML assignment in src/ui/** 2ms
+     × rejects an insertAdjacentHTML call in src/ui/** 1ms
+     × rejects a document.write call in src/main.ts 1ms
+     × rejects the computed-member form of the sinks (evasion class) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/policy-guards.spec.ts > TST-027 — the DOM-sink ban fires on each sink class in the guarded paths > rejects an innerHTML assignment in src/ui/**
+AssertionError: expected 0 to be greater than 0
+ ❯ src/policy-guards.spec.ts:121:7
+    119|     expect(
+    120|       lintUi("const el = document.createElement('div'); el.innerHTML =…
+    121|     ).toBeGreaterThan(0);
+       |       ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/policy-guards.spec.ts > TST-027 — the DOM-sink ban fires on each sink class in the guarded paths > rejects an outerHTML assignment in src/ui/**
+AssertionError: expected 0 to be greater than 0
+ ❯ src/policy-guards.spec.ts:127:7
+    125|     expect(
+    126|       lintUi("const el = document.createElement('div'); el.outerHTML =…
+    127|     ).toBeGreaterThan(0);
+       |       ^
+    128|   });
+    129|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/policy-guards.spec.ts > TST-027 — the DOM-sink ban fires on each sink class in the guarded paths > rejects an insertAdjacentHTML call in src/ui/**
+AssertionError: expected 0 to be greater than 0
+ ❯ src/policy-guards.spec.ts:134:7
+    132|       lintUi("const el = document.createElement('div'); el.insertAdjac…
+    133|         .length,
+    134|     ).toBeGreaterThan(0);
+       |       ^
+    135|   });
+    136|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/policy-guards.spec.ts > TST-027 — the DOM-sink ban fires on each sink class in the guarded paths > rejects a document.write call in src/main.ts
+AssertionError: expected 0 to be greater than 0
+ ❯ src/policy-guards.spec.ts:138:60
+    136|
+    137|   it('rejects a document.write call in src/main.ts', () => {
+    138|     expect(lintMain("document.write('<b>x</b>');").length).toBeGreater…
+       |                                                            ^
+    139|   });
+    140|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/policy-guards.spec.ts > TST-027 — the DOM-sink ban fires on each sink class in the guarded paths > rejects the computed-member form of the sinks (evasion class)
+AssertionError: expected 0 to be greater than 0
+ ❯ src/policy-guards.spec.ts:144:7
+    142|     expect(
+    143|       lintUi("const el = document.createElement('div'); el['innerHTML'…
+    144|     ).toBeGreaterThan(0);
+       |       ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed | 7 skipped (16)
+   Start at  09:37:47
+   Duration  483ms (import 69%, tests 17%, transform 13%, worker 1%)
+
+
+exit: 1

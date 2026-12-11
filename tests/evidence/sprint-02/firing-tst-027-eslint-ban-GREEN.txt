@@ -1,0 +1,18 @@
+$ npx vitest run src/policy-guards.spec.ts -t "TST-027"
+# Firing check (LRN-006) — TASK-015 phase 2, TST-027 / eslint.config.js.
+# STATE: restored (the DOM-sink selectors are back in the ui+app+main object).
+# EXPECTED: all TST-027 guards GREEN again.
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/policy-guards.spec.ts -t TST-027
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed | 7 skipped (16)
+   Start at  09:37:51
+   Duration  474ms (import 65%, transform 18%, tests 16%, worker 1%)
+
+
+exit: 0

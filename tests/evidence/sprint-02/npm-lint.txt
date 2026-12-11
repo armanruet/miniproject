@@ -1,0 +1,7 @@
+$ npm run lint
+# TASK-015 phase 2 — ESLint over src/** (REQ-101/103 + TST-013 + TST-027).
+
+npm notice run trustlab@0.0.0 lint
+npm notice run eslint src
+
+exit: 0

@@ -1,0 +1,21 @@
+$ npm run build
+# TASK-015 phase 2 — tsc --noEmit + vite production build (REQ-102; bundle must exclude jsdom).
+
+npm notice run trustlab@0.0.0 build
+npm notice run tsc --noEmit && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 0.31 kB │ gzip: 0.23 kB
+dist/assets/index-CB3RY5ze.js  11.93 kB │ gzip: 4.21 kB
+
+✓ built in 29ms
+
+exit: 0
+
+# bundle exclusion check (RVW-046): jsdom must not appear in the production bundle
+$ grep -c jsdom dist/assets/*.js
+0
+(0 = jsdom absent from the shipped bundle)

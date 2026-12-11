@@ -1,0 +1,45 @@
+$ npx vitest run src/policy-guards.spec.ts -t "TST-027"
+# Firing check (LRN-006) — TASK-015 phase 2, TST-027 source scan.
+# STATE: src/ui/timeline.ts temporarily carries a string sink (a real guarded file, not a probe string).
+# EXPECTED: RED — the source scan reports the violating file.
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/policy-guards.spec.ts -t TST-027
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+ ❯ src/policy-guards.spec.ts (16 tests | 1 failed | 7 skipped) 67ms
+   ❯ TST-027 — source scan: no HTML-string DOM sinks in the UI paths (2)
+     × finds no HTML-string DOM sinks in src/ui/**, src/app/** or src/main.ts 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/policy-guards.spec.ts > TST-027 — source scan: no HTML-string DOM sinks in the UI paths > finds no HTML-string DOM sinks in src/ui/**, src/app/** or src/main.ts
+AssertionError: expected [ './ui/timeline.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "./ui/timeline.ts",
++ ]
+
+ ❯ src/policy-guards.spec.ts:108:24
+    106|       .filter(([, source]) => DOM_SINK_PATTERN.test(source))
+    107|       .map(([path]) => path);
+    108|     expect(violations).toEqual([]);
+       |                        ^
+    109|   });
+    110| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed | 7 skipped (16)
+   Start at  09:38:14
+   Duration  458ms (import 69%, tests 18%, transform 12%)
+
+
+exit: 1

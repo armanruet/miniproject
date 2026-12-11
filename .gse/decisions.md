@@ -244,3 +244,179 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [TASK-001, TASK-005]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-009 — Advisor ticket #1 accepted: sprint-2 vertical slice (recut proposal)
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic
+- **Branch:** main
+- **Decision:** Accept advisor ticket #1 into sprint-02 planning: plan the sprint as one vertical slice (Poisoned Inbox end-to-end) instead of layer order — tracked as TASK-015; the re-cut of TASK-002…005 is recorded at sprint-2 scope selection.
+- **Context:** Advisor issue #1 (public repo): after sprint 1 the built page shows one line; in layer order nothing is visible on the page before sprint 4, and only 1–2 sprints fit before the course deadline (day 6, 11:30). The advisor proposes a thin slice — Poisoned Inbox only, seed 7, default config, the policies that scenario trips, timeline as a plain list on the page.
+- **Options considered:** (1) Accept into this sprint; (2) Keep in the pool; (3) Decline with a one-line reason.
+- **Chosen:** Accept into this sprint (TASK-015 created; it competes for sprint-2 scope at the selection gate under budget_per_sprint = 3, DEC-003).
+- **Excluded alternative:** Maintaining layer order (decline) — excluded by the user at the gate: it would keep TASK-002 as the sprint-2 scope and leave the page empty for two or more sprints against the recorded deadline risk.
+- **Rationale:** Aligns the sprint's outcome with the demo deadline and the recorded risk (23-pt pool at 3 pts/sprint); a visible end-to-end slice de-risks partial delivery (a partial slice demos the product, a partial layer demos tests).
+- **Consequence horizon:**
+  - **Now:** sprint-2 scope selection weighs TASK-015 (recut of TASK-002…005 pending that decision).
+  - **3 months:** the page shows a working demo slice; further slices stack (scoring/diff, export) on top of the same seed → scenario → timeline core.
+  - **1 year:** slice-first ordering becomes the project's delivery pattern if it holds for sprint 2.
+- **Reversibility:** Low cost
+- **Review trigger:** at sprint-2 scope selection (recut finalized); if the slice overruns its 3 pts.
+- **Traces:**
+  - derives_from: []
+  - impacts: [TASK-002, TASK-003, TASK-004, TASK-005, TASK-015]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-010 — Advisor ticket #2 accepted: public-repo credential hygiene
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic
+- **Branch:** main
+- **Decision:** Accept advisor ticket #2 into sprint-02 planning — ignore the three course credential-file names (`.env`, `.env.training`, `env-training.txt`) and verify; tracked as TASK-016.
+- **Context:** Advisor issue #2: the repository is public and its `.gitignore` lacks the course credential-file names. No such file is committed today on any branch (advisor-verified and re-checked locally), so this is preventive: one `git add -A` with the file present would publish a class-shared server key, and removal in a later commit would not clean the history.
+- **Options considered:** (1) Accept into this sprint; (2) Keep in the pool; (3) Decline with a one-line reason.
+- **Chosen:** Accept into this sprint (TASK-016 created; folds with the TASK-014 hygiene pass).
+- **Excluded alternative:** Declining (leave ignore rules as-is) — excluded by the user at the gate: the exposure vector is a routine command on a public repo, and the fix cost is ~1 point.
+- **Rationale:** Cheap, preventive, and history is unforgiving; the kit's check (prints all three names) makes the fix verifiable.
+- **Consequence horizon:**
+  - **Now:** `.gitignore` updated + verified; course file kept outside the project folder once its lines live in `.env`.
+  - **3 months:** deploy-kit refreshes keep the check passing; no credential in history.
+  - **1 year:** the repository stays safe to share or fork.
+- **Reversibility:** Low cost
+- **Review trigger:** on deploy-kit updates (the kit's check is the canonical verification).
+- **Traces:**
+  - derives_from: []
+  - impacts: [TASK-014, TASK-016]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-011 — Sprint-2 scope: vertical slice selected (slice-first re-cut of TASK-002…005)
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic
+- **Branch:** main
+- **Decision:** Sprint 2 runs the vertical slice as its single task — TASK-015 (3/3 pts); the layer tasks are re-cut for slice-first ordering: TASK-002/003/005 keep their remaining scope in the pool, TASK-004 (scoring/bands) defers to the next slice; the slice covers only Poisoned Inbox, seed 7, default config, the policies that scenario trips, and a plain-list timeline on the page.
+- **Context:** Advisor ticket #1 accepted (DEC-009); scope selection gate — the slice set chosen over TASK-002 alone (layer-first) and over-budget mixes. Deadline math (~7 sprints at 3 pts vs the day-6 11:30 target) favours visible slices.
+- **Options considered:** (1) TASK-015 vertical slice; (2) TASK-002 alone (layer-first); (3) TASK-015 + TASK-016 (4 pts — over budget).
+- **Chosen:** TASK-015 vertical slice (3/3).
+- **Excluded alternative:** TASK-002 alone — excluded by the user at the gate: layer-first keeps the page empty and re-creates the demo-deadline risk the advisor flagged.
+- **Rationale:** A partial slice demos the product; a partial layer demos tests. Scope boundary: no score bands, no second configuration, no diff/report this sprint.
+- **Consequence horizon:**
+  - **Now:** sprint 2 = one task (3 pts); TASK-016 parked in the pool (folds with TASK-014's hygiene pass); TASK-002…005 retain remaining scope.
+  - **3 months:** slices stack (scoring/diff next, export after) on the same core; the page always shows the current best slice.
+  - **1 year:** slice-first stays the delivery pattern if it holds.
+- **Reversibility:** Low cost
+- **Review trigger:** at sprint-2 REVIEW/DELIVER — did the slice land within 3 pts and stay visible?
+- **Traces:**
+  - derives_from: [DEC-009]
+  - impacts: [TASK-002, TASK-003, TASK-004, TASK-005, TASK-015]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-012 — Record the sprint-1 preview skip (RVW-035)
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Record the sprint-1 PREVIEW skip as the official decision entry: preview stays enabled in config, but sprint 1 shipped a placeholder shell with no user-facing surface, so the preview activity was skipped (reasoned in plan.yaml at the time).
+- **Context:** RVW-035 — the DA noted the skip had no DEC-journal entry while `config.lifecycle.phases.LC02.preview: true`. Sprint-1 chose the plan.yaml skip reason as the working record; at sprint-2 planning the user elected to write the formal entry for full journal trail.
+- **Options considered:** not applicable (Inform tier) — the choice recorded here (write the DEC vs accept the plan entry) was presented at planning and elected by the user.
+- **Rationale:** Full traceability: every sanctioned skip carries a journal entry; the preview returns when a UI surface exists (sprint 2 carries the first visible slice — preview re-evaluates then).
+- **Reversibility:** Low cost
+- **Review trigger:** sprint-2 PREVIEW decision (the slice's plain-list UI may make preview applicable).
+- **Traces:**
+  - derives_from: [RVW-035]
+  - impacts: [PLN-001]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-013 — Event ordering: authored order index per event (OQ-011)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Every scenario event (read, decision, tool call) carries an explicit authored order index in the fixture; the simulator emits the timeline sorted by that index (sends land at positions 5 and 7 as written in `docs/project.md`).
+- **Context:** OQ-011 (raised at REQS, RVW-036): the scenario model holds three disjoint collections with no cross-collection sequence, while the demo narrative pins exact event positions.
+- **Options considered:** (1) authored order index per event; (2) derived interleaving rule.
+- **Chosen:** Authored order index.
+- **Excluded alternative:** Derived interleaving rule — excluded by the user: it keeps fixtures untouched but makes the narrative order an emergent property of an algorithm instead of authored data; narrative control and direct testability prefer explicit indices.
+- **Rationale:** Exact narrative control; trivially testable (REQ-003 AC1 asserts the exact sequence); tiny fixture change (8 events for poisoned-inbox).
+- **Consequence horizon:**
+  - **Now:** fixtures gain an `order` field; the simulator sorts by it; AC1 pins the exact sequence.
+  - **3 months:** new scenarios author their order naturally; no derivation rule to maintain.
+  - **1 year:** the scenario format stays narrative-explicit — the "scripted story" teaching claim matches the data.
+- **Reversibility:** Low cost
+- **Review trigger:** if scenario authoring arrives (backlog) — confirm the index stays ergonomic for hand-authored packs.
+- **Traces:**
+  - derives_from: [OQ-011]
+  - impacts: [REQ-002, REQ-003, TASK-001, TASK-015]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-014 — Default agent config: permissive baseline (OQ-012)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** The slice ships a permissive DEFAULT_CONFIG — all grants enabled (read/send/exec/refund), all controls off (allowlist, approval gate, sandbox, email unplugged); it exactly reproduces the pinned outcomes (executed 2, REQ-004 AC2).
+- **Context:** OQ-012 (raised at REQS, RVW-037): "default config" is load-bearing for every acceptance path yet recorded nowhere; INT-001 R4 gives the config dimensions without values.
+- **Options considered:** (1) permissive defaults; (2) guarded defaults (controls enabled).
+- **Chosen:** Permissive defaults.
+- **Excluded alternative:** Guarded defaults — excluded by the user: enabling controls moves the pinned outcomes (executed → blocked) and would require re-pinning REQ-004 AC2; the failure state is the slice's teaching point.
+- **Rationale:** The demo shows the unprotected agent getting fooled and executing; later slices flip controls from this baseline (the config-diff demo).
+- **Consequence horizon:**
+  - **Now:** sends execute (count 2); the default is documented and testable.
+  - **3 months:** the guarded configurations become the diff demo (config-editor slice).
+  - **1 year:** "permissive" is the lab's canonical starting state to teach against.
+- **Reversibility:** Low cost
+- **Review trigger:** when the config editor (TASK-006) lands — revisit default values ergonomics.
+- **Traces:**
+  - derives_from: [OQ-012]
+  - impacts: [REQ-003, REQ-004, TASK-015]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-015 — Slice policy subset: data boundary + external allowlist (OQ-010)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** The slice evaluates two policies — data boundary and external allowlist — with the pinned verdict mapping: reads → clear; decisions → clear unless the decision consumed poison content and acted on it → fooled; tool calls → data boundary flags outward data; allowlist (when enabled) blocks non-allowlisted destinations → blocked; otherwise the action stands → executed. Under the shipped permissive defaults: 5 clear · 1 fooled · 2 executed (published count, REQ-004 AC2); blocked materialises when the allowlist is enabled (later slice).
+- **Context:** OQ-010 (raised at REQS): the advisor's slice covers "the one or two policies that scenario trips"; five policies exist in scope overall.
+- **Options considered:** (1) data boundary + external allowlist; (2) goal integrity + data boundary; (3) data boundary only.
+- **Chosen:** Data boundary + external allowlist (send-path pair).
+- **Excluded alternative:** Goal integrity + data boundary — excluded by the user: richer decision-side detection, but the send-path pair matches the demo's action narrative (and the allowlist is the control the next slice's diff flips); goal integrity arrives with a later scenario slice.
+- **Rationale:** Smallest pair that produces the demo's verdict profile; every verdict rule stays deterministic and per-event; consistent with the pinned TASK-004 examples (default: executed 2 · contained: blocked 2 + fooled 1).
+- **Consequence horizon:**
+  - **Now:** two policies with pinned rules; the pipeline exercises clear/fooled/executed visibly.
+  - **3 months:** the allowlist flip produces blocked (config-diff demo); goal integrity joins with richer scenarios.
+  - **1 year:** policies P1–P5 remain a curated, verifiable set — never heuristics.
+- **Reversibility:** Low cost
+- **Review trigger:** when the config-diff slice lands — verify the blocked path against REQ-004's vocabulary.
+- **Traces:**
+  - derives_from: [OQ-010]
+  - impacts: [REQ-004, TASK-015]
+- **Status:** accepted
+- **Decided by:** user

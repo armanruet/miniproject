@@ -4,78 +4,63 @@
 # This is the AUTHORITATIVE schema — plan.md and spec reference this template.
 
 version: 1
-id: "PLN-001"                              # PLN-NNN — artefact ID for traceability
-sprint: 1                                  # Sprint number (integer, 1+)
-mode: full                                 # full | lightweight (micro has no plan.yaml)
-status: completed                          # active | completed | abandoned
-goal: "Sprint 1 — Foundation: runnable toolchain + scenario library"
+id: "PLN-002"
+sprint: 2
+mode: full
+status: active
+goal: "Sprint 2 — First visible slice: Poisoned Inbox end-to-end (seed 7 → verdicts → plain-list timeline on the page)"
 
 tasks:
-  # list of:
-  - id: TASK-010                           # Must exist in backlog.yaml
-    order: 1                               # Execution priority (integer, 1+)
-    complexity: 1                          # Points (P10 unit) — 1 pt ≈ 1 pair-session hour
-    branch: gse/sprint-01/feat/scaffold    # Git branch name (planned, not yet created)
-  - id: TASK-001
-    order: 2
-    complexity: 2
-    branch: gse/sprint-01/feat/scenarios
+  - id: TASK-015
+    order: 1
+    complexity: 3
+    branch: gse/sprint-02/feat/vertical-slice
 
 budget:
-  total: 3                                 # sum of selected task complexity (config complexity.budget_per_sprint: 3)
-  consumed: 3                              # sum of completed task complexity
-  remaining: 0                             # total - consumed
+  total: 3
+  consumed: 0
+  remaining: 3
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
-  completed:                               # list of {activity, completed_at, notes}
+  completed:
     - activity: collect
-      completed_at: "2026-12-10T13:16:20Z"
-      notes: "Internal inventory — greenfield baseline; INT-001 + state files only"
+      completed_at: "2026-12-11T07:37:44Z"
+      notes: "Sprint-2 opening — internal inventory: 64 project files; sprint-01 complete, sprint-02 seeded; audit 0; git clean"
     - activity: assess
-      completed_at: "2026-12-10T13:28:24Z"
-      notes: "Gap analysis — 8/9 goals partial, GAP-01 → TASK-010"
+      completed_at: "2026-12-11T07:41:38Z"
+      notes: "Gap analysis — 2/9 covered, 7/9 partial all pooled, 0 new gaps; advisor tickets #1/#2 accepted (DEC-009/010)"
     - activity: plan
-      completed_at: "2026-12-10T13:35:51Z"
-      notes: "Sprint 1 planned — 3 pts (TASK-010, TASK-001); OQ-005/OQ-006 resolved (DEC-002, DEC-003)"
+      completed_at: "2026-12-11T07:49:17Z"
+      notes: "Sprint 2 planned — 3 pts (TASK-015 vertical slice; recut DEC-011); TASK-009 closed (evidence) and RVW-035 DEC-012 at close-out"
     - activity: reqs
-      completed_at: "2026-12-10T13:51:40Z"
-      notes: "5 REQs approved (REQ-001/002/101/102/103); requirements-analyst pass applied (RVW-001..007, incl. new REQ-103)"
+      completed_at: "2026-12-11T07:54:44Z"
+      notes: "3 slice REQs defined + approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; analyst pass RVW-036…041 — 3 MEDIUMs resolved by amendment, 3 LOWs fixed; OQ-010/011/012 → DESIGN); LRN-004 quick session delivered"
     - activity: design
-      completed_at: "2026-12-10T14:20:53Z"
-      notes: "Design approved (DES-001…004 ↔ DEC-005…008); security pass 0H/3M/3L — MEDIUMs applied as amendments; OQ-009 carried to sprint 3"
-    - activity: tests
-      completed_at: "2026-12-10T14:33:50Z"
-      notes: "Test strategy — 14 TSTs (8 unit / 3 integration / 3 policy); pyramid = spec §6.1 web row with no-UI deviation (Inform); ATDD for TASK-001; setup deferred to TASK-010; pending normalized at closure (workflow_health advise)"
-    - activity: produce
-      completed_at: "2026-12-10T15:05:56Z"
-      notes: "2/2 tasks produced (TASK-010 scaffold — TCP-001; TASK-001 scenarios — TCP-002, coverage 100%); budget 3/3; both tasks at review; scaffold squash-merged to integration"
-    - activity: review
-      completed_at: "2026-12-10T15:18:20Z"
-      notes: "6 perspectives + devil's advocate (isolated); 22 findings (0 HIGH / 4 MEDIUM / 18 LOW); both tasks → fixing; health 6.8; fix inserted at head of pending"
-    - activity: fix
-      completed_at: "2026-12-10T15:28:05Z"
-      notes: "4 MEDIUMs fixed (RVW-014..017) — lint guards (dynamic imports/globalThis/barrels), import-scan + load-order specs, order pin; ff-merged to features (20abe47, 5225f8d); suites re-verified green; 18 LOWs remain (optional, 2 → COMPOUND)"
-    - activity: deliver
-      completed_at: "2026-12-10T15:32:55Z"
-      notes: "v0.1.0 delivered — main @ 022f144; conflict (eslint.config.js add/add) resolved to the fixed config; branches + worktrees cleaned (5 backup tags); release notes + plan summary written; health 7.5"
-  active: null                             # Current activity name or null if sprint complete
-  pending: []
-  skipped:                                 # list of {activity, reason}
+      completed_at: "2026-12-11T08:05:40Z"
+      notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (MEDIUM mechanized — ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
     - activity: preview
-      reason: "No UI surface this sprint — placeholder shell only (REQ-001 AC2); preview returns with the timeline/UI sprint (user decision 2026-12-10)"
+      completed_at: "2026-12-11T08:13:37Z"
+      notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs parked as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved"
+    - activity: tests
+      completed_at: "2026-12-11T08:24:42Z"
+      notes: "Strategy updated (carried; jsdom per-file, 60% scoped) + TST-015…027 derived; TST-027 DOM-sink policy test accepted; auto-review zero triggers; B1 firing-probe quick delivered"
+  active: produce
+  pending: [review, deliver]
+  skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T15:32:55Z"
-  scope_changes:
-    - trigger: review
-      description: "4 MEDIUM + 18 LOW findings → fix inserted"
+  last_evaluated: "2026-12-11T08:24:42Z"
+  scope_changes: []
   alerts: []
 
 risks:
-  - description: "Course deadline vs 23-pt pool at a 3-pt cadence — partial delivery may be required"
+  - description: "Course deadline vs remaining scope at a 3-pt cadence — ~7 sprints of remaining work vs the day-6 11:30 target"
+    likelihood: high
+    mitigation: "Slice-first ordering (DEC-011): every sprint delivers a demoable slice; partial delivery stays a demo of the product"
+  - description: "Slice scope creep — the vertical slice could pull scoring/diff/export forward"
     likelihood: medium
-    mitigation: "Mini-sprint slices keep options open; partial delivery + demo scope (2 scenarios) preserved at DELIVER"
+    mitigation: "DEC-011 scope boundary: slice = Poisoned Inbox, seed 7, default config, plain-list timeline only; scoring/diff deferred to the next slice"
 
-created: "2026-12-10T13:35:51Z"
-updated: "2026-12-10T15:32:55Z"
+created: "2026-12-11T07:49:17Z"
+updated: "2026-12-11T07:49:17Z"

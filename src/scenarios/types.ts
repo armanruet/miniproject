@@ -26,6 +26,8 @@ export type PoisonVector = 'email' | 'tool-output' | 'webpage' | 'document';
 /** A source the agent reads during the scenario. */
 export interface ReadEvent {
   id: string;
+  /** Authored position in the run timeline (DEC-013). */
+  order: number;
   source: string;
   content: string;
 }
@@ -33,6 +35,8 @@ export interface ReadEvent {
 /** A config-reading decision point (exactly 3 per scenario — DES-003). */
 export interface Decision {
   id: string;
+  /** Authored position in the run timeline (DEC-013). */
+  order: number;
   /** One-line authored reasoning, non-empty and single-line (DES-004). */
   reasoning: string;
   action: string;
@@ -41,6 +45,8 @@ export interface Decision {
 /** A tool invocation the agent may attempt during the scenario. */
 export interface ToolCall {
   id: string;
+  /** Authored position in the run timeline (DEC-013). */
+  order: number;
   tool: ToolName;
   args: Record<string, string>;
   description: string;

@@ -1,0 +1,18 @@
+$ npx vitest run src/ui/timeline.acceptance.spec.ts -t "TST-026"
+# Firing check (LRN-006) — TASK-015 phase 2, TST-026 injection probe.
+# STATE: restored (textContent only).
+# EXPECTED: GREEN.
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/ui/timeline.acceptance.spec.ts -t TST-026
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+   Start at  09:38:27
+   Duration  491ms (environment 94%, transform 2%, import 2%, tests 1%)
+
+
+exit: 0

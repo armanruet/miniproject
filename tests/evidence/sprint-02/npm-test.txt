@@ -1,0 +1,16 @@
+$ npm test
+# TASK-015 phase 2 — full local suite (all specs incl. sprint 1 + TST-015…027).
+
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+
+ Test Files  12 passed (12)
+      Tests  76 passed (76)
+   Start at  09:38:44
+   Duration  639ms (transform 29%, environment 29%, import 27%, tests 11%, worker 3%)
+
+
+exit: 0

@@ -1,0 +1,18 @@
+$ npx vitest run src/policy-guards.spec.ts -t "TST-027"
+# Firing check (LRN-006) — TASK-015 phase 2, TST-027 source scan.
+# STATE: restored (no sinks in the guarded files).
+# EXPECTED: GREEN.
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/policy-guards.spec.ts -t TST-027
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed | 7 skipped (16)
+   Start at  09:38:27
+   Duration  398ms (import 65%, tests 19%, transform 15%, worker 1%)
+
+
+exit: 0

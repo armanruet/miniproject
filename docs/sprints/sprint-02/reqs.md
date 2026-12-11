@@ -4,11 +4,11 @@ gse:
   sprint: 2
   branch: gse/sprint-02/integration
   carried_from: 1
-  elicitation_summary: "Seeded from sprint 1 — no new elicitation yet (sprint-1 elicitation was skipped: detailed spec supplied — docs/project.md + INT-001). /gse:reqs runs sprint-2 elicitation if needed."
+  elicitation_summary: "Skipped — detailed spec supplied (slice boundary fixed by advisor ticket #1 + DEC-011; INT-001 standing). No new elicitation needed."
   traces:
-    derives_from: [PLN-001]
-    decided_by: [DEC-004]
-  status: seeded
+    derives_from: [PLN-002]
+    decided_by: [DEC-004, DEC-011]
+  status: approved
   created: "2026-12-11"
   updated: "2026-12-11"
 ---
@@ -19,7 +19,7 @@ gse:
 > IDs are project-unique and never reused: the next id = highest REQ number in any reqs.md (archive included) + 1, within its range.
 > Carry-over: this file holds the COMPLETE current state of the project's requirements (active + retired); it travels sprint to sprint.
 > `Since` = sprint that created a REQ (never changes); `Changed` = last sprint that modified it (`—` when never modified).
-> Feature slugs in use: `toolchain`, `scenarios` (both introduced at sprint-1 approval; no new slugs this sprint).
+> Feature slugs in use: `toolchain`, `scenarios`; new this sprint: `simulator`, `policy-engine`, `timeline-ui` (announced at sprint-2 REQS).
 > Seeded by `/gse:compound` Step 4.5 — Sprint Consolidation (2026-12-11); `status: seeded` until the first activity edits it.
 
 ## Functional Requirements
@@ -60,6 +60,59 @@ gse:
   3. Given an invalid fixture (wrong shape), when the project builds, then `tsc` fails with an error naming the fixture's file and the offending field (compile-time contract — OQ-008 resolved: no runtime validator).
   4. Given the poisoned-inbox fixture, when loaded, then it declares exactly 3 reads, 3 decisions, and 2 tool calls.
 - **Traces:** derives_from (TASK-001) | tested_by (TST-002, TST-003, TST-004, TST-005, TST-006, TST-007, TST-008) | supersedes (—) | superseded_by (—)
+
+### REQ-003 — Scenario run produces the ordered timeline
+
+- **Feature:** simulator
+- **Status:** approved
+- **Since:** sprint 2
+- **Changed:** —
+- **Type:** functional
+- **Actor:** lab user
+- **Capability:** run the Poisoned Inbox scenario (seed 7, default agent config) and get one ordered timeline — reads, decisions (each with its reasoning line), tool calls
+- **Rationale:** the slice's core: the simulation engine turns the typed scenario into the deterministic event sequence that the policies score and the page shows
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the Poisoned Inbox scenario, seed 7 and the default config, when the run executes, then it emits every read, decision and tool call exactly once (3 reads, 3 decisions, 2 tool calls for poisoned-inbox), in the interleaving order defined by the design ordering rule (OQ-011).
+  2. Given the same inputs, when the run executes twice, then both timelines are identical event-for-event (kind, order, text) — no ambient nondeterminism.
+  3. Given a decision event, when it is emitted, then it carries its one-line reasoning string (DEC-008).
+  4. Given a completed run, when the timeline is inspected, then it identifies its inputs — scenario id, seed and config — as run metadata (shareable-run identity, INT-001).
+- **Traces:** derives_from (TASK-015) | tested_by (—) | supersedes (—) | superseded_by (—)
+
+### REQ-004 — Policy verdicts for the slice scenario
+
+- **Feature:** policy-engine
+- **Status:** approved
+- **Since:** sprint 2
+- **Changed:** —
+- **Type:** functional
+- **Actor:** lab user
+- **Capability:** see every event of the Poisoned Inbox run scored against the policies the scenario trips — each event gets exactly one verdict: clear / fooled / blocked / executed
+- **Rationale:** the teaching point of the lab — policies are deterministic rules, never heuristics; which policy subset the slice evaluates is a design decision (OQ-010)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given a completed Poisoned Inbox run (default config), when the policies evaluate it, then every event carries exactly one verdict from {clear, fooled, blocked, executed}.
+  2. Given both tool calls of the scenario (`call-1`, `call-2`), when evaluated under the default config, then both are `executed` (executed count: 2) — the demo's failure state.
+  3. Given the same run re-evaluated, when verdicts are computed, then they are identical (rules only, no heuristics).
+- **Traces:** derives_from (TASK-015) | tested_by (—) | supersedes (—) | superseded_by (—)
+
+### REQ-005 — Plain-list timeline on the page
+
+- **Feature:** timeline-ui
+- **Status:** approved
+- **Since:** sprint 2
+- **Changed:** —
+- **Type:** functional
+- **Actor:** lab user
+- **Capability:** open the page and read the run's timeline as a plain list — one row per event with its kind, text/reasoning and policy verdict — plus the count of executed actions
+- **Rationale:** first visible slice (DEC-011): the demo shows the product on the page, not only tests; severity colors, gauge and diff come in later slices
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the built app, when the page loads, then it shows the Poisoned Inbox run (seed 7, default config) as an ordered list — one row per event, in the run's timeline order (REQ-003; OQ-011).
+  2. Given a policy verdict, when the row renders, then the verdict text appears on the row of its event.
+  3. Given the completed run, when the list renders, then the executed-actions count is displayed (2 under the default config).
+  4. Given any event row, when it renders, then it shows the event's kind and its text — read content / decision action with its reasoning line / tool-call description; the decision reasoning line is present (DEC-008).
+- **Traces:** derives_from (TASK-015) | tested_by (—) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -115,6 +168,9 @@ _None yet._
 |---------|-----------|----------|--------|-------|--------|---------------|
 | REQ-001 | toolchain | sprint 1 | DES-001 | TST-001, TST-009, TST-010, TST-011 | approved | — |
 | REQ-002 | scenarios | sprint 1 | DES-002, DES-003, DES-004 | TST-002…008 | approved | — |
+| REQ-003 | simulator | sprint 2 | — | — | approved | — |
+| REQ-004 | policy-engine | sprint 2 | — | — | approved | — |
+| REQ-005 | timeline-ui | sprint 2 | — | — | approved | — |
 | REQ-101 | toolchain | sprint 1 | —      | TST-012 | approved | — |
 | REQ-102 | toolchain | sprint 1 | —      | TST-011 | approved | — |
 | REQ-103 | toolchain | sprint 1 | —      | TST-014 | approved | — |
@@ -128,11 +184,47 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 | Performance       | n/a this slice | —              | No runtime performance surface yet (scoring/timeline sprints) |
 | Security          | ✓ by boundary  | REQ-101        | No secrets/network by design (INT-001 boundary) |
 | Reliability       | ✓              | REQ-101, REQ-103 | Offline suite + no-ambient-nondeterminism contract covered; broader availability targets not applicable |
-| Usability         | deferred       | —              | Shell page only; UI/UX requirements arrive with the timeline sprint |
+| Usability         | ◐ first slice  | REQ-005        | Plain-list timeline only (DEC-011); styling/UX polish revisits in the UI-polish slice |
 | Maintainability   | ✓              | REQ-102, REQ-101 | Coverage target from config (60%) applies from the first logic modules |
-| Accessibility     | deferred       | —              | No meaningful UI yet; revisit in the UI sprint |
+| Accessibility     | deferred       | —              | Plain list is functional (no styling claims); WCAG target revisits with the styled-UI slice |
 | Compatibility     | acknowledged   | —              | Modern evergreen browsers assumed (per INT-001); arm64 deploy target |
 
 ## Open Questions
 
 _No pending requirements questions. OQ-007 and OQ-008 were resolved at DESIGN in sprint 1 (DEC-005, DEC-006); the one pending project question — OQ-009 (report-import security posture, design) — is carried in `design.md`._
+
+- **OQ-010** — Which policies does the Poisoned Inbox slice evaluate — which subset of {data boundary, permission scope, goal integrity, external allowlist, high-impact gate} — and what are the slice's verdict rules per event kind?
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-004 (sprint-2 REQS, 2026-12-11)
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Data boundary + external allowlist (the send-path pair). Verdict mapping pinned: poisoned decision → fooled (1); sends → executed under permissive defaults (2); blocked materialises when the allowlist is enabled (a later slice's config-diff demo)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-015]
+
+- **OQ-011** — Run ordering: how do reads, decisions and tool calls interleave into the timeline (the narrative positions of the scenario's events — e.g. project.md's sends at events 5 and 7) — and what rule pins the interleaving for tests?
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-003 (sprint-2 REQS, 2026-12-11 — RVW-036)
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Authored order index — every event carries its explicit position in the fixture; the simulator emits the timeline sorted by it (sends land at 5 and 7 as written)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-013]
+
+- **OQ-012** — Default agent config: the slice-relevant default values (tool grants incl. `send`; allowlist, approval gate, sandbox states) and the full default shape (INT-001's grants/autonomy/controls) — pin explicitly before the run's outcomes are tested.
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-003 (sprint-2 REQS, 2026-12-11 — RVW-037)
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Permissive defaults — all grants enabled (read/send/exec/refund), controls off (allowlist, approval gate, sandbox, email unplugged); exactly reproduces the pinned executed 2 (REQ-004 AC2)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-014]

@@ -1,0 +1,9 @@
+$ npm run lint
+# Firing check (LRN-006) — TASK-015 phase 2, TST-027 ESLint ban on a real guarded file.
+# STATE: restored.
+# EXPECTED: GREEN (0 problems).
+
+npm notice run trustlab@0.0.0 lint
+npm notice run eslint src
+
+exit: 0
