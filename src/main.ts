@@ -1,8 +1,11 @@
 /**
- * TRUSTLAB app entry shell (sprint 1 scaffold).
- * The interactive UI (scenario picker, timeline, trust gauge) arrives in a later
- * sprint; this shell only proves the toolchain serves and mounts the app root.
+ * TRUSTLAB app entry shell.
+ * PREVIEW (sprint 2): the placeholder line is replaced by the vertical slice's
+ * timeline list (TASK-015). PRODUCE wires real run data through runScenario →
+ * evaluateRun before renderTimeline.
  */
+import { renderTimeline } from './ui/timeline';
+
 const appRoot = document.querySelector<HTMLElement>('#app');
 
 if (appRoot) {
@@ -10,7 +13,10 @@ if (appRoot) {
   heading.textContent = 'TRUSTLAB';
 
   const tagline = document.createElement('p');
-  tagline.textContent = 'Fully local, deterministic agent-security lab — scaffold shell (sprint 1).';
+  tagline.textContent = 'Fully local, deterministic agent-security lab.';
 
   appRoot.append(heading, tagline);
+
+  // PREVIEW: renders mock rows; PRODUCE passes the evaluated run (TASK-015)
+  renderTimeline(appRoot);
 }
