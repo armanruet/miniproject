@@ -155,7 +155,7 @@ gse:
   6. Given identical inputs, when the diff is computed, then it is identical (rules only, no heuristics).
   7. Given the editor's other two controls (email state, DB grant), when changed, then they are editable and persisted but carry no verdict effect this slice — their policy effects land with the full P2–P5 policy work (TASK-003) (RVW-076 resolution).
 - **Verification:** rerun/diff pinned by tests (flip-cause pinned to the allowlist — RVW-076); the persisted-state path covered by REQ-104's negative tests.
-- **Traces:** derives_from (TASK-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-032, TST-037, TST-039, TST-040, TST-041, TST-042) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -213,7 +213,7 @@ gse:
 - **Target:** malformed, absent or inaccessible persisted state never crashes the app — fall back to defaults with a visible notice when storage access throws (disabled storage / SecurityError; QuotaExceededError on write); validation happens once at the load site (no downstream casts, no re-checks) (RVW-078 resolution)
 - **Measurement:** negative tests (truncated JSON, wrong shapes, prototype-polluting keys in key **and value position** — e.g., `scenarioId: "constructor"` — a non-finite seed, one nested `__proto__` case, storage access throwing) against the load-site validator; DEC-006 re-opened at this boundary (approach decided at DESIGN — OQ-013; membership pins per RVW-079)
 - **Priority:** Must
-- **Traces:** derives_from (TASK-006, DEC-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006, DEC-006) | tested_by (TST-033, TST-034, TST-035, TST-036, TST-042) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -229,11 +229,11 @@ _None yet._
 | REQ-004 | policy-engine | sprint 2 | — | TST-019, TST-020, TST-021 | approved | — |
 | REQ-005 | timeline-ui | sprint 2 | — | TST-022, TST-023, TST-024, TST-025, TST-026 | approved | — |
 | REQ-006 | scoring | sprint 3 | DES-008 | TST-028, TST-029, TST-030, TST-031, TST-038 | approved | — |
-| REQ-007 | config-diff | sprint 3 | DES-009, DES-011 | — | approved | — |
+| REQ-007 | config-diff | sprint 3 | DES-009, DES-011 | TST-032, TST-037, TST-039, TST-040, TST-041, TST-042 | approved | — |
 | REQ-101 | toolchain | sprint 1 | —      | TST-012 | approved | — |
 | REQ-102 | toolchain | sprint 1 | —      | TST-011 | approved | — |
 | REQ-103 | toolchain | sprint 1 | —      | TST-014 | approved | — |
-| REQ-104 | config-diff | sprint 3 | DES-010 | — | approved | — |
+| REQ-104 | config-diff | sprint 3 | DES-010 | TST-033, TST-034, TST-035, TST-036, TST-042 | approved | — |
 
 ## Quality Coverage Matrix
 
