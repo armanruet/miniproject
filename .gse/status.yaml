@@ -1138,8 +1138,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:18:19Z"
     sprint: 2
     summarized: false
-last_activity: "/gse:go"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:19:34Z"            # ISO 8601 timestamp
+last_activity: "/gse:collect"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:20:11Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1193,6 +1193,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T09:19:34Z"
     sprint: 2
     notes: "Session start — sprint 2 delivered + capitalized, v0.2.0 live, repo synced; recovery clean; npm audit 0; dashboard refreshed; git baseline OK; progress counter reset 2→0 (TASK statuses changed); proposal: open sprint 3 (collect → assess → plan)"
+  - activity: collect
+    completed_at: "2026-12-11T09:20:11Z"
+    sprint: 2
+    notes: "Sprint-3 opening — internal inventory: 107 project files (src 28 / tests 30 / docs 38 / root 11); sprint-01+02 complete (v0.2.0); sprint-03 seeded (reqs 8 REQs, design, test-strategy); 6 learning notes; 0 runtime deps (audit 0); main clean, 1 record commit ahead; carries: TASK-014/016/017/018 + LOW sweeps"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
