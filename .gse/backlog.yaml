@@ -296,7 +296,7 @@ items:
       implements: []
       derives_from: [DEC-006]
     acceptance_criteria: "At the first boundary, parsed data passes a runtime validator with negative tests (malformed input rejected); DEC-006 revisited in light of the placement decision."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -315,14 +315,15 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
+      status: pass
+      campaign_ref: "TCP-007 (+ sprint-3 TCP-005)"
+      timestamp: "2026-12-11T14:23:22Z"
       pass_rate: null
       code_coverage: null
-      summary: null
+      summary: "reconciliation close — validator at boundary 1 (DEC-023, TST-033…036) and boundary 2 (DEC-029, TST-046…049); DEC-006 revisited at both placements"
+
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T13:21:43Z"
+    updated: "2026-12-11T14:23:22Z"
 
   - id: TASK-013
     title: "Close REQ-101 / REQ-002 measurement gaps (offline test + AC3 naming)"
@@ -335,7 +336,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "REQ-101 offline constraint verified by a network-denied suite run (or equivalent negative check); REQ-002 AC3 wording pinned or amended; both gaps closed."
-    status: planned
+    status: in-progress
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -343,9 +344,9 @@ items:
     origin_ref: "RVW-028, RVW-029"
     git:
       branch: "gse/sprint-04/test/measurement-gaps"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: active
+      worktree: ".worktrees/sprint-04-test-measurement-gaps"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
@@ -361,7 +362,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T13:21:43Z"
+    updated: "2026-12-11T14:23:00Z"
 
   - id: TASK-014
     title: "Repo hygiene — untrack .DS_Store; delete stale remote sprint branches"
