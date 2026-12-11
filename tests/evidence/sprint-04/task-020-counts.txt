@@ -1,0 +1,13 @@
+COUNTS — method: git ls-files (selection) + xargs wc -l (counting), run 2026-12-11.
+
+1) CODE — src TS excl. specs (39 files)
+   $ git ls-files | grep '^src/.*\.ts$' | grep -v '\.spec\.ts$' | xargs wc -l | tail -1
+   2470 total
+
+2) TESTS — spec files (29 files)
+   $ git ls-files | grep '\.spec\.ts$' | xargs wc -l | tail -1
+   3020 total
+
+3) DOCS — tracked Markdown under docs/ (69 files)
+   $ git ls-files | grep '^docs/.*\.md$' | xargs wc -l | tail -1
+   8568 total
