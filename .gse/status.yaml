@@ -1390,6 +1390,69 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T10:53:52Z"
     sprint: 3
     summarized: false
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "Session-boundary check: no new profile-drift signals — Gate behavior through sprint close stayed deliberate, with no re-ask or autonomy-handover clusters."
+    evidence: ["Counters steady at close: consecutive_acceptances 0, pushback_dismissed 1 (staleness item T6 already dispositioned — not re-raised)", "Final-window Gates exercised actively: merge --no-ff choice; pause over opening COMPOUND", "No drift triggers recorded for this block"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "No new velocity signal at the session boundary — the block ended on a delivery boundary, not a stall."
+    evidence: ["Sprint 3 delivered: TASK-004/006, v0.3.0 (merge 3c53430), main f9c0916 pushed, tags v0.2.0/v0.3.0 on origin", "plan.yaml completed; PLN-003 snapshot + release notes written", "Sprint-close sweep already recorded velocity nominal — relied upon, not re-derived"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "No new workflow-health signals at pause — sprint 3 ran collect → deliver without fresh skips, re-runs, or non-standard sequencing."
+    evidence: ["No new workflow.skipped entries during this block", "Delivery closed through the normal Gate-approved path (--no-ff merge)", "Known items remain logged, not re-surfaced (phase-tracker slip)"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "No new quality data since the sprint-close sweep — nothing at the session boundary alters the zero-trend read."
+    evidence: ["Clean delivery: health 7.4, merge Gate-approved, no new findings between sweep and pause", "19 LOWs carried via DEC-019 — dispositioned, not re-raised"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "Engagement healthy at session end — active Gate participation right through the close; no acceptance drift."
+    evidence: ["Two deliberate Gate decisions in the final window: --no-ff merge; pause over opening COMPOUND", "consecutive_acceptances 0 (no rubber-stamping); pushback_dismissed 1 unchanged (T6-dispositioned)"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "No new process deviations this block — pause is a sanctioned session boundary; no prior deviation recurred."
+    evidence: ["No new methodology-deviation DEC- entries", "Prior lessons remain logged, not re-surfaced (protect-main sequencing; phase-tracker slip)"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Session boundary after ~97 min continuous — third activity block today; the user self-regulated with a pause at the delivery boundary. No adverse signal; cumulative day-load noted for the next cadence check."
+    evidence: ["Sprint-3 window: collect 09:20Z → pause ~10:57Z (~97 min continuous)", "Third activity block today (sprint-2 close/deploy earlier, then sprint-3 start-to-delivery)", "Deadline (day-6) imminent; pause-over-COMPOUND is a scheduling choice — not re-advised; COMPOUND queued next (DEC-017 fold + DA step-budget)"]
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T10:56:03Z"
+    sprint: 3
+    summarized: false
 last_activity: "/gse:deliver"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T10:51:21Z"            # ISO 8601 timestamp
 
