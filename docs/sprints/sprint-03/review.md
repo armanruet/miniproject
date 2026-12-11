@@ -15,16 +15,16 @@ gse:
 
 **Review execution: isolated** — six perspectives (code-reviewer · security-auditor · requirements-analyst · architect · test-strategist [IMPL tier] · ux-advocate) ran as separate read-only sub-agents; findings merged and deduplicated by the orchestrator. Devil's advocate: isolated (see the AI Integrity Findings section).
 **Scope:** the sprint diff `cce68a6...gse/sprint-03/feat/config-diff` (@ `c72033b`; 46 files, +1606/−76) — TASK-004 (scoring + score lines) and TASK-006 (editor · re-run · diff · persistence boundary).
-**Test-evidence check (Step 0):** TCP-004 and TCP-005 both `pass` (105/105; coverage 95.4% stmts) — no guardrail block. Regression scan (2e): 105/105, no [REGRESSION] findings.
+**Test-evidence check (Step 0):** TCP-004 and TCP-005 both `pass` (105/105; coverage 95.4% project non-spec — src-only 95.1%) — no guardrail block. Regression scan (2e): 105/105, no [REGRESSION] findings.
 
 ## Summary
 
 | Severity | Found | Fixed | Open |
 |----------|-------|-------|------|
 | HIGH | 0 | 0 | 0 |
-| MEDIUM | 8 | 0 | 8 |
-| LOW | 22 | 0 | 22 (open, non-blocking) |
-| **Total** | **30** | **0** | **30** |
+| MEDIUM | 8 | 8 | 0 |
+| LOW | 22 | 3 | 19 (open, non-blocking) |
+| **Total** | **30** | **11** | **19** |
 
 ## Findings
 
@@ -33,49 +33,49 @@ gse:
 - **location:** src/app/app.ts:29 (`options?.storage ?? window.localStorage`) · src/persistence/persist.ts:12,35 (eager `= localStorage` defaults)
 - **finding:** In contexts where the `window.localStorage` getter itself throws SecurityError (disabled storage, sandboxed iframes, opaque origins), initApp throws before loadState's modeled fallback runs — a blank page instead of defaults + the visible notice REQ-104 names; TST-035's stubs only throw from getItem/setItem.
 - **suggestion:** Acquire storage behind a guarded helper (try/catch → `Storage | null` → the existing 'storage-unavailable' path); drop the browser-global default parameters; add a spec where the property access itself throws.
-- **task:** TASK-006 · **confidence:** High (throw path code-verified ×3 perspectives) · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** High (throw path code-verified ×3 perspectives) · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-090 — Keyboard focus is destroyed on every toggle
 - **severity:** MEDIUM · **perspectives:** code-reviewer, ux-advocate
 - **location:** src/app/app.ts:79-83 (`applyChange` → `root.replaceChildren()`) · src/ui/editor.ts:69-73
 - **finding:** Each control change rebuilds the whole page, removing the focused checkbox and dropping focus to `<body>` — after every toggle keyboard users must Tab back from the top, and screen-reader position resets; the core demo loop (repeated toggling) is the worst affected.
 - **suggestion:** Restore focus to the toggled control after re-render (re-query by id and `.focus()`), or update the sections in place; verify with a jsdom `document.activeElement` assertion.
-- **task:** TASK-006 · **confidence:** High (Verified) · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** High (Verified) · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-091 — Score rendering: the acceptance test exercises an unwired path; the pinned summary is duplicated
 - **severity:** MEDIUM · **perspectives:** code-reviewer, test-strategist, requirements-analyst
 - **location:** src/ui/score.ts:10-28 (`renderScore`) vs :40-61 (`renderScores`) · src/app/app.ts:104 · src/ui/score.acceptance.spec.ts (TST-038)
 - **finding:** Since TASK-006 the page renders `renderScores`; `renderScore` (singular) has no production caller, so TST-038's REQ-006 AC5 evidence exercises a dead path, no test asserts the wired "Policy results: …" summary, and the two copies of the pinned copy can drift while all 105 tests stay green.
 - **suggestion:** Make `renderScore` a thin wrapper over `renderScores` (test and page share one path) or re-point TST-038 at the wired path; assert the summary (and the "Policy results: none" arm) on the shipped path.
-- **task:** TASK-006 · **confidence:** Verified · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-092 — Run labels collapse to 'Custom config' and the diff names no run pair
 - **severity:** MEDIUM · **perspectives:** ux-advocate
 - **location:** src/app/app.ts:52-66 (`labelFor`) · src/ui/diff.ts:8-31
 - **finding:** Any state that is not pristine-default or allowlist-only degrades to a non-unique 'Custom config' (unplugging email first makes the demo flip read 'Custom config — 88 · Contained'; two consecutive custom runs render two identical score lines), and the diff names no compared pair — RVW-083's config-aware identification holds only on the untouched demo path.
 - **suggestion:** Append the differing control to the fallback label (e.g. 'Custom — email unplugged') or add 'Run 1 · / Run 2 ·' prefixes (pinned score-line substrings survive as substrings), plus a diff heading naming the pair.
-- **task:** TASK-006 · **confidence:** High (Verified flow) · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** High (Verified flow) · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-093 — Declared TST-041 edges are unmaterialised (timeline config label; empty-diff text)
 - **severity:** MEDIUM · **perspectives:** test-strategist
 - **location:** src/app/app.acceptance.spec.ts (TST-041) · src/ui/timeline.ts (`timelineLabelFor` path) · src/ui/diff.ts:18 (empty state)
 - **finding:** The timeline config label (RVW-083, claimed pinned in TCP-005's risk table) and the empty-diff state text are asserted nowhere; a regression in `timelineLabelFor` or the empty state passes the suite. The RVW-084 page order is likewise unasserted.
 - **suggestion:** Extend TST-041: the `Run timeline — … — allowlist on` heading after the flip, the initial `No diff yet — enable the external allowlist and re-run.` line, and a selector-order assertion for the pinned page order.
-- **task:** TASK-006 · **confidence:** Verified · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 82daa37
 
 ### RVW-094 — Validator rejection arms and inner-depth guards untested
 - **severity:** MEDIUM · **perspectives:** test-strategist
 - **location:** src/persistence/validate.ts + persistence.acceptance.spec.ts (TST-033/034)
 - **finding:** Several REQ-104 rejection arms are untested (runs bounds 0/3, non-object run entries, bad autonomy/grants/controls shapes), and TST-034's nested `__proto__` payload is caught at the config level, so the inner-depth guards (copyBooleans; the blanket "every depth" claim) are never exercised.
 - **suggestion:** One negative case per remaining arm; re-shape the nested payload so `__proto__` sits inside `grants`/`controls` beside valid booleans.
-- **task:** TASK-006 · **confidence:** Verified · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 82daa37
 
 ### RVW-095 — App-level notice variants untested (storage-unavailable; write-failure)
 - **severity:** MEDIUM · **perspectives:** test-strategist, code-reviewer, requirements-analyst
 - **location:** src/app/app.ts:40 (unavailable variant), :78 (write-failure) · TST-035/TST-042
 - **finding:** Both user-visible error paths are 0-hit through initApp: only the malformed/unreadable notice is exercised; the write-failure variant (already a TCP-005 REVIEW candidate) and the storage-unavailable variant are unasserted.
 - **suggestion:** Two app-level tests with throwing getItem / setItem stubs asserting the exact notice strings — the cheapest close for both uncovered branches.
-- **task:** TASK-006 · **confidence:** Verified · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 82daa37
 
 ### RVW-096 — Diff contract wording vs implementation (order vs id alignment) + an unpinned uniqueness convention
 - **severity:** LOW · **perspectives:** architect
@@ -208,28 +208,28 @@ gse:
 - **location:** src/app/app.acceptance.spec.ts (TST-041) · campaign risk table ("flip set exact — high")
 - **finding:** TST-041 asserts only substrings (one flip reason + one of the two event texts), so a regression rendering only one flip row (or duplicating rows) keeps all 105 tests green while the exact-set pin lives only at unit level — "flip set exact" is over-claimed for the wired path.
 - **suggestion:** Assert the second flip's visible text ('Confirm audit completion') and/or the diff row count in TST-041.
-- **task:** TASK-006 · **confidence:** Verified (read; second text appears in no app-level spec) · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** Verified (read; second text appears in no app-level spec) · **status:** fixed · **fixed_by_commit:** 82daa37
 
 ### RVW-115 — ATDD frozen-fail transcript is a replay labelled "live" [AI-INTEGRITY]
 - **severity:** LOW · **perspectives:** devil-advocate
 - **location:** produce-TASK-006.md:20 · campaign-2026-12-11-TASK-006.md:86 · tests/evidence/sprint-03/atdd-fail-task006.txt
 - **finding:** The transcript's run start (11:15:01) postdates the implementation (11:14:42) and the green run (11:14:50) — it is a post-hoc replay (checkout of the frozen ref) — but the produce report/campaign call it a "live transcript"; the git-verifiable freeze claim itself stands (no expectation changed after f726a84).
 - **suggestion:** Relabel as "replay transcript (checkout 25ffd96, captured at evidence-packaging time)". (The TASK-004 equivalent used "live re-capture" — same class.)
-- **task:** TASK-006 · **confidence:** HIGH · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** HIGH · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-116 — Coverage headline mixes the denominator; 0/0 rows read as "100 %" [AI-INTEGRITY]
 - **severity:** LOW · **perspectives:** devil-advocate
 - **location:** tests/evidence/sprint-03/coverage-per-file-task006.txt (TOTAL) · campaign-2026-12-11-TASK-006.md:24 · review.md
 - **finding:** "src, non-spec 95.4 % (288/302)" includes eslint.config.js (15/15); true src-only is 273/287 = 95.1 %; 0/0 artifacts (main.ts) print as "100 %" (RVW-074 class, unfixed).
 - **suggestion:** Relabel the total ("project non-spec, incl. eslint.config.js") or exclude it; annotate 0/0 rows.
-- **task:** TASK-006 · **confidence:** VERIFIED · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006 · **confidence:** VERIFIED · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-117 — Campaign run-times off by one hour (Z vs +0100)
 - **severity:** LOW · **perspectives:** devil-advocate
 - **location:** campaign-2026-12-11-TASK-006.md:17 ("~11:15Z") · campaign-2026-12-11-TASK-004.md:17 ("~11:00Z")
 - **finding:** Commits are +0100 while the runs were labelled Z; actual UTC ≈ 10:15Z / 09:59Z.
 - **suggestion:** Use local time with offset, or corrected UTC.
-- **task:** TASK-006, TASK-004 · **confidence:** HIGH · **status:** open · **fixed_by_commit:** —
+- **task:** TASK-006, TASK-004 · **confidence:** HIGH · **status:** fixed · **fixed_by_commit:** 6eb2228
 
 ### RVW-118 — Editor checkbox state after reload is unasserted [AI-INTEGRITY]
 - **severity:** LOW · **perspectives:** devil-advocate
@@ -242,15 +242,16 @@ gse:
 
 | Finding | Severity | Resolution | Status | Est. |
 |---------|----------|------------|--------|------|
-| RVW-089 | MEDIUM | Guarded storage acquisition + throwing-getter spec (arch+sec+code) | open | 2 |
-| RVW-090 | MEDIUM | Restore focus after re-render (or in-place updates) + activeElement spec | open | 2 |
-| RVW-091 | MEDIUM | One score path (wrapper or re-point TST-038) + wired-summary assertion | open | 2 |
-| RVW-092 | MEDIUM | Robust run labels + diff pair heading (pinned substrings preserved) | open | 2 |
-| RVW-093 | MEDIUM | Materialise TST-041 edges (timeline label, empty diff, page order) | open | 2 |
-| RVW-094 | MEDIUM | Validator negative arms + nested-depth payload reshape | open | 2 |
-| RVW-095 | MEDIUM | App-level notice-variant tests (unavailable + write-failure) | open | 2 |
-| RVW-114 | MEDIUM | Pin both flip texts + row count in TST-041 (DA) | open | 1 |
-| RVW-096…113, RVW-115…118 | LOW | Carried — non-blocking (RVW-105 is pool hygiene; 115–117 are wording corrections) | open | — |
+| RVW-089 | MEDIUM | Guarded storage acquisition + throwing-getter spec (arch+sec+code) | **fixed** (6eb2228) | 2 |
+| RVW-090 | MEDIUM | Restore focus after re-render (or in-place updates) + activeElement spec | **fixed** (6eb2228) | 2 |
+| RVW-091 | MEDIUM | One score path (wrapper or re-point TST-038) + wired-summary assertion | **fixed** (6eb2228) | 2 |
+| RVW-092 | MEDIUM | Robust run labels + diff pair heading (pinned substrings preserved) | **fixed** (6eb2228) | 2 |
+| RVW-093 | MEDIUM | Materialise TST-041 edges (timeline label, empty diff, page order) | **fixed** (82daa37) | 2 |
+| RVW-094 | MEDIUM | Validator negative arms + nested-depth payload reshape | **fixed** (82daa37) | 2 |
+| RVW-095 | MEDIUM | App-level notice-variant tests (unavailable + write-failure) | **fixed** (82daa37) | 2 |
+| RVW-114 | MEDIUM | Pin both flip texts + row count in TST-041 (DA) | **fixed** (82daa37) | 1 |
+| RVW-096…113, RVW-118 | LOW | Carried — non-blocking (RVW-105 is pool hygiene) | open | — |
+| RVW-115…117 | LOW | Evidence wording corrections (replay label, tz, denominator) | **fixed** (6eb2228) | — |
 
 **Prioritisation for FIX:** the 8 MEDIUMs cluster into two themes — (1) the boundary truly never crashing (RVW-089) and its user-visible error paths (RVW-095); (2) the shipped-path evidence gaps (RVW-091/092/093/094/114). RVW-090 is the accessibility fix. All are small, precise amendments.
 
