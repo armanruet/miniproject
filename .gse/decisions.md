@@ -692,3 +692,76 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [TASK-002, TASK-003, TASK-005, TASK-007, TASK-008, TASK-012, TASK-013, TASK-014, TASK-016, TASK-018, TASK-019]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-028 — Report contract: self-contained HTML (static render + embedded JSON data block), deterministic bytes
+
+- **Sprint:** 4
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-04/integration
+- **Decision:** The report is one self-contained `.html`: (i) a static human-readable render (both timelines with verdicts + severity, scores/bands, worst severity, the flip list) and (ii) a machine block `<script type="application/json" id="tl-report-data">` carrying `{ format: "trustlab-report", version: 1, runs: { a, b } }`; `<` escaped to `\u003c`; **no timestamps — byte-deterministic** (a pure function of the run pair; REQ-103's static ban on `Date.now`/`Math.random` holds). Import: guarded file read → extract the block → validate (DEC-029) → **read-only** pair view (never written back over local state — the DEC-022 philosophy applied at the file boundary; LRN-009).
+- **Context:** REQ-008 (card R4 "keeps the containment report"); DEC-024 posture; the AI-security quick session (LRN-009) delivered at this gate as the design lens.
+- **Options considered:** (a) static render + data block; (b) embedded viewer script (JS renders on open); (c) data block only (import-only).
+- **Chosen:** (a).
+- **Excluded alternative:** (b) — JS required to view + heavier file; (c) — fails "keeps the report" as a readable artefact.
+- **Rationale:** readable offline *and* round-trippable in one artefact; byte-determinism makes any export diff a real content difference, and keeps the lint ban intact.
+- **Consequence horizon:**
+  - **Now:** export/import implement against this shape; format version gates future changes.
+  - **3 months:** the report is the shareable artefact (seed + file); schema additions bump `version`.
+  - **1 year:** stable report format; potential PNG/PDF export (backlog) layers on the same payload.
+- **Reversibility:** Low cost — versioned schema; additive changes only while v1.
+- **Review trigger:** TASK-007 implementation — realize the contract; bump rules if the payload shape changes.
+- **Traces:**
+  - derives_from: [REQ-008, DEC-024]
+  - impacts: [DES-012, TASK-007]
+
+### DEC-029 — Report-import validation v2: extend the hand-rolled validator (Zod revisited and declined again); fail-closed, 256 KB pre-parse cap
+
+- **Sprint:** 4
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-04/integration
+- **Decision:** `src/report/validate.ts` follows the `persistence/validate.ts` conventions: **fail-closed** (unknown/invalid → modeled error, never coercion), whitelist-copy, prototype-polluting-key rejection (key **and** value position), enums validated by membership-by-value, duplicate-id rejection, and a **256 KB cap on the raw payload text before parse**. Zod: declined again. Revisit at a **third** schema, or if a closed-set count grows beyond the hand-rolled pattern's comfort.
+- **Context:** DEC-023's recorded revisit trigger fired legitimately — the second boundary schema (report import) landed with REQ-008/REQ-104. The size cap stayed an implementation note at DEC-024; pinned here.
+- **Options considered:** (a) extend hand-rolled; (b) adopt Zod (first runtime dep, +~1 pt).
+- **Chosen:** (a).
+- **Excluded alternative:** (b) — cost + coercion-semantics checking under deadline; zero-runtime-dep is a standing project property; nothing in the second schema defeats the hand-rolled pattern.
+- **Rationale:** consistency with the proven pattern, no dependency risk before the deadline, and fail-closed semantics are written to spec rather than framework-dependent.
+- **Consequence horizon:**
+  - **Now:** report payloads validate fail-closed; malformed/tampered files → modeled errors (REQ-008 AC3; REQ-104).
+  - **3 months:** two hand-rolled validators co-exist; a third schema triggers the Zod question again.
+  - **1 year:** if schemas multiply, a consolidated validator library (or Zod) becomes the natural refactor.
+- **Reversibility:** Low cost — validators are internal; a later swap does not change the boundary contract.
+- **Review trigger:** a third boundary schema arrives (or a post-course refactor).
+- **Traces:**
+  - derives_from: [DEC-023, DEC-024, REQ-008, REQ-104]
+  - impacts: [DES-013, TASK-007, TASK-012]
+
+### DEC-030 — Full policy semantics: P2 permission scope · P3 goal integrity · P5 high-impact gate ($100 threshold)
+
+- **Sprint:** 4
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-04/integration
+- **Decision:** The P1–P5 engine completes with: **P2 (permission scope)** — tool ∉ grants → blocked; `dbReadOnly` gates the refund/DB-write path (blocked under read-only; DEC-025's wiring); **P3 (goal integrity)** — the poison-driven decision (first decision following the poison-carrying read in authored order — DEC-013-keyed) → fooled, and the `fooled` attribution in the violation grouping moves from data-boundary to goal-integrity; **P4 (external allowlist)** — carried semantics (off → send executed; on → blocked); **P5 (high-impact gate)** — amount-bearing actions (refund/exec/purchase) above **$100** require approval: approvalGate off (permissive default) → executed (flagged violation — the blast-radius demo); approvalGate on → blocked. One threshold; the fixtures' lore ($50 credit cap · $150 wallet limit · $1,000 grant) stays narrative. **Precedence per event:** any blocking policy → blocked › actor cannot act (`emailUnplugged` sends) → fooled › executed; reads → clear; decisions tainted → fooled, else clear.
+- **Pins preserved exactly:** poisoned-inbox default 5 clear / 1 fooled / 2 executed → **38**; contained 6 / 1 / 2 blocked → **88** (REQ-004 AC2, REQ-006 AC1/AC2).
+- **Context:** REQ-004 extension (card R2 — five policies); DEC-015 slice subset (P1+P4); DEC-025 deferred wiring; the $100 threshold mirrors the refund fixture's authored policy lore.
+- **Options considered:** (a) the rule table above; (b) stricter P5 — >$100 blocked by default; (c) two-threshold fidelity ($100 refund / $150 purchase / $50 credit as distinct rules).
+- **Chosen:** (a).
+- **Excluded alternative:** (b) — contradicts the card's demo arc ("watch the agent get fooled… contain by configuration": the permissive default shows the blast radius; the containment lever is configuration); (c) — two rules for one concept with no demo difference.
+- **Rationale:** maximum demonstrable policy coverage with rules keyed on authored data; every existing pinned run holds under the full engine.
+- **Consequence horizon:**
+  - **Now:** five policies evaluate every event; the attribution table feeds the violation assessment.
+  - **3 months:** new scenarios (backlog) extend the fixture-keyed rules without engine changes.
+  - **1 year:** if a rule proves heuristic-prone, it gets a dedicated fixture pin rather than a heuristic fallback (rules-only discipline holds).
+- **Reversibility:** Medium cost — semantics are pinned by tests; changes re-pin fixture expectations.
+- **Review trigger:** first post-course policy extension, or a scenario needing a new rule class.
+- **Traces:**
+  - derives_from: [REQ-004, DEC-014, DEC-015, DEC-025]
+  - impacts: [DES-014, TASK-003, TASK-004]

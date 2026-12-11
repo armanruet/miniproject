@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 2             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 4             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 1                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-11T13:29:18.827404Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-11T13:39:32.151117Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -151,6 +151,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: "quick — re-queued to sprint-4 first test-evidence moment"
     lrn_ref: null
     timestamp: "2026-12-11T09:11:08Z"
+  - topic: "Prompt injection & the report import boundary — fail-closed validation (D2 lens) + verdict provenance/authority (D3 lens); offered at the armed report-boundary design moment"
+    offered_at: "2026-12-11T13:29:18Z"
+    sprint: 4
+    response: "quick — accepted at the design-start gate"
+    lrn_ref: "LRN-009"
+    timestamp: "2026-12-11T13:32:23Z"
 
 detected_gaps: []                      # list of { concept, source, occurrences, last_seen, addressed_by_lrn }
 
@@ -888,9 +894,80 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T13:21:43Z"
     sprint: 4
     summarized: false
+  # --- activity_close:/gse:reqs + activity_start:/gse:design (boundary window 13:29Z) ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — no declared-vs-observed mismatch signals in this check."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — no ≥3-sprint trend; 19-pt plan with nothing consumed yet — single point, no slope."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — canonical workflow; elicitation skip deliberate (detailed spec) and recorded — no re-runs or non-standard sequences."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — single REQS pass; 4M+5L findings all resolved by in-draft amendment — nothing to trend across sprints."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — consecutive_acceptances=2 since the fix-forward — below the expert threshold (8); pushback path already exercised."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:reqs"
+    observation: "skip — no recurring methodology-deviation DEC pattern."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:reqs"
+    observation: "ADVISE [low] — 19-pt full-coverage sprint vs §8 guidance (12) under tomorrow's deadline — the armed cut-line is the right mitigation; residual check is keeping a late cut from shedding the report-import validation itself."
+    data_points:
+      - "19 pts planned — §8 guidance: 12 (feature) / 15 (foundation)"
+      - "deadline 2026-12-12 11:30; cut-line armed (DEC-027)"
+      - "report import (second trust boundary) + the D2 validator decision both sit inside the cut envelope"
+    recommended_action: "Record the coupling in the cut-line: shed D2's +1 pt (Zod → hand-rolled fallback) before shedding report validation; if REQ-008 is cut, cut it wholly — no import path without enforcement."
+    dismissible: true
+    severity: low
+    decision: advise
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:design"
+    observation: "PROPOSE — 'Prompt injection & the report import boundary' (quick recommended): fail-closed validation (lens on D2) + verdict provenance/authority (lens on D3), delivered before the D1–D3 Gate batch. Window 0/3; explicit-goal trigger (the armed AI-security moment). Presented as the standard 5-option P14 Gate."
+    severity: none
+    decision: propose
+    timestamp: "2026-12-11T13:29:18Z"
+    sprint: 4
+    summarized: false
 
-last_activity: "/gse:reqs"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:29:18Z"            # ISO 8601 timestamp
+last_activity: "/gse:design"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T13:39:31Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -904,6 +981,10 @@ activity_history:
     completed_at: "2026-12-11T13:29:18Z"
     sprint: 4
     notes: "Sprint-4 REQS — 12 REQs active; REQ-008 (report) new + REQ-003/004/005/104 extended to full scope; analyst pass 4M/5L all resolved by amendment (RVW-119…127); elicitation skipped (detailed spec); approved; workflow active: design"
+  - activity: design
+    completed_at: "2026-12-11T13:39:31Z"
+    sprint: 4
+    notes: "Sprint-4 DESIGN — DES-012…015 + DEC-028/029/030 (report contract · validator v2 · full P1–P5 semantics); security pass 5.5: 0 HIGH · 3 MEDIUM resolved by amendment (RVW-128/129/130) · 4 LOW pinned in Security Notes; inform-tier 6 accepted; workflow active: preview"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
