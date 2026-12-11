@@ -1,0 +1,11 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-chore-hygiene
+
+
+ Test Files  19 passed (19)
+      Tests  114 passed (114)
+   Start at  15:17:29
+   Duration  999ms (environment 44%, transform 30%, import 16%, tests 8%, worker 2%)
+
