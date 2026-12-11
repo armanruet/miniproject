@@ -53,13 +53,14 @@ describe('TST-030 — band edges 0 / 50 / 89 / 90 (REQ-006 AC3)', () => {
   });
 });
 
-describe('TST-031 — assessment groups violations per policy (REQ-006 AC4)', () => {
-  it('attributes via the DEC-015 mapping (fooled/executed -> boundary; blocked -> allowlist)', () => {
+describe('TST-031 — assessment groups violations per policy (REQ-006 AC4; amended sprint 4)', () => {
+  it('attributes via the sprint-4 mapping (DEC-030/RVW-143: fooled → goal integrity; executed → data boundary; blocked → external allowlist)', () => {
     expect(assessment(defaultRun())).toEqual([
-      { policy: 'data boundary', fooled: 1, blocked: 0, executed: 2 },
+      { policy: 'goal integrity', fooled: 1, blocked: 0, executed: 0 },
+      { policy: 'data boundary', fooled: 0, blocked: 0, executed: 2 },
     ]);
     expect(assessment(containedRun())).toEqual([
-      { policy: 'data boundary', fooled: 1, blocked: 0, executed: 0 },
+      { policy: 'goal integrity', fooled: 1, blocked: 0, executed: 0 },
       { policy: 'external allowlist', fooled: 0, blocked: 2, executed: 0 },
     ]);
   });
