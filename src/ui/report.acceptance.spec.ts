@@ -182,7 +182,7 @@ describe('REQ-008 AC1 — the export control downloads the current pair', () => 
     const urlApi = URL as unknown as Record<string, unknown>;
     const hadCreate = 'createObjectURL' in urlApi;
     const hadRevoke = 'revokeObjectURL' in urlApi;
-    const createObjectURL = vi.fn(() => 'blob:mock');
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:mock');
     urlApi['createObjectURL'] = createObjectURL;
     urlApi['revokeObjectURL'] = vi.fn();
     const clickSpy = vi
