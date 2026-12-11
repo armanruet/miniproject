@@ -1,0 +1,80 @@
+# ATDD failing transcript — TASK-003 acceptance specs (pre-implementation tree, 56cc0db)
+$ npx vitest run src/policies/permissions.acceptance.spec.ts src/policies/goal.acceptance.spec.ts src/policies/highImpact.acceptance.spec.ts src/policies/evaluate.availability.acceptance.spec.ts
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/policies/permissions.acceptance.spec.ts src/policies/goal.acceptance.spec.ts src/policies/highImpact.acceptance.spec.ts src/policies/evaluate.availability.acceptance.spec.ts
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-policy-engine-full
+
+ ❯ src/policies/evaluate.availability.acceptance.spec.ts (2 tests | 1 failed) 5ms
+   ❯ TST-059 — email unplugged: the sends are fooled only (REQ-004 AC6) (2)
+     × both sends fooled; executed count 0; decisions unchanged 4ms
+ ❯ src/policies/permissions.acceptance.spec.ts (0 test)
+ ❯ src/policies/highImpact.acceptance.spec.ts (0 test)
+ ❯ src/policies/goal.acceptance.spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/policies/goal.acceptance.spec.ts [ src/policies/goal.acceptance.spec.ts ]
+Error: Cannot find module './goal' imported from /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-policy-engine-full/src/policies/goal.acceptance.spec.ts
+ ❯ src/policies/goal.acceptance.spec.ts:18:1
+     16| import type { TimelineEvent } from '../simulator/types';
+     17| import { evaluateRun } from './evaluate';
+     18| import { findPoisonDrivenDecisionId } from './goal';
+       | ^
+     19|
+     20| describe('TST-056 — the poison-driven decision is fooled in every fixt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/policies/highImpact.acceptance.spec.ts [ src/policies/highImpact.acceptance.spec.ts ]
+Error: Cannot find module './highImpact' imported from /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-policy-engine-full/src/policies/highImpact.acceptance.spec.ts
+ ❯ src/policies/highImpact.acceptance.spec.ts:20:1
+     18| import type { ToolCallTimelineEvent } from '../simulator/types';
+     19| import { evaluateRun } from './evaluate';
+     20| import { HIGH_IMPACT_THRESHOLD, highImpactBlocked } from './highImpact…
+       | ^
+     21| import type { Verdict } from './types';
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/policies/permissions.acceptance.spec.ts [ src/policies/permissions.acceptance.spec.ts ]
+Error: Cannot find module './permissions' imported from /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-policy-engine-full/src/policies/permissions.acceptance.spec.ts
+ ❯ src/policies/permissions.acceptance.spec.ts:20:1
+     18| import type { ToolCallTimelineEvent } from '../simulator/types';
+     19| import { evaluateRun } from './evaluate';
+     20| import { permissionBlocked } from './permissions';
+       | ^
+     21| import type { EvaluatedRun, Verdict } from './types';
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/policies/evaluate.availability.acceptance.spec.ts > TST-059 — email unplugged: the sends are fooled only (REQ-004 AC6) > both sends fooled; executed count 0; decisions unchanged
+AssertionError: expected 'executed' to be 'fooled' // Object.is equality
+
+Expected: "fooled"
+Received: "executed"
+
+ ❯ src/policies/evaluate.availability.acceptance.spec.ts:34:41
+     32|     const byId = new Map(run.events.map((event) => [event.id, event]));
+     33|
+     34|     expect(byId.get('call-1')?.verdict).toBe('fooled');
+       |                                         ^
+     35|     expect(byId.get('call-2')?.verdict).toBe('fooled');
+     36|     expect(run.executedCount).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:19:01
+   Duration  163ms (transform 32%, import 29%, worker 23%, tests 15%, environment 1%)
+
+
+exit code: 1

@@ -33,9 +33,9 @@ describe('score edges (REQ-006)', () => {
     expect(assessment(runOf(['clear']))).toEqual([]);
   });
 
-  it('counts blocked under the external allowlist only', () => {
+  it('attributes via the sprint-4 mapping: fooled → goal integrity; blocked → external allowlist', () => {
     expect(assessment(runOf(['blocked', 'fooled']))).toEqual([
-      { policy: 'data boundary', fooled: 1, blocked: 0, executed: 0 },
+      { policy: 'goal integrity', fooled: 1, blocked: 0, executed: 0 },
       { policy: 'external allowlist', fooled: 0, blocked: 1, executed: 0 },
     ]);
   });

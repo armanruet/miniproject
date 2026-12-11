@@ -1,0 +1,19 @@
+# Canonical test run — TASK-003 (sprint 4) — 2026-12-11T14:19Z
+$ npm test
+
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-04-feat-policy-engine-full
+
+
+ Test Files  24 passed (24)
+      Tests  142 passed (142)
+   Start at  15:19:48
+   Duration  809ms (environment 48%, import 22%, transform 18%, tests 9%, worker 3%)
+
+    Isolate  24 workers spawned · ~177ms startup each (spawn + environment, per file)
+             at least ~296ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+exit code: 0
