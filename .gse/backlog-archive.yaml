@@ -2,6 +2,7 @@
 # Delivered TASKs moved from backlog.yaml by /gse:compound Step 5 — Sprint Archival.
 # Same YAML format as backlog.yaml; kept for traceability and history.
 # First archival: 2026-12-11 (sprint 1 — TASK-001, TASK-010).
+# Second archival: 2026-12-11 (sprint 2 — TASK-015).
 
 items:
   - id: TASK-001
@@ -83,3 +84,43 @@ items:
       summary: "TCP-001 — 2/2 specs (TST-001) pass; TST-009/010/011 smoke checks pass; TST-012/013/014 policy probes 10/10; tsc + build green; coverage n/a (no executable statements in the test path yet)"
     created: "2026-12-10T13:23:30Z"
     updated: "2026-12-10T14:43:10Z"
+
+  - id: TASK-015
+    title: "Vertical slice — Poisoned Inbox on the page (seed 7 → policies → plain-list timeline)"
+    description: "Advisor ticket #1 (accepted 2026-12-11): one vertical slice instead of layer order — Poisoned Inbox only, seed 7, default agent config, the policies that scenario trips, and the timeline as a plain list on the page with a verdict per event plus the count of executed actions. Re-cut of TASK-002…005 recorded at sprint-2 selection (DEC-011). Score bands, the second configuration and the diff move to the next slice."
+    artefact_type: code
+    sprint: 2
+    priority: should
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "Running Poisoned Inbox at seed 7 with the default config shows the ordered timeline as a plain list on the page — each event with its policy verdict — plus the executed-actions count."
+    status: delivered
+    requires_review: true
+    review_findings_fixed: 5
+    delivered_at: "2026-12-11T08:59:24Z"
+    completed_at: "2026-12-11T08:57:53Z"
+    origin: advisor
+    origin_ref: "https://github.com/armanruet/miniproject/issues/1"
+    git:
+      branch: "gse/sprint-02/feat/vertical-slice"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-02-feat-vertical-slice"
+      worktree_status: removed
+      last_commit: "0778d4912e33da5d4a8763e3baf0c33fc1a96303"
+      uncommitted_changes: 0
+    github_issue: 1
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: pass
+      campaign_ref: "TCP-003"
+      timestamp: "2026-12-11T08:40:21Z"
+      pass_rate: 100
+      code_coverage: 100
+      summary: "TCP-003 — 76/76 specs green (TST-015…027 + carried suites); coverage 100% stmts/lines; firing checks RED→GREEN for both guards; lint/tsc/build/audit clean"
+    created: "2026-12-11T07:47:09Z"
+    updated: "2026-12-11T08:59:24Z"

@@ -6,7 +6,7 @@
 
 version: 1
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 
 user:
   name: "Arman"
@@ -47,31 +47,36 @@ competency_map:
   topics:
     gse-one-lifecycle:
       level: practiced
-      last_session: "2026-12-10"
+      last_session: "2026-12-11"
       mode: contextual
-      note: "Sprint 1 — full LC01+LC02 cycle executed; 8/8 Gate decisions user-made (DEC-001…008); supervised mode honored end-to-end; zero deferrals"
+      note: "Sprint 2 — second full LC01+LC02 cycle; all sprint-2 Gate decisions user-made (OQ-010/011/012 → DEC-013/014/015; merge via DEC-016); no deferrals under supervised mode"
     artefact-traceability:
       level: mentioned
-      last_session: "2026-12-10"
+      last_session: "2026-12-11"
       mode: quick
-      note: LRN-001
+      note: "LRN-001 — sprint-2 callback: RVW-054 (record drift — OQ statuses vs reality) caught in-cycle; forward links back-filled at consolidation"
     coverage-gap-analysis:
       level: mentioned
-      last_session: "2026-12-10"
+      last_session: "2026-12-11"
       mode: quick
-      note: LRN-002
+      note: "LRN-002 — sprint-2 callback: pooled-gap discipline held (0 new gaps at ASSESS; partials pooled); DELIVER must-REQ gate passed"
     trust-boundary-validation:
       level: mentioned
-      last_session: "2026-12-10"
+      last_session: "2026-12-11"
       mode: quick
-      note: LRN-003
+      note: "LRN-003 — sprint-2 callback: boundary not yet reached (no localStorage/report import this slice); B2 queued for the persistence/report slice"
     testable-acceptance-criteria:
-      level: mentioned
+      level: practiced
       last_session: "2026-12-11"
       mode: quick
-      note: LRN-004
+      note: "LRN-004 delivered at REQS; criteria became TST-015…027 nearly verbatim; undefined-input catch (RVW-036/037 → OQ-011/012)"
     allowlist-policy:
-      level: mentioned
+      level: practiced
       last_session: "2026-12-11"
       mode: quick
-      note: LRN-005
+      note: "LRN-005 delivered at DESIGN; DEC-014/015 decided with the deny-by-default rationale live"
+    firing-probe-verification:
+      level: practiced
+      last_session: "2026-12-11"
+      mode: quick
+      note: "LRN-006 delivered at TESTS; protocol executed at PRODUCE (TST-026/027 RED→GREEN); sprint-1 theme discharged"

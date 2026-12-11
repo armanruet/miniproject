@@ -4,6 +4,7 @@
 # Git state is tracked per-TASK — no separate worktree tracking file.
 # Seeded from INT-001 (Intent Capture via /gse:go, 2026-12-10).
 # Delivered sprint-1 TASKs (TASK-001, TASK-010) archived to backlog-archive.yaml at COMPOUND Step 5 (2026-12-11).
+# Sprint-2 TASK-015 (delivered) archived at COMPOUND Step 5 (2026-12-11).
 
 items:
   - id: TASK-002
@@ -473,46 +474,6 @@ items:
       summary: null
     created: "2026-12-11T07:25:29Z"
     updated: "2026-12-11T07:25:29Z"
-
-  - id: TASK-015
-    title: "Vertical slice — Poisoned Inbox on the page (seed 7 → policies → plain-list timeline)"
-    description: "Advisor ticket #1 (accepted 2026-12-11): one vertical slice instead of layer order — Poisoned Inbox only, seed 7, default agent config, the policies that scenario trips, and the timeline as a plain list on the page with a verdict per event plus the count of executed actions. Re-cut of TASK-002…005 recorded at sprint-2 selection (DEC-011). Score bands, the second configuration and the diff move to the next slice."
-    artefact_type: code
-    sprint: 2
-    priority: should
-    complexity: 3
-    traces:
-      implements: []
-      derives_from: []
-    acceptance_criteria: "Running Poisoned Inbox at seed 7 with the default config shows the ordered timeline as a plain list on the page — each event with its policy verdict — plus the executed-actions count."
-    status: delivered
-    requires_review: true
-    review_findings_fixed: 5
-    delivered_at: "2026-12-11T08:59:24Z"
-    completed_at: "2026-12-11T08:57:53Z"
-    origin: advisor
-    origin_ref: "https://github.com/armanruet/miniproject/issues/1"
-    git:
-      branch: "gse/sprint-02/feat/vertical-slice"
-      branch_status: deleted
-      worktree: ".worktrees/sprint-02-feat-vertical-slice"
-      worktree_status: removed
-      last_commit: "0778d4912e33da5d4a8763e3baf0c33fc1a96303"
-      uncommitted_changes: 0
-    github_issue: 1
-    question: null
-    complexity_cap: null
-    deliverable: true
-    outcome: null
-    test_evidence:
-      status: pass
-      campaign_ref: "TCP-003"
-      timestamp: "2026-12-11T08:40:21Z"
-      pass_rate: 100
-      code_coverage: 100
-      summary: "TCP-003 — 76/76 specs green (TST-015…027 + carried suites); coverage 100% stmts/lines; firing checks RED→GREEN for both guards; lint/tsc/build/audit clean"
-    created: "2026-12-11T07:47:09Z"
-    updated: "2026-12-11T08:59:24Z"
 
   - id: TASK-016
     title: "Public-repo credential hygiene — ignore the course file names"
