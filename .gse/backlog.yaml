@@ -317,3 +317,159 @@ items:
       summary: null
     created: "2026-12-10T13:03:35Z"
     updated: "2026-12-10T13:03:35Z"
+
+  - id: TASK-011
+    title: "LOW findings cleanup pass — 18 open LOWs (RVW-018…034)"
+    description: "Optional hardening pass over the 18 LOW review findings left open after sprint 1 — typos, doc slips, minor hardening gaps; see docs/sprints/sprint-01/review.md. Sprint-1 Technical Debt row 1, routed by /gse:integrate (2026-12-11)."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "Each of the 18 LOW findings is fixed or explicitly waived; suites, lint and build stay green."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-018…034 (sprint-01 LOW set)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T07:25:29Z"
+
+  - id: TASK-012
+    title: "Runtime validator at the first trust boundary (DEC-006 follow-through)"
+    description: "Add and place a runtime validator at the first real boundary — localStorage, report import or user packs (DEC-006 deferred runtime validation until then; review trigger recorded). Sprint-1 Technical Debt row 2, routed by /gse:integrate. Pairs with the queued LEARN session 'Runtime validation at the first boundary'."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: null
+    traces:
+      implements: []
+      derives_from: [DEC-006]
+    acceptance_criteria: "At the first boundary, parsed data passes a runtime validator with negative tests (malformed input rejected); DEC-006 revisited in light of the placement decision."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "DEC-006 (sprint-01); review trigger recorded"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T07:25:29Z"
+
+  - id: TASK-013
+    title: "Close REQ-101 / REQ-002 measurement gaps (offline test + AC3 naming)"
+    description: "Run a network-denied suite (or add an equivalent negative-build check) to measure REQ-101's offline constraint, and pin REQ-002 AC3's naming clause or amend its wording (RVW-028 / RVW-029). Sprint-1 Technical Debt row 3, routed by /gse:integrate."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "REQ-101 offline constraint verified by a network-denied suite run (or equivalent negative check); REQ-002 AC3 wording pinned or amended; both gaps closed."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-028, RVW-029"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T07:25:29Z"
+
+  - id: TASK-014
+    title: "Repo hygiene — untrack .DS_Store; delete stale remote sprint branches"
+    description: "Housekeeping: untrack the committed .DS_Store and add it to .gitignore; delete the two stale remote sprint branches (origin/gse/sprint-01/feat/scaffold, origin/gse/sprint-01/integration @ 8a6a532 — deletion user-deferred). Sprint-1 Technical Debt rows 4-5 (housekeeping half — TASK-009 reconciliation stays on its own pool item). Routed by /gse:integrate."
+    artefact_type: config
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: ".DS_Store untracked and ignored; both stale remote branches deleted (user-approved); branch hygiene re-verified."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "sprint-1 carry-over (user-deferred branch deletion) + compound housekeeping"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T07:25:29Z"

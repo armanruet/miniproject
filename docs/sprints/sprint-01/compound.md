@@ -161,19 +161,20 @@ _Written to `profile.yaml → competency_map.topics` (first population, 2026-12-
 
 ## Integration Outcomes
 
-*Populated by `/gse:integrate` (Axe 2 routing) — runs after COMPOUND. Empty until integration runs.*
+*Populated by `/gse:integrate` — ran 2026-12-11 (Axe 2 route: local export; no upstream routing).*
 
 ### Submitted Issues
 
 | Source observation | Target | Issue URL |
 |---------------------|--------|-----------|
-|                     |        |           |
+| — (none submitted) | GitHub routing disabled (`github.enabled: false`) | — |
 
 ### Deferred
 
 | Source observation | Reason | Re-propose when |
 |---------------------|--------|-----------------|
-|                     |        |                 |
+| Methodology feedback — 13 observations / 6 themes (`methodology-feedback.md`) | Local-export route chosen at the COMPOUND Step 2.3 Gate; GitHub routing hidden (`github.enabled: false`) | If GitHub routing is enabled (replay: `/gse:integrate --axis methodology`) |
+| Lessons → `review.custom_checks` routing | Field not present in the current config schema (no consumer in v0.93.7) — prevention strategies stay in the Axe-1 actions + the methodology export (T1/T2) | When the config schema gains a review-checks section (methodology-feedback candidate) |
 
 ## Summary
 

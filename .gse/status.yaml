@@ -416,9 +416,110 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
 
   # --- 2026-12-11 /gse:pause session-boundary check (axes 2–8; compound mid-flight at the Axe-3 gate) ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:compound"
+    observation: "skip — no drift signals; compound tail decisions (2 LEARN acceptances, 4th learning goal added, single-writer CLI continuation) all match the declared advanced/supervised profile; profile_drift_signals stays empty."
+    evidence:
+      - "compound.md Axe 3: goal evolution ACCEPTED — 'Runtime validation at trust boundaries' added 2026-12-11"
+      - "status.yaml profile_drift_signals: {}"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:compound"
+    observation: "skip — no new velocity data at the tail; sprint-1 first calibration stands (3/3 pts = 100%, ≈0.65 h/pt, understated by the multi-session compound span). Recalibration advise held for the sprint-2 planning gate per the pause forward note — not duplicated here."
+    evidence:
+      - "plan-summary.md Outcome Metrics: velocity_points 3/3; findings_per_point 7.33"
+      - "workflow_observations: sprint_velocity session-boundary forward note ('recalibrate at the sprint-planning gate')"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:compound"
+    observation: "skip — clean close: compound tail executed single-writer (commit 20015d1, working tree clean); both session-boundary advises closed (collision risk resolved by the CLI-channel completion; session-ID truncation folded into Axe-2 export T3 — export now 13 obs / 6 themes / 0H·5M·8L). Tracked user-deferred: 2 stale remote sprint branches; origin/main 7 commits behind (push at convenience). No new advise warranted."
+    evidence:
+      - "git: HEAD 20015d1 'COMPOUND completion — Axe 3 outcomes, sprint-2 seeding, archival'; working tree clean"
+      - "git rev-list --count origin/main..main = 7 (behind = 0)"
+      - "methodology-feedback.md: 13 observations / 6 themes / 0H·5M·8L"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:compound"
+    observation: "skip — no new quality data at the tail; sprint-1 first ledger row stands: 0 CRITICAL/HIGH; REQS 0H/1M/6L · DESIGN 0H/3M/3L · REVIEW 0H/4M/18L → 4M root-caused fixed, 18L open (optional); health 7.5. Trend needs ≥3 sprints; watch theme unchanged (static-guard verification depth)."
+    evidence:
+      - "review.md: 22 findings (RVW-014…035); 4 MEDIUM fixed with root-cause evidence"
+      - "status.yaml health: 7.5"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:compound"
+    observation: "skip — no gate-sequence trigger at the tail; P16 state unchanged (consecutive_acceptances 0; pushback_dismissed 1 < 2). Axe-3 gate resolved on resume by deferral → re-presentation (not dismissal) — no threshold impact. Watch stands for sprint 2: recurring acceptance-dense cluster."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0; pushback_dismissed 1"
+      - "compound.md Axe 3: outcomes applied on resume 2026-12-11"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:compound"
+    observation: "skip — no new deviations. Step 4.5 traceability check re-ran (policy-TST 'Enforces:' link vocabulary → 2 spurious MEDIUMs on REQ-101/103, routed to Axe-2 T5). Open, already-tracked sprint-2 planning carries: TASK-009 reconciliation + RVW-035 preview-skip DEC entry (user call)."
+    evidence:
+      - "alignment.md Requirements↔Tests: 2 MEDIUMs (REQ-101/103) — tool-vocabulary gap, not coverage gap"
+      - "compound.md Axe 1 debt: 'Sprint-2 planning reconciles TASK-009'"
+      - "RVW-035; plan.yaml.workflow.skipped: [preview]"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:compound"
+    observation: "skip — no cadence concern: bounded sittings across 2026-12-10/11 (day-1 LC01+LC02 ≈2h40; day-2 short session — pause 05:43Z, resume, compound completion). Next calibration point: sprint-2 planning (budget vs the ~7–8-sprint implication of the 23-pt pool, recorded with mitigation)."
+    evidence:
+      - "activity_history + workflow_observations sustainability summary (2 consecutive project days, bounded)"
+      - "plan-summary.md Risks: course deadline vs 23-pt pool at 3-pt cadence"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — verification-only close: integrate completes the LC03 pair after the compound completion (20015d1). Axes 2–8 swept: no signal beyond the tracked user-deferred carries (2 stale remote branches; origin push; 18 LOW optional; TASK-009 + RVW-035 at sprint-2 planning)."
+    evidence:
+      - "compound.md Integration Outcomes: empty pre-run (no GitHub routing this sprint)"
+      - "journal: LC03 commits e5cf6a8 → 20015d1"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — expected trivial close: methodology feedback routed local-export (option 1; github.enabled: false → no ticket routing, nothing to sync); no deviation from the declared route; no open gates."
+    evidence:
+      - "compound.md Closure Gate Outcome: route = local export (option 1, user decision)"
+      - "config.yaml: github.enabled: false"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:25:41Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:deploy"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:43:16Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T07:26:59Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -456,6 +557,15 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T15:43:16Z"
     sprint: 1
     notes: "Training learner deploy — miniproject-v08 healthy at https://miniproject-v08.gse.streamtex.org (HTTP 200, first build); custom multi-stage Dockerfile (node:24-slim → nginx) via branch+merge (bdb0fff, 60dd73a); main + v0.1.0 pushed to origin (sync advise resolved); stale remote branches + TASK-009 reconciliation → carried"
+  - activity: compound
+    completed_at: "2026-12-11T07:23:33Z"
+    sprint: 1
+    notes: "Tail completed via the documented CLI channel (single writer) — Axe-3 gate outcomes applied (4th learning goal added; B1/B2 LEARN queued); compound.md finalized (13 obs / 6 themes, 0H/5M/8L); traceability check clean (2 spurious MEDIUMs → T5); sprint-02 seeded (carried_from 1); alignment.md; backlog compacted (TASK-001/010 archived); dashboard; commit 20015d1"
+  - activity: integrate
+    completed_at: "2026-12-11T07:26:59Z"
+    sprint: 1
+    notes: "LC03 pair closed — Axe 1: 4 pool debt items (TASK-011..014); Axe 2: skip (github disabled; local export preserved; no draft); Axe 3: no-op (already persisted by COMPOUND); Integration Outcomes recorded in compound.md; sprint cycle complete"
+
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
