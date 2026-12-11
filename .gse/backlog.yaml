@@ -5,6 +5,7 @@
 # Seeded from INT-001 (Intent Capture via /gse:go, 2026-12-10).
 # Delivered sprint-1 TASKs (TASK-001, TASK-010) archived to backlog-archive.yaml at COMPOUND Step 5 (2026-12-11).
 # Sprint-2 TASK-015 (delivered) archived at COMPOUND Step 5 (2026-12-11).
+# Sprint-2 debt routing (/gse:integrate, 2026-12-11): TASK-017 (LOW sweep), TASK-018 (evidence hygiene).
 
 items:
   - id: TASK-002
@@ -513,3 +514,81 @@ items:
       summary: null
     created: "2026-12-11T07:47:09Z"
     updated: "2026-12-11T07:47:09Z"
+
+  - id: TASK-017
+    title: "LOW findings cleanup — sprint-2 set (RVW-055…075)"
+    description: "Optional hardening pass over the 17 LOW review findings left open after sprint 2 — test-hardening gaps, doc slips and minor robustness items; see docs/sprints/sprint-02/review.md. RVW-063/067 are the cheapest high-value hardening; RVW-073/074 evidence-hygiene amendments track to TASK-018. Sprint-2 Technical Debt row 1 + close-sweep advise (sweep-or-drop at sprint-3 planning) — routed by /gse:integrate (2026-12-11). Co-decide with TASK-011 (sprint-1 LOW set) at sprint-3 planning."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "Each of the 17 LOW findings is fixed or explicitly waived; suites, lint and build stay green."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-055…075 (sprint-02 LOW set)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T09:12:51Z"
+    updated: "2026-12-11T09:12:51Z"
+
+  - id: TASK-018
+    title: "Evidence hygiene — pre/post hashes in the firing protocol + artifact-aware coverage caveats (RVW-073/074)"
+    description: "Amend the firing-probe protocol (LRN-006 and its test-strategy references) to capture pre/post shasum in transcripts; annotate 0-statement artifact rows (e.g., src/main.ts) with the campaign's caveat instead of a raw 100 % row. Sprint-2 Technical Debt row 2, routed by /gse:integrate (2026-12-11)."
+    artefact_type: doc
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "Firing protocol retains pre/post hashes in future transcripts; artifact-aware coverage caveats defined and applied at the next test touch."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: "RVW-073, RVW-074"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-11T09:12:51Z"
+    updated: "2026-12-11T09:12:51Z"

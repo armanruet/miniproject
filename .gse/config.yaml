@@ -153,3 +153,10 @@ coach:
     engagement_pattern: true           # 6. P16 acceptance-streak / pushback_dismissed observation
     process_deviation: true            # 7. Sanctioned activities bypassed (e.g., produce without preview)
     sustainability: true               # 8. Session length / cadence drift from profile
+
+# --- Section 16: Review (project-specific checks, fed by /gse:integrate) ---
+review:
+  custom_checks:
+    - "Closure re-read — compare carried docs/checklists against delivered state: design overview vs tree; preview items vs produce report; OQ/status fields vs resolution records (compound T1)."
+    - "Lane check before DELIVER — verify the integration branch contains main's record lineage, or run the DEC-016 drill (dry-run → state-file lineage → keep record additions → re-verify TASK state) (compound T2, RVW-072)."
+    - "Evidence honesty — firing transcripts retain pre/post shasum; 0-statement artifacts carry a caveat instead of a raw 100 % row (compound T5, RVW-073/074)."

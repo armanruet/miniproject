@@ -178,21 +178,39 @@ _Not re-proposed: "the complexity budget" (sprint-0 not-now) — judged covered 
 
 ## Integration Outcomes
 
-*Populated by `/gse:integrate` (Axe 2 routing) — runs after COMPOUND. Empty until integration runs.*
+**Integrated 2026-12-11** (`/gse:integrate`, sprint-2 cycle close).
 
 ### Submitted Issues
 
 | Source observation | Target | Issue URL |
 |---------------------|--------|-----------|
-| — (none yet — GitHub routing disabled) | — | — |
+| — (none — GitHub routing disabled) | — | — |
+
+_GitHub ticket routing disabled — local methodology feedback preserved (`methodology-feedback.md`); no issues submitted upstream. The route is replayable if `github.enabled` is turned on (`/gse:integrate --axis methodology`)._
+
+### Axe 1 — Project Routing
+
+| Target | Change | Source |
+|--------|--------|--------|
+| `.gse/config.yaml → review.custom_checks` | 3 checks added: closure re-read (T1) · DELIVER lane check (T2) · evidence honesty (T5) | Axe-1 lessons |
+| `.gse/backlog.yaml` (pool) | **TASK-017** — sprint-2 LOW sweep (RVW-055…075; co-decide with TASK-011 at sprint-3 planning) | Technical Debt row 1 + close-sweep advise |
+| `.gse/backlog.yaml` (pool) | **TASK-018** — evidence-hygiene amendments (RVW-073/074) | Technical Debt row 2 |
+
+### Axe 3 — Competency Routing
+
+| Target | Change |
+|--------|--------|
+| `status.yaml → learning_preambles[]` | 4 accepted proposals persisted (1 deep queued to the first runtime boundary; 3 quick queued) |
+| `docs/learning/` | LRN-001/002/003 sprint-2 callbacks appended |
+| `profile.yaml → competency_map` | unchanged here — level updates were applied at COMPOUND (3 topics → practiced) |
 
 ### Deferred
 
 | Source observation | Reason | Re-propose when |
 |---------------------|--------|-----------------|
 | Methodology feedback — 17 observations / 6 themes (`methodology-feedback.md`) | Local-export route (GH disabled — sole available option) | If GitHub routing is enabled (replay: `/gse:integrate --axis methodology`) |
-| 17 carried LOWs (RVW-055…075) | Optional by severity; sweep-or-drop decided at sprint-3 planning | Sprint-3 planning (close-sweep advise) |
-| T1/T2 process improvements (closure re-read pass; DELIVER lane check) | Proposed via the feedback export; implementation is maintainer-side | If the themes recur in sprint 3 (trend check at the next compound) |
+| 17 carried LOWs (RVW-055…075) | Routed to pool **TASK-017**; sweep-or-drop decided at sprint-3 planning | Sprint-3 planning (close-sweep advise) |
+| T1/T2 process improvements (closure re-read pass; DELIVER lane check) | Proposed via the feedback export; implementation is maintainer-side; locally adopted via `review.custom_checks` | If the themes recur in sprint 3 (trend check at the next compound) |
 
 ## Summary
 
