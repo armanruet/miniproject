@@ -80,8 +80,11 @@ workflow:
     - activity: design
       completed_at: "2026-12-11T13:39:31Z"
       notes: "Sprint-4 DESIGN — DES-012…015; DEC-028 report contract · DEC-029 validator v2 · DEC-030 P1–P5 semantics; security 0H/3M(fixed)/4L(notes); inform-tier 6 accepted; workflow active: preview"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-11T13:46:43Z"
+      notes: "Sprint-4 PREVIEW — scaffold 05dd779 (build 0 · lint 0 · 114/114); UX 0H/4M(obligations)/3L; RVW-137 pin: pick resets the pair; page order pinned; workflow active: tests"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
@@ -109,4 +112,4 @@ risks:
     mitigation: "DEC-024 posture + new review custom check (report-import boundary hygiene); negative tests at TESTS; TASK-012 folds the validator follow-through"
 
 created: "2026-12-11T13:21:43Z"
-updated: "2026-12-11T13:39:31Z"
+updated: "2026-12-11T13:46:43Z"

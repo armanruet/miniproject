@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                        # filled by /gse:hug from VERSION registry at project init
 current_sprint: 4                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                 # true between /gse:pause and /gse:resume
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 4             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 7             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 1                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-11T13:39:32.151117Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-11T13:46:44.368288Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -960,14 +960,81 @@ workflow_observations:                 # list of { axis, moment, observation, ev
   - axis: pedagogy
     moment: "activity_start:/gse:design"
     observation: "PROPOSE — 'Prompt injection & the report import boundary' (quick recommended): fail-closed validation (lens on D2) + verdict provenance/authority (lens on D3), delivered before the D1–D3 Gate batch. Window 0/3; explicit-goal trigger (the armed AI-security moment). Presented as the standard 5-option P14 Gate."
+    resolved: "quick — accepted at the design-start gate (LRN-009 delivered)"
     severity: none
     decision: propose
     timestamp: "2026-12-11T13:29:18Z"
     sprint: 4
     summarized: false
 
-last_activity: "/gse:design"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:39:31Z"            # ISO 8601 timestamp
+  # --- activity_close:/gse:design + activity_start:/gse:preview (boundary window 13:39:31Z) ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:design"
+    observation: "skip — no new signal: merge_strategy holds at 1/3 (below threshold); DEC-028…030 + inform-tier 6 accepted are consistent with the declared advanced/supervised profile; no /gse:hug --update warranted."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:design"
+    observation: "skip — no mid-sprint slope (0/19 consumed; single point); the 19-pt DEC-027 exception was advised at promotion and its planned-vs-actual capture is owned by the sprint close."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:design"
+    observation: "skip — sequences canonical (no skips/bypasses/re-runs; workflow.active: preview as expected). Actionable watch-note: current_phase still read LC03 at this close — expected LC02 since REQS — 2nd occurrence of the phase-cursor slip class (first at the sprint-3 deliver sweep); reconciled at this persist write (LC03→LC02); a 3rd routes to the Axe-2 export."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:design"
+    observation: "skip — mid-sprint only; zero-HIGH streak holds through design (security 5.5: 0H/3M-amended/4L-pinned; REQS 4M+5L all amended); re-read at TESTS/REVIEW archives."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:design"
+    observation: "skip — no trigger: consecutive_acceptances 4 vs band 8; pushback_dismissed 1 (<2); counter-write health holding."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:design"
+    observation: "skip — no recurring pattern: DEC-012 remains the sole methodology-deviation DEC; zero skips; DEC-027 is the sanctioned single-instance exception."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:design"
+    observation: "skip — no new session-boundary signal mid-block; the 19-pt/deadline read + cut-line coupling already on record; next reads: mid-sprint full-suite checkpoint, pause, sprint close."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:preview"
+    observation: "skip — commitment accounting: LRN-009 (1/3) + two prior-consented deliveries pinned to imminent moments (evidence hygiene → first test-evidence; merge topology → pre-DELIVER) fill the window; the UX pass matches none of the five goals; no friction signals; deadline sprint."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:39:31Z"
+    sprint: 4
+    summarized: false
+
+last_activity: "/gse:preview"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T13:46:43Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -985,6 +1052,10 @@ activity_history:
     completed_at: "2026-12-11T13:39:31Z"
     sprint: 4
     notes: "Sprint-4 DESIGN — DES-012…015 + DEC-028/029/030 (report contract · validator v2 · full P1–P5 semantics); security pass 5.5: 0 HIGH · 3 MEDIUM resolved by amendment (RVW-128/129/130) · 4 LOW pinned in Security Notes; inform-tier 6 accepted; workflow active: preview"
+  - activity: preview
+    completed_at: "2026-12-11T13:46:43Z"
+    sprint: 4
+    notes: "Sprint-4 PREVIEW — scaffold-as-preview (05dd779 on gse/sprint-04/integration): severity/gauge/picker/report placeholders; build 0 · lint 0 · suite 114/114; UX pass 0H/4M/3L — MEDIUMs adopted as PRODUCE obligations; RVW-137 pin: pick resets the pair (no cross-scenario diff); page order pinned; inform-tier 4 accepted; phase cursor reconciled LC03→LC02 (2nd occurrence of the slip class — watch); workflow active: tests"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
