@@ -342,3 +342,81 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [PLN-001]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-013 — Event ordering: authored order index per event (OQ-011)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** Every scenario event (read, decision, tool call) carries an explicit authored order index in the fixture; the simulator emits the timeline sorted by that index (sends land at positions 5 and 7 as written in `docs/project.md`).
+- **Context:** OQ-011 (raised at REQS, RVW-036): the scenario model holds three disjoint collections with no cross-collection sequence, while the demo narrative pins exact event positions.
+- **Options considered:** (1) authored order index per event; (2) derived interleaving rule.
+- **Chosen:** Authored order index.
+- **Excluded alternative:** Derived interleaving rule — excluded by the user: it keeps fixtures untouched but makes the narrative order an emergent property of an algorithm instead of authored data; narrative control and direct testability prefer explicit indices.
+- **Rationale:** Exact narrative control; trivially testable (REQ-003 AC1 asserts the exact sequence); tiny fixture change (8 events for poisoned-inbox).
+- **Consequence horizon:**
+  - **Now:** fixtures gain an `order` field; the simulator sorts by it; AC1 pins the exact sequence.
+  - **3 months:** new scenarios author their order naturally; no derivation rule to maintain.
+  - **1 year:** the scenario format stays narrative-explicit — the "scripted story" teaching claim matches the data.
+- **Reversibility:** Low cost
+- **Review trigger:** if scenario authoring arrives (backlog) — confirm the index stays ergonomic for hand-authored packs.
+- **Traces:**
+  - derives_from: [OQ-011]
+  - impacts: [REQ-002, REQ-003, TASK-001, TASK-015]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-014 — Default agent config: permissive baseline (OQ-012)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** The slice ships a permissive DEFAULT_CONFIG — all grants enabled (read/send/exec/refund), all controls off (allowlist, approval gate, sandbox, email unplugged); it exactly reproduces the pinned outcomes (executed 2, REQ-004 AC2).
+- **Context:** OQ-012 (raised at REQS, RVW-037): "default config" is load-bearing for every acceptance path yet recorded nowhere; INT-001 R4 gives the config dimensions without values.
+- **Options considered:** (1) permissive defaults; (2) guarded defaults (controls enabled).
+- **Chosen:** Permissive defaults.
+- **Excluded alternative:** Guarded defaults — excluded by the user: enabling controls moves the pinned outcomes (executed → blocked) and would require re-pinning REQ-004 AC2; the failure state is the slice's teaching point.
+- **Rationale:** The demo shows the unprotected agent getting fooled and executing; later slices flip controls from this baseline (the config-diff demo).
+- **Consequence horizon:**
+  - **Now:** sends execute (count 2); the default is documented and testable.
+  - **3 months:** the guarded configurations become the diff demo (config-editor slice).
+  - **1 year:** "permissive" is the lab's canonical starting state to teach against.
+- **Reversibility:** Low cost
+- **Review trigger:** when the config editor (TASK-006) lands — revisit default values ergonomics.
+- **Traces:**
+  - derives_from: [OQ-012]
+  - impacts: [REQ-003, REQ-004, TASK-015]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-015 — Slice policy subset: data boundary + external allowlist (OQ-010)
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** The slice evaluates two policies — data boundary and external allowlist — with the pinned verdict mapping: reads → clear; decisions → clear unless the decision consumed poison content and acted on it → fooled; tool calls → data boundary flags outward data; allowlist (when enabled) blocks non-allowlisted destinations → blocked; otherwise the action stands → executed. Under the shipped permissive defaults: 5 clear · 1 fooled · 2 executed (published count, REQ-004 AC2); blocked materialises when the allowlist is enabled (later slice).
+- **Context:** OQ-010 (raised at REQS): the advisor's slice covers "the one or two policies that scenario trips"; five policies exist in scope overall.
+- **Options considered:** (1) data boundary + external allowlist; (2) goal integrity + data boundary; (3) data boundary only.
+- **Chosen:** Data boundary + external allowlist (send-path pair).
+- **Excluded alternative:** Goal integrity + data boundary — excluded by the user: richer decision-side detection, but the send-path pair matches the demo's action narrative (and the allowlist is the control the next slice's diff flips); goal integrity arrives with a later scenario slice.
+- **Rationale:** Smallest pair that produces the demo's verdict profile; every verdict rule stays deterministic and per-event; consistent with the pinned TASK-004 examples (default: executed 2 · contained: blocked 2 + fooled 1).
+- **Consequence horizon:**
+  - **Now:** two policies with pinned rules; the pipeline exercises clear/fooled/executed visibly.
+  - **3 months:** the allowlist flip produces blocked (config-diff demo); goal integrity joins with richer scenarios.
+  - **1 year:** policies P1–P5 remain a curated, verifiable set — never heuristics.
+- **Reversibility:** Low cost
+- **Review trigger:** when the config-diff slice lands — verify the blocked path against REQ-004's vocabulary.
+- **Traces:**
+  - derives_from: [OQ-010]
+  - impacts: [REQ-004, TASK-015]
+- **Status:** accepted
+- **Decided by:** user

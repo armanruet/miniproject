@@ -36,12 +36,15 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-11T07:54:44Z"
       notes: "3 slice REQs defined + approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; analyst pass RVW-036…041 — 3 MEDIUMs resolved by amendment, 3 LOWs fixed; OQ-010/011/012 → DESIGN); LRN-004 quick session delivered"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-11T08:05:40Z"
+      notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (MEDIUM mechanized — ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T07:54:44Z"
+  last_evaluated: "2026-12-11T08:05:40Z"
   scope_changes: []
   alerts: []
 

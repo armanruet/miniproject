@@ -111,6 +111,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: quick
     lrn_ref: "LRN-004"
     timestamp: "2026-12-11T07:55:53Z"
+  - topic: "Allowlist vs denylist policy at trust boundaries — why deny-by-default is the reference posture for prompt-injection defense."
+    offered_at: "2026-12-11T08:02:06Z"
+    sprint: 2
+    response: quick
+    lrn_ref: "LRN-005"
+    timestamp: "2026-12-11T08:07:57Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -963,9 +969,106 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T07:55:32Z"
     sprint: 2
     summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:design"
+    observation: "Fresh DESIGN Step-0 decisions include a security-policy pair (permissive defaults; boundary+allowlist policies) sitting directly on the active learning goal 'AI security & prompt injection'; no delivered LRN or queued session (B1/B2) covers allowlist-vs-denylist policy design, and the sprint-2 preamble cap has room — a single decision-anchored quick preamble is warranted. Proposed topic: 'Allowlist vs denylist policy at trust boundaries — the deny-by-default rationale behind the permissive-defaults + boundary-allowlist decisions just made, and why allowlisting is the reference posture for prompt-injection defense.'"
+    evidence:
+      - "learning_goals: ['GSE-One methodology', 'Testing & verification', 'AI security & prompt injection', 'Runtime validation at trust boundaries']"
+      - "Fresh DESIGN Step-0 decisions: authored order index; permissive defaults; boundary+allowlist policies"
+      - "Queue: B1 'Firing-probe verification' (quick, probe/test-fire context); B2 'Runtime validation at the first boundary' (deep, later slices — storage/import boundaries not in this slice); neither targets DESIGN"
+      - "Sprint-2 pedagogy cap 1/3 used (LRN-004 quick); detected_gaps: []; sole not-now re-offer 'enforcement tiers' stays deferred to its first just-in-time guardrail event (distinct topic)"
+    severity: low
+    decision: propose
+    timestamp: "2026-12-11T08:02:06Z"
+    sprint: 2
+    summarized: false
+    topic: "Allowlist vs denylist policy at trust boundaries"
+    suggested_depth: quick
+    response: quick
+    lrn_ref: "LRN-005"
+  - axis: profile_calibration
+    moment: "activity_close:/gse:design"
+    observation: "No drift signals at this closure — DESIGN interactions match the declared advanced/supervised profile: OQ-010/011/012 resolved through per-question Gates and DEC-013/014/015 all user-decided with excluded alternatives engaged; nothing new versus today's steady-state sweeps."
+    evidence:
+      - "decisions.md: DEC-013/014/015 — Tier Gate, Decided by user (supervised mode honored through the OQ Gate)"
+      - "status.yaml profile_drift_signals: {} — unchanged"
+      - "learning_preambles: LRN-005 (allowlist-policy) quick accepted during the activity — consistent with the established pattern"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:design"
+    observation: "Velocity is not computable at DESIGN close — sprint 2 remains pre-PRODUCE (budget 0/3 consumed); the recalibration was discharged at the sprint-promotion gate and the next velocity read lands with PRODUCE/sprint close."
+    evidence:
+      - "plan.yaml: PLN-002 active; budget consumed 0/3; workflow.active: preview"
+      - "workflow_observations 07:42:06Z: recalibration advise delivered at sprint promotion — not duplicated here"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:design"
+    observation: "Canonical design flow end-to-end — OQ-010/011/012 resolved via the Step-0 Open Questions Gate (→ DEC-013/014/015), security design pass ran (0H/1M/5L) with the MEDIUM resolved in-activity by the sanctioned amendment path (ESLint DOM-sink ban + injection-payload spec) and the 5 LOWs in Security Notes; no skips, re-runs, or out-of-sequence activities; PREVIEW next with the slice's UI surface present."
+    evidence:
+      - "plan.yaml.workflow: design completed 2026-12-11T08:05:40Z; active: preview; pending [tests, produce, review, deliver]"
+      - "decisions.md: DEC-013/014/015 trace OQ-011/012 (resolution invariant honored; sprint field set)"
+      - "security pass (this closure): RVW-042 (MEDIUM) mechanized; LOWs recorded in ## Security Notes"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:design"
+    observation: "New design-row data point logged — sprint 2 security pass 0H/1M/5L vs sprint 1 design row 0H/3M/3L (MEDIUMs down, LOW notes up; all handled in-activity); still below the ≥3-sprint trend threshold — first real trend read after sprint 2 closes."
+    evidence:
+      - "Design security pass (this closure): 0 HIGH / 1 MEDIUM (RVW-042, resolved) / 5 LOW (Security Notes)"
+      - "sprint-1 DESIGN row: 0H/3M/3L (workflow_observations sprint_close summary)"
+      - "1 closed sprint of comparable history — trend detection gated at ≥3"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:design"
+    observation: "No gate-sequence trigger — no threshold event (pushback_dismissed 1 < 2; no near-threshold acceptance run reported) and the 7-decision Inform-tier acceptance is the default closure path, not a rubber-stamp signal; counter staleness already logged at the 07:31:32Z go sweep — not duplicated."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0 / pushback_dismissed 1 — no counters.py write this activity"
+      - "Inform-Tier Summary closure: 7 accepted as-is (default option per the closure invariant)"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:design"
+    observation: "No deviations — DESIGN used only sanctioned paths (Open Questions Gate for OQ-010/011/012; amendment + Security Notes for the pass results); DEC-012 stays the single methodology-deviation journal entry project-wide (sprint-1 preview skip, formally recorded at sprint-2 planning) — a resolved record, not a recurring pattern."
+    evidence:
+      - "0 methodology-deviation DECs from this closure (decision journal: only DEC-012, sprint 1)"
+      - "plan.yaml.workflow.skipped: [] — no skips in sprint 2 so far"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:design"
+    observation: "No sustainability trigger — mid-sprint activity closure (not a session boundary or promotion); continuous bounded morning flow (go 07:31Z → design close 08:05Z); budget 0/3 consumed pre-PRODUCE — no cadence or §8 point-total concern."
+    evidence:
+      - "activity flow: go 07:31:32Z → collect 07:37:44Z → assess 07:41:38Z → plan 07:49:17Z → reqs 07:54:44Z → design 08:05:40Z — short bounded sittings"
+      - "plan.yaml budget: 0/3 consumed; no overrun signal"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:06:09Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:reqs"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T07:55:53Z"            # ISO 8601 timestamp
+last_activity: "/gse:design"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:07:57Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -975,6 +1078,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T07:55:53Z"
     sprint: 2
     notes: "3 slice REQs approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; all Must, deriving TASK-015); analyst pass RVW-036…041 (0H/3M/3L — all resolved: amendments + OQ-011/012 → DESIGN); LRN-004 quick session delivered (preamble accepted)"
+  - activity: design
+    completed_at: "2026-12-11T08:05:40Z"
+    sprint: 2
+    notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (RVW-042 mechanized: ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change

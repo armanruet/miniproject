@@ -198,15 +198,33 @@ _No pending requirements questions. OQ-007 and OQ-008 were resolved at DESIGN in
   - impact: architectural
   - status: pending
   - raised_at: REQ-004 (sprint-2 REQS, 2026-12-11)
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Data boundary + external allowlist (the send-path pair). Verdict mapping pinned: poisoned decision → fooled (1); sends → executed under permissive defaults (2); blocked materialises when the allowlist is enabled (a later slice's config-diff demo)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-015]
 
 - **OQ-011** — Run ordering: how do reads, decisions and tool calls interleave into the timeline (the narrative positions of the scenario's events — e.g. project.md's sends at events 5 and 7) — and what rule pins the interleaving for tests?
   - resolves_in: DESIGN
   - impact: architectural
   - status: pending
   - raised_at: REQ-003 (sprint-2 REQS, 2026-12-11 — RVW-036)
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Authored order index — every event carries its explicit position in the fixture; the simulator emits the timeline sorted by it (sends land at 5 and 7 as written)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-013]
 
 - **OQ-012** — Default agent config: the slice-relevant default values (tool grants incl. `send`; allowlist, approval gate, sandbox states) and the full default shape (INT-001's grants/autonomy/controls) — pin explicitly before the run's outcomes are tested.
   - resolves_in: DESIGN
   - impact: architectural
   - status: pending
   - raised_at: REQ-003 (sprint-2 REQS, 2026-12-11 — RVW-037)
+  - resolved_at: "2026-12-11"
+  - resolved_in: DESIGN
+  - answer: "Permissive defaults — all grants enabled (read/send/exec/refund), controls off (allowlist, approval gate, sandbox, email unplugged); exactly reproduces the pinned executed 2 (REQ-004 AC2)."
+  - answered_by: user
+  - confidence: "Verified — explicit user decision at /gse:design"
+  - traces: [DEC-014]
