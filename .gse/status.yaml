@@ -7,8 +7,8 @@ current_sprint: 3                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                  # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-11-1054.yaml"                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                 # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -1453,8 +1453,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T10:56:03Z"
     sprint: 3
     summarized: false
-last_activity: "/gse:deliver"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:51:21Z"            # ISO 8601 timestamp
+last_activity: "/gse:deploy"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T12:05:27Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1504,19 +1504,20 @@ sessions_without_progress: 0           # incremented each /gse:go or /gse:resume
 task_status_snapshot:
   TASK-002: open
   TASK-003: open
-  TASK-004: open
+  TASK-004: delivered
   TASK-005: open
-  TASK-006: open
+  TASK-006: delivered
   TASK-007: open
   TASK-008: open
   TASK-009: delivered
-  TASK-011: open
+  TASK-011: deferred
   TASK-012: open
   TASK-013: open
   TASK-014: open
   TASK-016: open
-  TASK-017: open
+  TASK-017: deferred
   TASK-018: open
+  TASK-019: open
 review_findings_open: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
