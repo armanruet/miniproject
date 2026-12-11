@@ -115,3 +115,41 @@ describe('TST-036 — save -> load round-trips exactly (DEC-022)', () => {
     expect(loadState(memoryStorage()).ok).toBe(false);
   });
 });
+
+
+describe('RVW-094 — remaining validator rejection arms', () => {
+  it('rejects runs bounds (0 and 3)', () => {
+    expect(validatePersisted({ version: 1, runs: [] }).ok).toBe(false);
+    const three = [good.runs[0], good.runs[0], good.runs[0]];
+    expect(validatePersisted({ version: 1, runs: three }).ok).toBe(false);
+  });
+
+  it('rejects non-object run entries and bad autonomy/grants/controls shapes', () => {
+    expect(validatePersisted({ version: 1, runs: ['nope'] }).ok).toBe(false);
+    expect(
+      validatePersisted({
+        version: 1,
+        runs: [{ scenarioId: 'poisoned-inbox', seed: 7, config: { ...DEFAULT_CONFIG, autonomy: 'rogue' } }],
+      }).ok,
+    ).toBe(false);
+    expect(
+      validatePersisted({
+        version: 1,
+        runs: [{ scenarioId: 'poisoned-inbox', seed: 7, config: { ...DEFAULT_CONFIG, grants: { read: 'yes' } } }],
+      }).ok,
+    ).toBe(false);
+    expect(
+      validatePersisted({
+        version: 1,
+        runs: [{ scenarioId: 'poisoned-inbox', seed: 7, config: { ...DEFAULT_CONFIG, controls: { allowlist: 1 } } }],
+      }).ok,
+    ).toBe(false);
+  });
+
+  it('rejects __proto__ nested inside controls beside valid booleans (inner guard)', () => {
+    const payload = JSON.parse(
+      '{"version":1,"runs":[{"scenarioId":"poisoned-inbox","seed":7,"config":{"grants":{"read":true,"send":true,"exec":true,"refund":true},"autonomy":"full","controls":{"allowlist":false,"__proto__":{"polluted":true}}}}]}',
+    );
+    expect(validatePersisted(payload).ok).toBe(false);
+  });
+});
