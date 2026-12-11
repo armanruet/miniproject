@@ -1,0 +1,37 @@
+npm notice run trustlab@0.0.0 test:coverage
+npm notice run vitest run --coverage
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject
+      Coverage enabled with v8
+
+
+ Test Files  19 passed (19)
+      Tests  114 passed (114)
+   Start at  11:50:12
+   Duration  866ms (environment 41%, import 19%, transform 18%, tests 11%, worker 11%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.82 |    85.88 |   93.44 |   96.74 |                   
+ ...roject/src/app |    94.2 |    77.19 |   73.33 |   94.02 |                   
+  app.ts           |    94.2 |    77.19 |   73.33 |   94.02 | 25-27,29          
+ ...oject/src/diff |   70.58 |    54.54 |     100 |   68.75 |                   
+  diff.ts          |   70.58 |    54.54 |     100 |   68.75 | 33-35,46-50       
+ ...rc/persistence |   98.38 |    97.91 |     100 |   98.36 |                   
+  persist.ts       |   94.11 |       75 |     100 |   94.11 | 30                
+ ...t/src/policies |     100 |    89.47 |     100 |     100 |                   
+  boundary.ts      |     100 |    83.33 |     100 |     100 | 32                
+  evaluate.ts      |     100 |     90.9 |     100 |     100 | 49                
+ ...project/src/ui |     100 |    84.21 |     100 |     100 |                   
+  editor.ts        |     100 |    83.33 |     100 |     100 | 36                
+  score.ts         |     100 |       50 |     100 |     100 | 40-45             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.82% ( 305/315 )
+Branches     : 85.88% ( 146/170 )
+Functions    : 93.44% ( 57/61 )
+Lines        : 96.74% ( 297/307 )
+================================================================================

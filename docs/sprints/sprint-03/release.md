@@ -88,5 +88,6 @@ npm test        # 114 specs
 
 - **DEC-016 lane-drill outcome (custom_check #2)**: the sprint's lanes shared zero files (`git merge-tree --write-tree` exit 0; `comm -12` of lane deltas empty) — pure union, record lineage preserved trivially; delivered as Gate-approved `merge --no-ff` (`3c53430`); TASK states re-verified post-merge.
 - **Test-run isolation note**: running `npm test` from the project root with sprint worktrees under `.worktrees/` globs their spec files too (observed 53 files/307 tests vs 19/114 clean) — found at the delivery verification run, pooled as TASK-019.
+- **Delivery-run transcripts**: `docs/sprints/sprint-03/test-reports/delivery-npm-test.txt`, `delivery-coverage.txt`, `delivery-npm-lint.txt`, `delivery-npm-build.txt` (19 files / 114 tests, lint + build exit 0 on clean main).
 - origin/main pushed with tags v0.2.0 (carried from sprint 2) and v0.3.0; backup tags remain local per precedent.
 - Advisor tickets: none to answer for this sprint (ticket #1 closed at v0.2.0; ticket #2 remains pooled as TASK-016).
