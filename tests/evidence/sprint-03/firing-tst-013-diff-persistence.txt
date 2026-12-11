@@ -1,0 +1,18 @@
+# TST-013 firing check — diff/persistence extension (LRN-006 protocol)
+$ git checkout c7ccc02 -- eslint.config.js   # pre-extension boundary (no src/diff, src/persistence)
+    107|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  11:15:00
+   Duration  416ms (import 59%, tests 24%, transform 16%, worker 1%)
+
+
+$ git checkout HEAD -- eslint.config.js      # restore + re-run
+      Tests  19 passed (19)
+   Start at  11:15:01
+   Duration  408ms (import 59%, tests 25%, transform 16%, worker 1%)
+
