@@ -22,8 +22,8 @@ tasks:
 
 budget:
   total: 5
-  consumed: 0
-  remaining: 5
+  consumed: 2
+  remaining: 3
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -54,7 +54,7 @@ workflow:
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T09:54:35Z"
+  last_evaluated: "2026-12-11T10:01:37Z"
   scope_changes:
     - timestamp: "2026-12-11T09:25:47Z"
       trigger: plan-budget-calibration
@@ -74,4 +74,4 @@ risks:
     mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
 created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T09:54:35Z"
+updated: "2026-12-11T10:01:37Z"

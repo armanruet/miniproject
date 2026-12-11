@@ -117,7 +117,7 @@ gse:
 ### REQ-006 — Trust score, bands and violation assessment
 
 - **Feature:** scoring
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 3
 - **Changed:** —
 - **Type:** functional
@@ -133,12 +133,12 @@ gse:
   5. Given the built app, when the run renders, then the page shows the score, the band and the violation summary as text lines (gauge and worst-severity display deferred — TASK-005, the styled-UI slice) (RVW-077 resolution).
   6. Given the same run, when scored twice, then identical score and grouping (rules only).
 - **Verification:** score/band/grouping pinned by unit tests, boundary cases at 0/50/89/90.
-- **Traces:** derives_from (TASK-004) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-004) | tested_by (TST-028, TST-029, TST-030, TST-031, TST-038) | supersedes (—) | superseded_by (—)
 
 ### REQ-007 — Config editor, same-seed re-run and verdict diff
 
 - **Feature:** config-diff
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 3
 - **Changed:** —
 - **Type:** functional
@@ -204,7 +204,7 @@ gse:
 ### REQ-104 — Persisted state at the first runtime boundary is validated
 
 - **Feature:** config-diff
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 3
 - **Changed:** —
 - **Type:** non-functional
@@ -228,12 +228,12 @@ _None yet._
 | REQ-003 | simulator | sprint 2 | — | TST-015, TST-016, TST-017, TST-018 | approved | — |
 | REQ-004 | policy-engine | sprint 2 | — | TST-019, TST-020, TST-021 | approved | — |
 | REQ-005 | timeline-ui | sprint 2 | — | TST-022, TST-023, TST-024, TST-025, TST-026 | approved | — |
-| REQ-006 | scoring | sprint 3 | — | — | draft | — |
-| REQ-007 | config-diff | sprint 3 | — | — | draft | — |
+| REQ-006 | scoring | sprint 3 | DES-008 | TST-028, TST-029, TST-030, TST-031, TST-038 | approved | — |
+| REQ-007 | config-diff | sprint 3 | DES-009, DES-011 | — | approved | — |
 | REQ-101 | toolchain | sprint 1 | —      | TST-012 | approved | — |
 | REQ-102 | toolchain | sprint 1 | —      | TST-011 | approved | — |
 | REQ-103 | toolchain | sprint 1 | —      | TST-014 | approved | — |
-| REQ-104 | config-diff | sprint 3 | — | — | draft | — |
+| REQ-104 | config-diff | sprint 3 | DES-010 | — | approved | — |
 
 ## Quality Coverage Matrix
 

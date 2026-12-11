@@ -94,10 +94,10 @@ items:
     priority: must
     complexity: 2
     traces:
-      implements: []
+      implements: [REQ-006]
       derives_from: [INT-001]
     acceptance_criteria: "Default run: executed 2 → score 38 Compromised; contained config: executed 0, blocked 2, fooled 1 → score 88 Contained."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -105,10 +105,10 @@ items:
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-03/feat/scoring-assessment"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
-      last_commit: null
+      branch_status: active
+      worktree: ".worktrees/sprint-03-feat-scoring-assessment"
+      worktree_status: active
+      last_commit: "3128c98"
       uncommitted_changes: 0
     github_issue: null
     question: null
@@ -116,14 +116,14 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
-      code_coverage: null
-      summary: null
+      status: pass
+      campaign_ref: TCP-004
+      timestamp: "2026-12-11T10:01:37Z"
+      pass_rate: "88/88 (100%)"
+      code_coverage: "100% stmts / 92.5% branches (gate 60%)"
+      summary: "Canonical run TCP-004 — 88/88 specs; scoring/score.ts 100/100; TST-013 scoring firing RED→GREEN; evidence tests/evidence/sprint-03/"
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T09:25:47Z"
+    updated: "2026-12-11T10:01:37Z"
 
   - id: TASK-005
     title: "Timeline & assessment UI — DOM timeline + Canvas trust gauge"
