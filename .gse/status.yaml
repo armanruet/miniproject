@@ -50,7 +50,7 @@ counters_last_write: "2026-12-11T13:59:51.665884Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                                                        # cleared 2026-12-11 after TASK-006 scope reconciliation (29/29 deltas aligned)
+activity_start_sha: "56cc0db594affdd0c19acf455b6ff0aba01b2c01"                                                        # cleared 2026-12-11 after TASK-006 scope reconciliation (29/29 deltas aligned)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -1205,6 +1205,10 @@ activity_history:
     completed_at: "2026-12-11T14:02:42Z"
     sprint: 4
     notes: "PRODUCE TASK-019 — test-run isolation produced + merged to integration (d074882 code · 56cc0db evidence · TCP-006); pollution reproduced 57/342 → 19/114; scope reconciliation aligned (M vite.config.ts · REQ-001); budget 1/19; next: TASK-007"
+  - activity: produce
+    completed_at: "2026-12-11T14:18:41Z"
+    sprint: 4
+    notes: "PRODUCE TASK-007 — report export/import + validated boundary produced + merged to integration (3832c75 tests · 1a93c5a code · 3ab5e04 evidence · TCP-007); 162/162; firing extension RED→GREEN; deltas: policy-guards spec extension (mandated), frozen-spec arity fix (review-flagged); budget 3/19; next: TASK-005"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
