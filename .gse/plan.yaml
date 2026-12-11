@@ -83,8 +83,11 @@ workflow:
     - activity: preview
       completed_at: "2026-12-11T13:46:43Z"
       notes: "Sprint-4 PREVIEW — scaffold 05dd779 (build 0 · lint 0 · 114/114); UX 0H/4M(obligations)/3L; RVW-137 pin: pick resets the pair; page order pinned; workflow active: tests"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-11T13:56:13Z"
+      notes: "Sprint-4 TESTS — 23 TSTs (TST-043…065) + 3 amendments + Coverage Map; both reviews 0H/6M/2L resolved (RVW-142…149); PRODUCE not blocked; workflow active: produce"
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
@@ -112,4 +115,4 @@ risks:
     mitigation: "DEC-024 posture + new review custom check (report-import boundary hygiene); negative tests at TESTS; TASK-012 folds the validator follow-through"
 
 created: "2026-12-11T13:21:43Z"
-updated: "2026-12-11T13:46:43Z"
+updated: "2026-12-11T13:56:13Z"

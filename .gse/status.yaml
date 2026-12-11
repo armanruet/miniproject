@@ -1032,9 +1032,84 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T13:39:31Z"
     sprint: 4
     summarized: false
+  # --- activity_close:/gse:preview + activity_start:/gse:tests (boundary window 13:46:43Z) ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:preview"
+    observation: "skip — no drift signals in the light slice; nothing met the 3-signal default threshold."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:preview"
+    observation: "skip — no estimate-vs-consumed delta in this slice; re-check at sprint close (COMPOUND Axe 2)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:preview"
+    observation: "skip — canonical no-skips, no re-runs, standard sequence; the LC03→LC02 cursor reconciliation is routed to axis 7."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:preview"
+    observation: "skip — no decline: build 0 / lint 0 / suite 114/114; UX 0 HIGH / 4 MEDIUM adopted as PRODUCE obligations; no cross-sprint history in this slice."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:preview"
+    observation: "ADVISE [medium] — 7 consecutive Gate acceptances, one below the P16 expert threshold (8); the preview batch added three."
+    data_points:
+      - "consecutive_acceptances: 7 / expert threshold: 8"
+      - "3 Gate acceptances added during the preview batch"
+    recommended_action: "The next acceptance crosses the P16 threshold and triggers its adversarial checkpoint. If anything in the TESTS scope (~20+ TSTs; both review passes) deserves a challenge, raise it at the [STRATEGY]/[TST-SPEC] gates — deliberate scrutiny now beats a threshold trip."
+    dismissible: true
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:preview"
+    observation: "skip — phase-cursor LC03→LC02 reconciliation is the 2nd occurrence of the slip class, below the 3-recurrence threshold; watch remains active; a 3rd occurrence becomes a first-class workflow candidate (surface at COMPOUND Axe 2)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:preview"
+    observation: "ADVISE [low] — sprint scoped at 19 pts (above §8 guidance 12/15) with T1 ≈21:00 and the cut-line armed."
+    data_points:
+      - "19 pts vs §8 references: feature 12 · foundation 15"
+      - "cut-line armed; T1 ≈21:00"
+    recommended_action: "If the TST derivation + two review passes push the window, use the armed cut-line at TESTS close — cut scope there rather than compress PRODUCE's evidence runs later. If 18–19 pt sprints recur, revisit sizing at sprint promotion."
+    dismissible: true
+    severity: low
+    decision: advise
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:tests"
+    observation: "skip — moment mismatch: TESTS-strategy authors declarations only; the queue pin targets the first test-evidence moment → re-evaluate at activity_start:/gse:produce (first canonical run). Topic stays queued; proposal window remains 1/3."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:46:43Z"
+    sprint: 4
+    summarized: false
 
-last_activity: "/gse:preview"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:46:43Z"            # ISO 8601 timestamp
+last_activity: "/gse:tests"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T13:56:13Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1056,6 +1131,10 @@ activity_history:
     completed_at: "2026-12-11T13:46:43Z"
     sprint: 4
     notes: "Sprint-4 PREVIEW — scaffold-as-preview (05dd779 on gse/sprint-04/integration): severity/gauge/picker/report placeholders; build 0 · lint 0 · suite 114/114; UX pass 0H/4M/3L — MEDIUMs adopted as PRODUCE obligations; RVW-137 pin: pick resets the pair (no cross-scenario diff); page order pinned; inform-tier 4 accepted; phase cursor reconciled LC03→LC02 (2nd occurrence of the slip class — watch); workflow active: tests"
+  - activity: tests
+    completed_at: "2026-12-11T13:56:13Z"
+    sprint: 4
+    notes: "Sprint-4 TESTS — strategy updated in place: sprint-4 changes bullet + 23 TSTs (TST-043…065) + TST-013/027/031 amendments + Coverage Map; both passes: test-strategist 0H/6M/2L all resolved by amendment (RVW-142…149 — incl. contained-profile correction to 5c/1f/2b and the DEC-030 attribution amendment); PRODUCE not blocked; workflow active: produce"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:

@@ -110,7 +110,7 @@ _None this sprint — no external sources registered._
 
 _Feedback gate (2026-12-11): **approved**. Pins recorded below._
 
-- **Scenario pick resets the run pair (RVW-137):** picking a scenario starts a fresh run — the picked scenario with the default config (seed 7); config changes rebuild the pair within that scenario; the diff never spans scenarios (structural guard, not caveat text); run labels carry the scenario name when non-default; export always exports the current same-scenario pair. Walkthrough step 4 exports the picked scenario's pair.
+- **Scenario pick resets the run pair (RVW-137; config wording corrected per RVW-146):** picking a scenario starts a fresh run — the picked scenario with the current editor config (seed 7); config changes rebuild the pair within that scenario; the diff never spans scenarios (structural guard, not caveat text); run labels carry the scenario name when non-default; export always exports the current same-scenario pair. Walkthrough step 4 exports the picked scenario's pair.
 - **UX MEDIUMs → PRODUCE obligations (RVW-135/136/138):** styled severity keeps AA text contrast + the verdict word intact + severity words as visible text (worst-severity line + strip labels); import feedback is inline, plain-language and announced (rejection names the accepted form incl. `≤ 256 KB`; success renders the marked pair view adjacent); scrolling stays in document flow unless an inner region is made focusable + named.
 - **Page order (RVW-140, PRODUCE):** `score → violations → editor → diff → picker → timeline → gauge → report` — control before its output; gauge closes the run block; report terminal; import feedback adjacent to the control.
 
