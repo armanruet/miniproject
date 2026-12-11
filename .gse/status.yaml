@@ -1138,8 +1138,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:18:19Z"
     sprint: 2
     summarized: false
-last_activity: "/gse:collect"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:20:11Z"            # ISO 8601 timestamp
+last_activity: "/gse:assess"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:21:04Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1197,6 +1197,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T09:20:11Z"
     sprint: 2
     notes: "Sprint-3 opening — internal inventory: 107 project files (src 28 / tests 30 / docs 38 / root 11); sprint-01+02 complete (v0.2.0); sprint-03 seeded (reqs 8 REQs, design, test-strategy); 6 learning notes; 0 runtime deps (audit 0); main clean, 1 record commit ahead; carries: TASK-014/016/017/018 + LOW sweeps"
+  - activity: assess
+    completed_at: "2026-12-11T09:21:04Z"
+    sprint: 2
+    notes: "Sprint-3 opening — gap analysis: 4/9 INT-001 clauses covered (up from 2/9), 5/9 partial all pooled, 0 uncovered, 0 new gaps; slice clauses upgraded (timeline + demoable); carries: TASK-002 (sim coverage), TASK-003 (P1-P5), TASK-004 (scoring), TASK-006 (config editor + persistence), TASK-007 (report); live v0.2.0 evidence at miniproject-v08"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
