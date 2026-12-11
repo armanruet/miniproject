@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                        # filled by /gse:hug from VERSION registry at project init
-current_sprint: 1                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 2                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -790,65 +790,66 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T07:40:29Z"
     sprint: 1
     summarized: false
+  - axis: sprint_velocity
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Recalibration delivered at the scheduled gate: sprint 1 closed 3/3 pts (100%) at ≈0.65 h/pt for the PLAN→DELIVER cycle (1h57m, faster than the 1 h/pt P10 anchor) — but close-to-close cost includes the multi-sitting LC03 tail (compound draft/run/resume + integrate across bounded day-2 sessions), a fixed per-sprint closure overhead (≈1–2h) the 0.65 figure excludes. Planning implication: keep DEC-003's 3-pt budget as calibrated and scope sprint 2 against full-cycle cost, not the production-only rate. Budget framing for the gates: both candidate sprint-2 scopes (TASK-002 alone = 3 pts; advisor ticket #1's vertical slice = 3 pts) stay within budget_per_sprint = 3 — the choice at the gate is scope, not budget; the call stays with the user (supervised)."
+    evidence:
+      - "plan-summary.md Outcome Metrics: velocity_points 3/3 (100%); PLAN 13:35:51Z → DELIVER 15:32:55Z = 1h57m ≈ 0.65 h/pt"
+      - "workflow_observations forward notes (sprint_close, /gse:pause, /gse:go): 'recalibrate at the sprint-planning gate' — discharged now"
+      - "LC03 tail: compound/integrate completed 2026-12-11T07:23:33Z / 07:26:59Z after pause/resume (checkpoint 0543) — outside the production-cycle measure"
+      - "config.yaml complexity.budget_per_sprint: 3 (DEC-003); backlog TASK-002 complexity: 3; advisor ticket #1: 3-pt vertical slice (Poisoned Inbox)"
+    severity: low
+    decision: advise
+    timestamp: "2026-12-11T07:42:06Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Planning-moment loose ends converge exactly here, as tracked: (1) reconcile TASK-009 — deploy front-ran its Dockerfile deliverable (bdb0fff); confirm arm64 + assets < 1 MB, then close or rescope; it sits in the pool being presented; (2) decide the RVW-035 preview-skip DEC entry (user call, carried); (3) fold advisor ticket #2's repo-hygiene note into the same housekeeping pass as TASK-014. Also unpushed: main is 9 commits ahead of origin/main (user convenience). None blocks sprint 2 — one short pass cleans the ledger before production starts."
+    evidence:
+      - "compound.md Technical Debt: 'Sprint-2 planning reconciles TASK-009 (confirm arm64 + assets < 1 MB, then close or rescope)'"
+      - "backlog.yaml: TASK-009 open, unsized, in pool; deploy commit bdb0fff carries Traces: TASK-009"
+      - "review.md RVW-035 + plan.yaml.workflow.skipped: preview skip has no DEC entry while config.lifecycle.phases.LC02.preview: true"
+      - "advisor ticket #2: credential-file ignore — no leak today; TASK-014 already covers .DS_Store untrack + stale remote branch deletion"
+      - "git: main 9 ahead of origin/main (0 behind); 2 stale remote sprint-01 branches (user-deferred)"
+    severity: low
+    decision: advise
+    timestamp: "2026-12-11T07:42:06Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "skip — single-point row stands: 0 CRITICAL/HIGH all sprint (REQS 0H/1M/6L · DESIGN 0H/3M/3L · REVIEW 0H/4M/18L → 4M root-caused fixed, 18L open → TASK-011; health 7.5, improving). Trend detection needs ≥3 sprints; no new quality data since sprint close; first real trend read lands after sprint 2. The sprint-1 watch theme (static-guard verification depth → Axe-2 T1) stays carried — nothing new to surface at this gate."
+    evidence:
+      - "review.md (sprint-01): 22 findings RVW-014…035; 4 MEDIUMs fixed with root-cause evidence; fix_attempts stayed 0 all sprint"
+      - "status.yaml health: 7.5 (last_computed 2026-12-10T15:32:55Z)"
+      - "1 closed sprint of history — below the ≥3-sprint trend threshold"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:42:06Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Cadence calibration at the scheduled gate: no concern — bounded sittings held (day-1 ≈2h40 carried the full LC01+LC02 cycle; day-2 short closure sessions; no over-run, no absence; the 2 no-progress sessions are a benign interregnum, not a stall). Capacity read: one full 3-pt cycle fits a single main sitting + a short tail; keep sittings bounded if the deadline week densifies. Deadline math refresh: pool 20 pts + 4 unsized at the 3-pt cadence ≈ 7 sprints vs the day-6 11:30 delivery target — the recorded mitigation (mini-sprint slices; partial delivery + demo scope) remains the lever; sprint-2 scope is the user's call at the gates."
+    evidence:
+      - "activity_history + workflow_observations: day-1 13:03Z→15:43Z ≈2h40; day-2 pause 05:43Z → compound/integrate 07:23Z/07:27Z (short bounded)"
+      - "plan-summary.md Risks: course deadline vs 23-pt pool at 3-pt cadence — mitigation: mini-sprint slices; partial delivery + demo scope (2 scenarios)"
+      - "status.yaml sessions_without_progress: 2 (benign — no active sprint; closure/interregnum sessions)"
+      - "pool: TASK-002…009 = 20 pts (3+3+2+3+3+2+2+2) + TASK-011…014 unsized; budget_per_sprint 3 (DEC-003)"
+    severity: low
+    decision: advise
+    timestamp: "2026-12-11T07:42:06Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:assess"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T07:41:38Z"            # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T07:49:17Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes }
-  - activity: reqs
-    completed_at: "2026-12-10T13:51:40Z"
-    sprint: 1
-    notes: "5 REQs approved (REQ-001/002/101/102/103); requirements-analyst pass applied (RVW-001..007, incl. new REQ-103); OQ-001 resolved at Step 0 (DEC-004)"
-  - activity: design
-    completed_at: "2026-12-10T14:20:53Z"
-    sprint: 1
-    notes: "Design approved (DES-001…004 ↔ DEC-005…008); security pass 0H/3M/3L — MEDIUMs applied as amendments; OQ-009 carried to sprint 3; preview skipped (no UI surface this sprint)"
-  - activity: tests
-    completed_at: "2026-12-10T14:33:50Z"
-    sprint: 1
-    notes: "Test strategy — 14 TSTs (8 unit / 3 integration / 3 policy); pyramid = spec §6.1 web row (no-UI deviation flagged); ATDD for TASK-001; setup deferred to TASK-010"
-  - activity: produce
-    completed_at: "2026-12-10T15:05:56Z"
-    sprint: 1
-    notes: "2/2 tasks produced — TASK-010 scaffold (TCP-001), TASK-001 scenarios (TCP-002, coverage 100%); both at review; budget 3/3; scaffold squash-merged to integration; inform-tier batches 12+10 accepted; P16 counter stamped to 8 (threshold)"
-  - activity: review
-    completed_at: "2026-12-10T15:18:20Z"
-    sprint: 1
-    notes: "6 perspectives + DA (isolated); 22 findings (0H/4M/18L, RVW-014..035); both tasks → fixing; health 6.8 (review_findings 1.4); fix inserted; DA truncation disclosed"
-  - activity: fix
-    completed_at: "2026-12-10T15:28:05Z"
-    sprint: 1
-    notes: "4 MEDIUMs fixed (RVW-014..017) with root-cause evidence (20abe47, 5225f8d); suites re-verified green; 18 LOWs carried; rfo → 0; both tasks → done; guardrail workdir workaround noted (advise → COMPOUND)"
-  - activity: deliver
-    completed_at: "2026-12-10T15:32:55Z"
-    sprint: 1
-    notes: "v0.1.0 delivered — main @ 022f144; conflict resolved to the fixed config (0-diff verified); 5 backup tags; branches + worktrees cleaned; release.md + plan-summary.md; plan completed; health 7.5; remote not yet synced (advise)"
-  - activity: deploy
-    completed_at: "2026-12-10T15:43:16Z"
-    sprint: 1
-    notes: "Training learner deploy — miniproject-v08 healthy at https://miniproject-v08.gse.streamtex.org (HTTP 200, first build); custom multi-stage Dockerfile (node:24-slim → nginx) via branch+merge (bdb0fff, 60dd73a); main + v0.1.0 pushed to origin (sync advise resolved); stale remote branches + TASK-009 reconciliation → carried"
-  - activity: compound
-    completed_at: "2026-12-11T07:23:33Z"
-    sprint: 1
-    notes: "Tail completed via the documented CLI channel (single writer) — Axe-3 gate outcomes applied (4th learning goal added; B1/B2 LEARN queued); compound.md finalized (13 obs / 6 themes, 0H/5M/8L); traceability check clean (2 spurious MEDIUMs → T5); sprint-02 seeded (carried_from 1); alignment.md; backlog compacted (TASK-001/010 archived); dashboard; commit 20015d1"
-  - activity: integrate
-    completed_at: "2026-12-11T07:26:59Z"
-    sprint: 1
-    notes: "LC03 pair closed — Axe 1: 4 pool debt items (TASK-011..014); Axe 2: skip (github disabled; local export preserved; no draft); Axe 3: no-op (already persisted by COMPOUND); Integration Outcomes recorded in compound.md; sprint cycle complete"
-
-  - activity: collect
-    completed_at: "2026-12-11T07:37:44Z"
-    sprint: 1
-    notes: "Sprint-2 opening — internal inventory: 64 project files (src 13 / tests 17 / docs 22 / root 12); 19/21 docs with GSE frontmatter; sprint-01 complete, sprint-02 seeded; 3 learning notes; 6 dev / 0 prod deps, audit 0 vulnerabilities; repo clean @ 20e8e7a, 9 ahead of origin, 2 stale remote sprint-01 branches (user-deferred)"
-
-  - activity: assess
-    completed_at: "2026-12-11T07:41:38Z"
-    sprint: 1
-    notes: "Sprint-2 opening — gap analysis vs INT-001: 2/9 covered (scenarios, toolchain+deploy), 7/9 partial all mapped to pooled tasks, 0 uncovered, 0 new pool items; Step-0 OQ scan clean (only OQ-009 pending, resolves_in DESIGN, sprint-3 carry); no external sources. Feedback carries for the next methodology round — (1) protect-main false-positives: the VCS-verb keyword inside a read-only command string, and a heredoc-prefixed record-only write command; (2) shell auto-deny on secret-file naming patterns (blocked a read-only listing of the course credential filename; protective direction held); (3) sessions_without_progress counts post-delivery LC03 interregnum sessions (benign; resets at sprint-2 planning)"
-
+activity_history: []                   # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprint-1 history archived in plan-summary.md; LC01 collect/assess migrated to plan.yaml.workflow.completed
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change
