@@ -29,6 +29,7 @@ dimensions:
     - "GSE-One methodology"
     - "Testing & verification"
     - "AI security & prompt injection"
+    - "Runtime validation at trust boundaries"
   contextual_tips: true
   emoji: true
 

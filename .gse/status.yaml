@@ -7,8 +7,8 @@ current_sprint: 1                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-11-0543.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -93,6 +93,18 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: not-now
     lrn_ref: null
     timestamp: "2026-12-10T14:28:50Z"
+  - topic: "Firing-probe verification — why a guard is only verified when a negative probe shows it firing (evading forms: dynamic import, globalThis, barrel imports)"
+    offered_at: "2026-12-10T19:12:58Z"
+    sprint: 1
+    response: quick
+    lrn_ref: null
+    timestamp: "2026-12-11T07:20:57Z"
+  - topic: "Runtime validation at the first boundary — deciding and placing the validator (localStorage / report import / user packs)"
+    offered_at: "2026-12-10T19:12:58Z"
+    sprint: 1
+    response: deep
+    lrn_ref: null
+    timestamp: "2026-12-11T07:20:57Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -307,8 +319,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
   - axis: profile_calibration
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — 0 drift signals across 9 sprint-1 closures + the compound Axe-3 feed re-check — declared advanced/supervised profile matched throughout; preamble tally sprint 1: 1× quick (LRN-003) / 2× not-now (cap closed 3/3); not-now topics queued for sprint-2 re-offer; no /gse:hug --update warranted."
-    summary_text: "0 drift signals across 9 sprint-1 closures + the compound Axe-3 feed re-check — declared advanced/supervised profile matched throughout; preamble tally sprint 1: 1× quick (LRN-003) / 2× not-now (cap closed 3/3); not-now topics queued for sprint-2 re-offer; no /gse:hug --update warranted."
+    observation: "summarized — 0 drift signals across 9 sprint-1 closures + the compound Axe-3 feed re-check — declared advanced/supervised profile matched throughout; preamble tally sprint 1: 1× quick (LRN-003) / 2× not-now (cap closed 3/3); not-now topics queued for sprint-2 re-offer; no /gse:hug --update warranted. Session-boundary (pause, 2026-12-11): route choice, gate deferral and CLI workaround all match the declared advanced/supervised profile; still no drift."
+    summary_text: "0 drift signals across 9 sprint-1 closures + the compound Axe-3 feed re-check — declared advanced/supervised profile matched throughout; preamble tally sprint 1: 1× quick (LRN-003) / 2× not-now (cap closed 3/3); not-now topics queued for sprint-2 re-offer; no /gse:hug --update warranted. Session-boundary (pause, 2026-12-11): route choice, gate deferral and CLI workaround all match the declared advanced/supervised profile; still no drift."
     evidence: []
     key_observations: ["DEC-001…008 all user-decided", "learning_preambles: 3× quick / 3× not-now (sprints 0–1)"]
     severity: low
@@ -316,11 +328,11 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 10
+    count_raw_entries: 11
   - axis: sprint_velocity
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — 3/3 pts (100%) delivered on day 1; full cycle ≈1h57m ≈ 0.65 h/pt vs the P10 anchor 1 h/pt — first calibration point; no velocity_risk; deadline risk (23-pt pool at a 3-pt cadence) already recorded with mitigation."
-    summary_text: "3/3 pts (100%) delivered on day 1; full cycle ≈1h57m ≈ 0.65 h/pt vs the P10 anchor 1 h/pt — first calibration point; no velocity_risk; deadline risk (23-pt pool at a 3-pt cadence) already recorded with mitigation."
+    observation: "summarized — 3/3 pts (100%) delivered on day 1; full cycle ≈1h57m ≈ 0.65 h/pt vs the P10 anchor 1 h/pt — first calibration point; no velocity_risk; deadline risk (23-pt pool at a 3-pt cadence) already recorded with mitigation. Session-boundary (pause): forward note for sprint-2 planning — the LC03 compound spanned multiple sessions (draft + run + resume), so the ≈0.65 h/pt first calibration understates close-to-close cost; recalibrate at the sprint-planning gate."
+    summary_text: "3/3 pts (100%) delivered on day 1; full cycle ≈1h57m ≈ 0.65 h/pt vs the P10 anchor 1 h/pt — first calibration point; no velocity_risk; deadline risk (23-pt pool at a 3-pt cadence) already recorded with mitigation. Session-boundary (pause): forward note for sprint-2 planning — the LC03 compound spanned multiple sessions (draft + run + resume), so the ≈0.65 h/pt first calibration understates close-to-close cost; recalibrate at the sprint-planning gate."
     evidence: []
     key_observations: ["plan-summary Outcome Metrics: velocity_points 3/3", "plan.yaml.risks: course deadline vs 23-pt pool"]
     severity: low
@@ -328,11 +340,11 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 9
+    count_raw_entries: 10
   - axis: workflow_health
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — Canonical sequence end-to-end (10 activities, 1 reasoned skip — preview); 5 advises issued sprint-wide, 1 closed (TESTS pending-list normalization → verified at PRODUCE), 1 half-closed (DELIVER remote sync → pushed at DEPLOY); open: 2 stale remote branches (user-deferred); Axe-2 candidates carried: guardrail workdir hook, DA step-budget truncation."
-    summary_text: "Canonical sequence end-to-end (10 activities, 1 reasoned skip — preview); 5 advises issued sprint-wide, 1 closed (TESTS pending-list normalization → verified at PRODUCE), 1 half-closed (DELIVER remote sync → pushed at DEPLOY); open: 2 stale remote branches (user-deferred); Axe-2 candidates carried: guardrail workdir hook, DA step-budget truncation."
+    observation: "summarized — Canonical sequence end-to-end (10 activities, 1 reasoned skip — preview); 5 advises issued sprint-wide, 1 closed (TESTS pending-list normalization → verified at PRODUCE), 1 half-closed (DELIVER remote sync → pushed at DEPLOY); open: 2 stale remote branches (user-deferred); Axe-2 candidates carried: guardrail workdir hook, DA step-budget truncation. Session-boundary advise (pause): compound close-out was the only open work and its state had been disturbed once (stale-write clobber, repaired in e5cf6a8); with the continuation spanning two channels, a second writer collision was flagged — the completion ran single-writer via the CLI channel."
+    summary_text: "Canonical sequence end-to-end (10 activities, 1 reasoned skip — preview); 5 advises issued sprint-wide, 1 closed (TESTS pending-list normalization → verified at PRODUCE), 1 half-closed (DELIVER remote sync → pushed at DEPLOY); open: 2 stale remote branches (user-deferred); Axe-2 candidates carried: guardrail workdir hook, DA step-budget truncation. Session-boundary advise (pause): compound close-out was the only open work and its state had been disturbed once (stale-write clobber, repaired in e5cf6a8); with the continuation spanning two channels, a second writer collision was flagged — the completion ran single-writer via the CLI channel."
     evidence: []
     key_observations: ["advise @ /gse:tests: workflow.pending normalization", "advise @ /gse:fix: protect-main workdir workaround", "advise @ /gse:deliver + @ /gse:deploy: sync half-closed"]
     severity: low
@@ -340,11 +352,11 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 9
+    count_raw_entries: 10
   - axis: quality_trends
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — First full ledger row: 0 CRITICAL/HIGH all sprint; REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 · PRODUCE TCP-001/TCP-002 100% · REVIEW 0H/4M/18L → 4M fixed, 18L open; health 6.8 → 7.5; theme: static-guard verification depth (→ Axe 2 T1)."
-    summary_text: "First full ledger row: 0 CRITICAL/HIGH all sprint; REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 · PRODUCE TCP-001/TCP-002 100% · REVIEW 0H/4M/18L → 4M fixed, 18L open; health 6.8 → 7.5; theme: static-guard verification depth (→ Axe 2 T1)."
+    observation: "summarized — First full ledger row: 0 CRITICAL/HIGH all sprint; REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 · PRODUCE TCP-001/TCP-002 100% · REVIEW 0H/4M/18L → 4M fixed, 18L open; health 6.8 → 7.5; theme: static-guard verification depth (→ Axe 2 T1). Session-boundary (pause): no new quality data — the single-point row stands."
+    summary_text: "First full ledger row: 0 CRITICAL/HIGH all sprint; REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 · PRODUCE TCP-001/TCP-002 100% · REVIEW 0H/4M/18L → 4M fixed, 18L open; health 6.8 → 7.5; theme: static-guard verification depth (→ Axe 2 T1). Session-boundary (pause): no new quality data — the single-point row stands."
     evidence: []
     key_observations: ["review.md: 22 findings (RVW-014…035)", "status.yaml health: 7.5 at delivery"]
     severity: low
@@ -352,11 +364,11 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 9
+    count_raw_entries: 10
   - axis: engagement_pattern
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — Full P16 arc: threshold 8 at PRODUCE → checkpoint at REVIEW → 1 dismissal → reset (pushback_dismissed 1, <2); composition substantive-until-threshold (DA 3f); watch sprint 2 for a recurring acceptance-dense cluster."
-    summary_text: "Full P16 arc: threshold 8 at PRODUCE → checkpoint at REVIEW → 1 dismissal → reset (pushback_dismissed 1, <2); composition substantive-until-threshold (DA 3f); watch sprint 2 for a recurring acceptance-dense cluster."
+    observation: "summarized — Full P16 arc: threshold 8 at PRODUCE → checkpoint at REVIEW → 1 dismissal → reset (pushback_dismissed 1, <2); composition substantive-until-threshold (DA 3f); watch sprint 2 for a recurring acceptance-dense cluster. Session-boundary (pause): the Axe-3 gate was deferred (not dismissed) and re-presented on resume; no threshold impact."
+    summary_text: "Full P16 arc: threshold 8 at PRODUCE → checkpoint at REVIEW → 1 dismissal → reset (pushback_dismissed 1, <2); composition substantive-until-threshold (DA 3f); watch sprint 2 for a recurring acceptance-dense cluster. Session-boundary (pause): the Axe-3 gate was deferred (not dismissed) and re-presented on resume; no threshold impact."
     evidence: []
     key_observations: ["counters: consecutive_acceptances 8 → 0; pushback_dismissed 1", "review.md 3f: substantive-until-threshold"]
     severity: low
@@ -364,11 +376,11 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 9
+    count_raw_entries: 10
   - axis: process_deviation
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — 0 methodology-deviation DECs; 1 reasoned skip (preview); open: TASK-009 reconciliation (deploy front-ran it — bdb0fff) + RVW-035 DEC entry for the preview skip (user call)."
-    summary_text: "0 methodology-deviation DECs; 1 reasoned skip (preview); open: TASK-009 reconciliation (deploy front-ran it — bdb0fff) + RVW-035 DEC entry for the preview skip (user call)."
+    observation: "summarized — 0 methodology-deviation DECs; 1 reasoned skip (preview); open: TASK-009 reconciliation (deploy front-ran it — bdb0fff) + RVW-035 DEC entry for the preview skip (user call). Session-boundary advise (pause): the session-ID truncation incident (app subagent path, ses_… → ses) was added to the Axe-2 export T3."
+    summary_text: "0 methodology-deviation DECs; 1 reasoned skip (preview); open: TASK-009 reconciliation (deploy front-ran it — bdb0fff) + RVW-035 DEC entry for the preview skip (user call). Session-boundary advise (pause): the session-ID truncation incident (app subagent path, ses_… → ses) was added to the Axe-2 export T3."
     evidence: []
     key_observations: ["plan.yaml.workflow.skipped: [preview]", "backlog.yaml TASK-009 open; deploy commit bdb0fff Traces: TASK-009"]
     severity: low
@@ -376,11 +388,11 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 9
+    count_raw_entries: 10
   - axis: sustainability
     moment: "sprint_close:/gse:compound"
-    observation: "summarized — Single day-1 session ≈2h40 carried the full LC01+LC02 cycle (10 closures); 3-pt total deliberate per DEC-003 (below §8 guidance 15); no over-run/absence; cadence implication (~7–8 sprints for the pool) recorded with mitigation."
-    summary_text: "Single day-1 session ≈2h40 carried the full LC01+LC02 cycle (10 closures); 3-pt total deliberate per DEC-003 (below §8 guidance 15); no over-run/absence; cadence implication (~7–8 sprints for the pool) recorded with mitigation."
+    observation: "summarized — Single day-1 session ≈2h40 carried the full LC01+LC02 cycle (10 closures); 3-pt total deliberate per DEC-003 (below §8 guidance 15); no over-run/absence; cadence implication (~7–8 sprints for the pool) recorded with mitigation. Session-boundary (pause): 2 consecutive project days, bounded sittings (≈3h max on day 1; a short day-2 check-in) — no cadence concern."
+    summary_text: "Single day-1 session ≈2h40 carried the full LC01+LC02 cycle (10 closures); 3-pt total deliberate per DEC-003 (below §8 guidance 15); no over-run/absence; cadence implication (~7–8 sprints for the pool) recorded with mitigation. Session-boundary (pause): 2 consecutive project days, bounded sittings (≈3h max on day 1; a short day-2 check-in) — no cadence concern."
     evidence: []
     key_observations: ["session 13:03Z → 15:43Z; one pause/resume", "DEC-003: mini-sprints at ~3 pts"]
     severity: low
@@ -388,7 +400,7 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T19:10:14Z"
     sprint: 1
     summarized: true
-    count_raw_entries: 9
+    count_raw_entries: 10
   - axis: pedagogy
     moment: "compound_axe3_feed:/gse:compound"
     observation: "propose — Axe-3 competency review relayed to the compound: (1) competency-map update from the empty baseline — gse-one-lifecycle: practiced (full cycle; 8/8 Gate decisions user-made); artefact-traceability, coverage-gap-analysis, trust-boundary-validation: mentioned (LRN-001/002/003); (2) learning-notes aggregation — LRN-003 created in sprint 1; LRN-001/002 callbacks from sprint-1 evidence; (3) learning_goals evolution proposed for the user Gate — add 'Runtime validation at trust boundaries' (LRN-003 / DEC-006 thread; next boundary moments in sprint 2/3); (4) two proactive LEARN proposals for sprint 2 — firing-probe verification (sprint-1 top theme) and runtime validation at the first boundary; the three not-now topics remain queued for sprint-2 re-offer. Gap ledger reviewed — no friction signals (no repeated questions / hesitation / explicit confusion / shotgun-fix correlation); detected_gaps stays empty. No learning_goals written — pending user consent."
@@ -404,73 +416,6 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
 
   # --- 2026-12-11 /gse:pause session-boundary check (axes 2–8; compound mid-flight at the Axe-3 gate) ---
-  - axis: profile_calibration
-    moment: "session_boundary:/gse:pause"
-    observation: "skip — no new drift signals: the deliberate 'local export' route choice, the Axe-3 gate deferral and the CLI workaround all match the declared advanced/supervised profile; profile_drift_signals stays empty."
-    evidence: []
-    severity: low
-    decision: skip
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
-  - axis: sprint_velocity
-    moment: "session_boundary:/gse:pause"
-    observation: "skip — no active sprint (compound mid-flight), so no new velocity data. Forward note for sprint-2 planning: the LC03 compound has spanned multiple sessions (draft + run + resume) and is still unfinished, on top of the ≈1h57m measured cycle — the 0.65 h/pt first calibration understates close-to-close cost; recalibrate at the sprint-planning gate."
-    evidence: []
-    severity: low
-    decision: skip
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
-  - axis: workflow_health
-    moment: "session_boundary:/gse:pause"
-    observation: "advise — compound close-out is the only open work, and its state was already disturbed once (stale-write clobber, repaired in e5cf6a8); the continuation now spans two channels (app paused; CLI carries the compound), so a second writer collision is possible."
-    evidence: ["e5cf6a8: 'pause state restored after stale-write clobber' — two writers crossed state once", "checkpoint documents the CLI continuation (app subagent tool-call path truncates session IDs)", "remaining work: Axe-3 gate (deferred) + Steps 4/4.5/5"]
-    severity: medium
-    decision: advise
-    recommended_action: "On resume: /gse:resume first (reloads state from disk), then finish the compound in the single documented CLI channel — avoid keeping the app session and the CLI session active at the same time."
-    dismissible: true
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
-  - axis: quality_trends
-    moment: "session_boundary:/gse:pause"
-    observation: "skip — no new quality data since sprint close (single-point row stands: 0H/4M/18L, health 7.5, trend improving); open items already tracked (18 LOW optional; RVW-035 DEC user call; TASK-009 reconciliation)."
-    evidence: []
-    severity: low
-    decision: skip
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
-  - axis: engagement_pattern
-    moment: "session_boundary:/gse:pause"
-    observation: "skip — Axe-3 gate deferred (not dismissed); re-present on resume; no threshold impact (consecutive_acceptances 0, pushback_dismissed 1 < 2); sprint-2 watch: recurring acceptance-dense cluster."
-    evidence: []
-    severity: low
-    decision: skip
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
-  - axis: process_deviation
-    moment: "session_boundary:/gse:pause"
-    observation: "advise — the compound-resume subagent session-ID truncation incident (ses_… → ses) exists only in the checkpoint note; it is not in the Axe-2 feedback export, whose T3 'Agent-runtime reliability' theme already carries two other runtime incidents."
-    evidence: ["checkpoint RUNTIME NOTE: app subagent tool-call path truncates session IDs; CLI continuation documented", "methodology-feedback.md: 12 observations / 6 themes — T3 covers the guardrail false positive + DA step-budget only", "route: local export; the checkpoint is not part of the consolidated feedback record"]
-    severity: low
-    decision: advise
-    recommended_action: "Before finalizing the compound (Steps 4/4.5), add the truncation incident to the local export (T3 or a new observation) so the feedback record stays complete."
-    dismissible: true
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
-  - axis: sustainability
-    moment: "session_boundary:/gse:pause"
-    observation: "skip — 2 consecutive project days, bounded sittings (≈3h max on day 1; short day-2 morning check-in); no over-run, no absence; point totals below §8 guidance by DEC-003 — no cadence concern."
-    evidence: []
-    severity: low
-    decision: skip
-    timestamp: "2026-12-11T05:47:11Z"
-    sprint: 1
-    summarized: false
 
 last_activity: "/gse:deploy"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-10T15:43:16Z"            # ISO 8601 timestamp
@@ -513,7 +458,7 @@ activity_history:                      # list of { activity, completed_at, sprin
     notes: "Training learner deploy — miniproject-v08 healthy at https://miniproject-v08.gse.streamtex.org (HTTP 200, first build); custom multi-stage Dockerfile (node:24-slim → nginx) via branch+merge (bdb0fff, 60dd73a); main + v0.1.0 pushed to origin (sync advise resolved); stale remote branches + TASK-009 reconciliation → carried"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
+sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot: {TASK-001: delivered, TASK-002: open, TASK-003: open, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: delivered}   # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
 
 # Review findings counter (used by hooks)

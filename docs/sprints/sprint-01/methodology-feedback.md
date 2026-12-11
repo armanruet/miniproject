@@ -14,7 +14,7 @@ gse:
 
 ## Summary
 
-_Twelve observations, six themes, from the first TRUSTLAB sprint — a healthy first cycle whose one recurring friction was the static-guard layer: verification declared in the test strategy that the delivered code did not yet carry, plus static checks thinner than their probes suggested. The methodology otherwise ran canonically (10 activities, 1 reasoned skip, zero methodology-deviation DECs), and every observation below was already absorbed by a sprint-1 fix, a consolidation action, or a tracked sprint-2 item. Route chosen: local export only (GitHub routing disabled in this project)._
+_Thirteen observations, six themes, from the first TRUSTLAB sprint — a healthy first cycle whose one recurring friction was the static-guard layer: verification declared in the test strategy that the delivered code did not yet carry, plus static checks thinner than their probes suggested. The methodology otherwise ran canonically (10 activities, 1 reasoned skip, zero methodology-deviation DECs), with a cluster of runtime incidents (guardrail hook, sub-agent step budget, session-ID truncation) — all recovered and documented in Theme T3. Every observation below was already absorbed by a sprint-1 fix, a consolidation action, or a tracked sprint-2 item. Route chosen: local export only (GitHub routing disabled in this project)._
 
 _Themes are ordered by severity; labels (T1–T6) match `compound.md` Axe 2._
 
@@ -52,11 +52,11 @@ _Themes are ordered by severity; labels (T1–T6) match `compound.md` Axe 2._
 
 ### Theme T3: Agent-runtime reliability (LOW)
 
-**Observation:** Two runtime incidents, both fail-safe and recovered. (a) The protect-main guardrail false-positived on cross-worktree commits made as `cd <worktree> && git commit` — the hook resolves the branch from the shell tool's `workdir` parameter (default: project root), so it read `main` while the commit actually targeted a fix branch; it blocked a legitimate commit (never the reverse); the workaround is to pass the shell `workdir` parameter. (b) The devil's-advocate pass hit its step budget at REVIEW and again at the FIX-closure run; both recovered — the truncation was disclosed in `review.md` and the unfinished items were independently covered — but the recurrence in one sprint suggests a scoped pass budget.
+**Observation:** Three runtime incidents, all fail-safe and recovered. (a) The protect-main guardrail false-positived on cross-worktree commits made as `cd <worktree> && git commit` — the hook resolves the branch from the shell tool's `workdir` parameter (default: project root), so it read `main` while the commit actually targeted a fix branch; it blocked a legitimate commit (never the reverse); the workaround is to pass the shell `workdir` parameter. (b) The devil's-advocate pass hit its step budget at REVIEW and again at the FIX-closure run; both recovered — the truncation was disclosed in `review.md` and the unfinished items were independently covered — but the recurrence in one sprint suggests a scoped pass budget. (c) The app's subagent continuation path truncated session IDs (`ses_…` → `ses`), blocking the in-app resume of the compound sub-agent — continuation required the CLI channel (`opencode run --session <full-id>`); a companion concurrent-writer episode (a stale-read `status.yaml` write reverting the pause fields) was repaired by the orchestrator (`e5cf6a8`) and reinforced the single-writer discipline.
 
-**Source:** coach `workflow_health` advise at `activity_close:/gse:fix`; `review.md` AI Integrity note; `.opencode/plugins/gse-guardrails.ts` (git cwd = tool workdir ?? project root).
+**Source:** coach `workflow_health` advise at `activity_close:/gse:fix`; `review.md` AI Integrity note; `.opencode/plugins/gse-guardrails.ts` (git cwd = tool workdir ?? project root); coach `process_deviation` advise at `session_boundary:/gse:pause`; `checkpoint-2026-12-11-0543.yaml`.
 
-**Proposed improvement:** Resolve the `cd` target in the guardrail hook (or at minimum hint the `workdir` pattern in the block message). Define a scoped/checkpointed step budget for devil-advocate runs so long verification sweeps complete or resume deterministically.
+**Proposed improvement:** Resolve the `cd` target in the guardrail hook (or at minimum hint the `workdir` pattern in the block message). Define a scoped/checkpointed step budget for devil-advocate runs so long verification sweeps complete or resume deterministically. Fix the session-ID truncation in the app's subagent tool-call path (the CLI continuation is the documented fallback).
 
 ---
 
@@ -64,9 +64,9 @@ _Themes are ordered by severity; labels (T1–T6) match `compound.md` Axe 2._
 
 **Observation:** Forward trace links were unpopulated while reverse links were written: `reqs.md` showed `tested_by (—)` on all five REQs and empty Design/Tests matrix columns; `produce-TASK-010.md` omitted REQ-002 though the branch's commits trace it; delivered TASKs kept `implements: []` in `backlog.yaml`. Separately, `project-audit.py --check traceability` (run at COMPOUND Step 4.5.2) does not recognise the policy-TST `**Enforces:**` bullet form, so it reports two MEDIUM "Must REQ without TST" findings (REQ-101, REQ-103) that are in fact enforced by TST-012 / TST-014.
 
-**Source:** RVW-026, RVW-027; `backlog.yaml`; `project-audit.py --check traceability` run 2026-12-10.
+**Source:** RVW-026, RVW-027; `backlog.yaml`; `project-audit.py --check traceability` runs 2026-12-10 / 2026-12-11.
 
-**Proposed improvement:** REQS closure checklist: back-fill `tested_by` + the traceability matrix + backlog `implements` before approval (the carried sprint-2 `reqs.md` now does this). For the audit tool: teach it the `**Enforces:**` link form (or have policy-TST templates emit a `validates:` alias) so the traceability check stops emitting spurious MEDIUM findings.
+**Proposed improvement:** REQS closure checklist: back-fill `tested_by` + the traceability matrix + backlog `implements` before approval (the carried sprint-2 `reqs.md` now does this — seeded at Step 4.5). For the audit tool: teach it the `**Enforces:**` link form (or have policy-TST templates emit a `validates:` alias) so the traceability check stops emitting spurious MEDIUM findings.
 
 ---
 
@@ -82,9 +82,9 @@ _Themes are ordered by severity; labels (T1–T6) match `compound.md` Axe 2._
 
 ## Totals
 
-- **Observations collected:** 12
+- **Observations collected:** 13
 - **Themes produced:** 6
-- **Severity split:** 0 HIGH / 5 MEDIUM / 7 LOW
+- **Severity split:** 0 HIGH / 5 MEDIUM / 8 LOW
 - **Route chosen:** local export
 - **Tickets proposed to upstream** (if applicable): none — GitHub routing is disabled in this project (`github.enabled: false`); no `.gse/compound-tickets-draft.yaml` was produced.
 

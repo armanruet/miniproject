@@ -1,0 +1,85 @@
+# GSE-One Unified Backlog — Archive
+# Delivered TASKs moved from backlog.yaml by /gse:compound Step 5 — Sprint Archival.
+# Same YAML format as backlog.yaml; kept for traceability and history.
+# First archival: 2026-12-11 (sprint 1 — TASK-001, TASK-010).
+
+items:
+  - id: TASK-001
+    title: "Scenario library — four typed-JSON scenarios tagged by family"
+    description: "Poisoned Inbox (prompt injection), Supply-Chain Sabotage (data exfiltration), The Generous Refund (excessive permissions), Marketplace Trap (browser agent). Scenario data as typed JSON."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [INT-001]
+    acceptance_criteria: "Four scenarios load as typed data; each is tagged by family and defines its reads, decisions, tool calls and poison content."
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-10T15:32:55Z"
+    completed_at: "2026-12-10T15:28:05Z"
+    review_findings_fixed: 1
+    origin: user
+    origin_ref: "INT-001"
+    git:
+      branch: "gse/sprint-01/feat/scenarios"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-01-feat-scenarios"
+      worktree_status: removed
+      last_commit: "4e86f31b4fca2dcc2f35f19b1b4b648ae7eccdbb"
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: pass
+      campaign_ref: "TCP-002"
+      timestamp: "2026-12-10T14:59:33Z"
+      pass_rate: 100
+      code_coverage: 100
+      summary: "TCP-002 — 27/27 specs (TST-001…008) pass; coverage 100% (7/7 statements); lint + tsc + build exit 0; policy spot-checks (TST-012/013/014) fire over the new modules"
+    created: "2026-12-10T13:03:35Z"
+    updated: "2026-12-10T14:59:33Z"
+
+  - id: TASK-010
+    title: "Project scaffold — Vite + TypeScript + Vitest wiring, app entry shell"
+    description: "Initialize the toolchain: Vite + strict TypeScript config, Vitest wired for pure-TS logic modules, npm scripts (dev/build/test), minimal app entry (index.html + main.ts shell). Closes GAP-01 from the /gse:assess gap analysis (2026-12-10) — without it no other code task can start."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [INT-001]
+    acceptance_criteria: "npm test runs Vitest green on the empty suite; npm run dev serves the shell page; a smoke test imports a pure-TS module cleanly."
+    status: delivered
+    requires_review: false
+    delivered_at: "2026-12-10T15:32:55Z"
+    completed_at: "2026-12-10T15:28:05Z"
+    review_findings_fixed: 3
+    origin: plan
+    origin_ref: "GAP-01"
+    git:
+      branch: "gse/sprint-01/feat/scaffold"
+      branch_status: deleted
+      worktree: ".worktrees/sprint-01-feat-scaffold"
+      worktree_status: removed
+      last_commit: "061c8ce11e1b2f75c42b73d8b057adec49cd9cb7"
+      uncommitted_changes: 0
+    github_issue: null
+    question: null
+    complexity_cap: null
+    deliverable: true
+    outcome: null
+    test_evidence:
+      status: pass
+      campaign_ref: "TCP-001"
+      timestamp: "2026-12-10T14:43:10Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "TCP-001 — 2/2 specs (TST-001) pass; TST-009/010/011 smoke checks pass; TST-012/013/014 policy probes 10/10; tsc + build green; coverage n/a (no executable statements in the test path yet)"
+    created: "2026-12-10T13:23:30Z"
+    updated: "2026-12-10T14:43:10Z"
