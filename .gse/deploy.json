@@ -2,7 +2,7 @@
   "version": "1.0",
   "plugin": "gse-one",
   "created_at": "2026-12-10T15:42:04.762754Z",
-  "last_updated_at": "2026-12-11T12:03:34.719942Z",
+  "last_updated_at": "2026-12-11T14:29:52.862472Z",
   "user_role": "",
   "phases_completed": {
     "setup": "",
@@ -41,6 +41,8 @@
       "url": "https://miniproject-v08.gse.streamtex.org",
       "github_repo": "armanruet/miniproject",
       "branch": "main",
+      "version": "v0.4.0",
+      "commit": "c6a4b83",
       "type": "node",
       "port": 80,
       "source_type": "public",
@@ -55,8 +57,33 @@
         "cpu_limit": "0.5"
       },
       "created_at": "2026-12-10T15:43:16.497049Z",
-      "last_deploy_at": "2026-12-11T12:03:34.719868Z",
+      "last_deploy_at": "2026-12-11T14:27:54.041206Z",
+      "last_verified_at": "2026-12-11T14:29:52.861787Z",
       "status": "healthy"
+    }
+  ],
+  "deployments": [
+    {
+      "app": "miniproject-v08",
+      "app_uuid": "trp8jrz06d9w4m7ox0yyt7iq",
+      "version": "v0.4.0",
+      "release_commit": "47e1621",
+      "deployed_commit": "c6a4b83",
+      "deployment_id": "tb1ccs46yqubqfbwan5uppzy",
+      "trigger": "POST /api/v1/deploy?uuid=trp8jrz06d9w4m7ox0yyt7iq&force=true (canonical redeploy)",
+      "triggered_at": "2026-12-11T14:27:53.000000Z",
+      "build_started_at": "2026-12-11T14:28:13.000000Z",
+      "finished_at": "2026-12-11T14:28:51.000000Z",
+      "verified_at": "2026-12-11T14:29:52.861787Z",
+      "status": "finished",
+      "verified": {
+        "url": "https://miniproject-v08.gse.streamtex.org/",
+        "http_code": 200,
+        "bundle": "index-CDK9fVGE.js",
+        "bundle_sha256": "6982847c7a937512d54be533974b57357824517a9aff4e7b98163e8203df1892",
+        "previous_bundle": "index-foENZG4F.js",
+        "local_build_identical": true
+      }
     }
   ]
 }
