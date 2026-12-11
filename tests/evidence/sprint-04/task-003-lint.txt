@@ -1,0 +1,7 @@
+# Lint — TASK-003 (sprint 4) — 2026-12-11T14:20Z
+$ npm run lint
+
+npm notice run trustlab@0.0.0 lint
+npm notice run eslint src
+
+exit code: 0
