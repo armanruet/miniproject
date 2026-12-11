@@ -50,7 +50,7 @@ counters_last_write: "2026-12-10T15:22:40.684004Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: "c26070c60e9300fe92ba87aa87385b8bf06d643e"                 # HEAD SHA at the start of the current creator activity (cleared 2026-12-10 after TASK-001 scope reconciliation; baseline was c14f725f0c8fc6a4a800e1bcc8cde6e7191b87de)
+activity_start_sha: null                 # HEAD SHA at the start of the current creator activity (cleared 2026-12-11 after TASK-015 scope reconciliation; baseline was c26070c60e9300fe92ba87aa87385b8bf06d643e)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -1012,8 +1012,71 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     count_raw_entries: 9
 
-last_activity: "/gse:integrate"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:12:51Z"            # ISO 8601 timestamp
+  - axis: profile_calibration
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no drift signal at the LC03 close. The integrate routing (config + pool writes, local-export route, four proposal dispositions queued) matches the declared advanced/supervised profile; profile_drift_signals{} stays empty through the sprint's final sweep. No /gse:hug --update warranted."
+    evidence: ["status.yaml profile_drift_signals: {} — unchanged; zero-drift reading carried from the compound close summary", "compound.md Axe 3 + gate outcomes: 4 proposals accepted (1 deep + 3 quick queued), learning goals unchanged — consistent with declared profile", "learning_preambles: sprint-2 3× quick delivered (LRN-004/005/006), no declines; B2 deep queued"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no new velocity data at this close (routing moved 0 points). Two sprints now at exact 3/3 fills; the first real trend read remains gated to after sprint 3 (≥3-sprint threshold), and the deadline/cadence recalibration is already staged for /gse:plan --strategic at sprint-3 planning — not duplicated here."
+    evidence: ["plan.yaml: budget 3/3 consumed; status: completed; full close cycle ≈71m", "compound close summary: second consecutive exact fill; 3-sprint advice threshold not yet reached", "docs/sprints/sprint-02/plan-summary.md Outcome Metrics: velocity_points 3/3 · findings_per_point 7.33"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — canonical close (full sequence, no skips or re-runs; integrate landed all routing records; tree clean at 331d059). Two one-off record observations logged for the next compound/audit trend — cosmetic, no advise: (a) the completed plan.yaml retains active: deliver with workflow.completed ending at fix, and sprint-2's plan-summary Activity Flow consequently omits the deliver row that sprint-1's carries (missed post-deliver fold or intended frozen-snapshot shape — one occurrence); (b) activity_start_sha still holds the TASK-015 produce baseline (c26070c6) although Scope Reconciliation ran and the produce skill clears the field afterwards — its inline comment still narrates the sprint-1 clearing. Carries unchanged and pre-tracked: main unpushed (user-deferred), 2 stale remote sprint-01 branches (user-deferred), 17 LOWs routed to TASK-017; DA-margin recurrence already recorded at the close sweep."
+    evidence: ["plan.yaml: workflow.completed = collect…fix · active: deliver · status: completed", "docs/sprints/sprint-02/plan-summary.md Activity Flow ends at fix; docs/sprints/sprint-01/plan-summary.md row 10 includes deliver (updated 15:32:55Z = its deliver completion)", "status.yaml:53 — activity_start_sha c26070c6 (added in produce closure db0933d); produce-TASK-015.md § Scope Reconciliation: 'All 37 deltas aligned — no Gate required'", "git: HEAD 331d059 (integrate close), worktree clean; plan.yaml.workflow.skipped: []"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no new quality data since the close sweep; the second ledger row stands (0H/5M/17L → 5 MEDIUMs root-caused in-cycle; TCP-003 76/76, 100% stmts; health 7.5). The LOW-sweep decision is already routed to TASK-017 / sprint-3 planning — no re-advise."
+    evidence: ["docs/sprints/sprint-02/review.md: 22 findings RVW-054…075; 0 CRITICAL/HIGH", "backlog.yaml TASK-017 — sprint-2 LOW sweep pooled for the sprint-3 sweep-or-drop call", "first ≥3-sprint trend read lands after sprint 3"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no gate-sequence trigger: counters unmoved (consecutive_acceptances 0; pushback_dismissed 1 < 2) and no threshold event at the LC03 close; the sprint's acceptance-dense cadence was already characterised at the close sweep as closed on sanctioned paths. Counter-write staleness stays routed to the Axe-2 export (T6) — tracked, not re-raised."
+    evidence: ["status.yaml counters: consecutive_acceptances 0; pushback_dismissed 1", "compound close summary: no P16 counter write landed across sprint 2 — routed to T6", "integrate closed with no new P16 transition recorded"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no deviation: the LC03 close followed the integrate contract (Axe-1 routing into config.yaml review.custom_checks + backlog pool per the skill's own targets; Axe-2 local export is the declared route with GitHub routing disabled; nothing bypassed). Zero methodology-deviation DECs project-wide; no skips this sprint."
+    evidence: [".opencode/skills/integrate/SKILL.md Step 1 — review.custom_checks + pool routing are the prescribed Axe-1 targets", "compound.md Integration Outcomes: 0 issues submitted (GH disabled); local export replayable", "plan.yaml.workflow.skipped: []; DEC-012 remains the sole historical deviation record"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — cadence sustainable: sprint 2 ran in one bounded day (three sittings ≈3h47m; close cycle ≈71m); 3 pts sits well inside §8 caps by mini-sprint design; no over-run, no absence. Deadline math remains carried to sprint-3 planning with its mitigation — not duplicated."
+    evidence: ["compound close summary: sittings ≈70/86/71m; no over-run/absence", "status.yaml sessions_without_progress: 2 — benign interregnum (counter hygiene tracked under T6)", "plan.yaml.risks: course deadline vs slice-first cadence — mitigation live"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:15:38Z"
+    sprint: 2
+    summarized: false
+last_activity: "/gse:deploy"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:18:22Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1059,6 +1122,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T09:12:51Z"
     sprint: 2
     notes: "Sprint-2 LC03 close — Axe 1: review.custom_checks (3 checks) + TASK-017/018 pooled; Axe 2: GH disabled, local export stands; Axe 3: 4 proposal responses persisted, LRN-001/002/003 callbacks appended; cycle complete"
+  - activity: deploy
+    completed_at: "2026-12-11T09:18:22Z"
+    sprint: 2
+    notes: "Sprint-2 redeploy — pushed main (60dd73a..331d059) so Coolify built v0.2.0; miniproject-v08 rebuilt healthy (HTTP 200); live bundle index-CB3RY5ze.js verified vs old DHlXs2Kx.js; training mode, no cost change"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change

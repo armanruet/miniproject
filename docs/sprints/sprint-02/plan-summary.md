@@ -5,7 +5,7 @@ gse:
   sprint: 2
   status: done
   created: "2026-12-11"
-  updated: "2026-12-11T08:59:54Z"
+  updated: "2026-12-11T09:18:22Z"
   traces:
     derives_from: [TASK-015]
 ---
@@ -38,6 +38,7 @@ _Generated from `backlog.yaml` sprint items._
 | produce | 2026-12-11T08:40:21Z | TASK-015 slice produced (ATDD: specs e030cc4 frozen → impl e0b8235); TST-027 + firing evidence ( |
 | review | 2026-12-11T08:55:21Z | Sprint-2 review — 6 perspectives + DA (isolated); 22 findings (0H/5M/17L, RVW-054…075); TASK-015 |
 | fix | 2026-12-11T08:57:53Z | 5 MEDIUMs fixed (RVW-054/056/057/058/072); 17 LOWs carried; TASK-015 → done |
+| deliver | 2026-12-11T08:59:24Z | v0.2.0 delivered — merge c554565 (DEC-016 reconciliation); tag v0.2.0; cleanup; plan completed |
 
 **Skipped:** none — the full workflow ran (collect → assess → plan → reqs → design → preview → tests → produce → review → fix → deliver); `fix` inserted at review per the post-REVIEW rule (22 findings).
 

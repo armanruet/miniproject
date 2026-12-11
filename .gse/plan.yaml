@@ -54,6 +54,9 @@ workflow:
     - activity: fix
       completed_at: "2026-12-11T08:57:53Z"
       notes: "5 MEDIUMs fixed (RVW-054/056/057/058/072); 17 LOWs carried; TASK-015 → done"
+    - activity: deliver
+      completed_at: "2026-12-11T08:59:24Z"
+      notes: "v0.2.0 delivered — merge c554565 (DEC-016 reconciliation); tag v0.2.0; branches + worktree cleaned; plan completed"
   active: deliver
   pending: []
   skipped: []
@@ -76,4 +79,4 @@ risks:
     mitigation: "DEC-011 scope boundary: slice = Poisoned Inbox, seed 7, default config, plain-list timeline only; scoring/diff deferred to the next slice"
 
 created: "2026-12-11T07:49:17Z"
-updated: "2026-12-11T08:59:24Z"
+updated: "2026-12-11T09:18:22Z"
