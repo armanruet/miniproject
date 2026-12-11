@@ -601,9 +601,115 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T07:31:32Z"
     sprint: 1
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:collect"
+    observation: "No new calibration signal; the full workflow sweep minutes earlier covered the same closed-sprint baseline and returned all-skips, and COLLECT produced no interaction counters that could shift any profile dimension."
+    evidence:
+      - "Full /gse:go recovery sweep at 2026-12-11T07:31:32Z — all-skips on identical baseline"
+      - "No repeated simplification requests, vocabulary mismatches, or drift counters observed in this closure"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:collect"
+    observation: "No velocity signal to evaluate mid-transition — sprint-01 closed and sprint-02 is seeded but not yet promoted; the cross-sprint velocity read belongs to the imminent /gse:plan --strategic promotion moment."
+    evidence:
+      - "sprint-01 archived complete (13 artefacts incl. release, compound, alignment, campaigns)"
+      - "sprint-02 seeded (reqs, design, test-strategy; carried_from 1) awaiting strategic promotion"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:collect"
+    observation: "Closure ran cleanly — no skipped, re-run, or out-of-sequence activities, and no workflow mutations beyond the orchestrator's own bookkeeping."
+    evidence:
+      - "Internal inventory scan completed without exception — 64 files (src 13 · tests 17 · docs 22 · root infra 12)"
+      - "No new entries in workflow.skipped as a result of this activity"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:collect"
+    observation: "Trend detection remains below the ≥3-sprint history threshold; no regression or test-pass-rate movement surfaced in this closure."
+    evidence:
+      - "One sprint closed to date — insufficient history for quality trending"
+      - "npm audit: 0 vulnerabilities; no new review findings or regression flags recorded"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:collect"
+    observation: "No Gate sequence ended during COLLECT — engagement counters did not move, so no engagement review is warranted."
+    evidence:
+      - "COLLECT internal mode presented no Gates"
+      - "consecutive_acceptances / pushback_dismissed unchanged and below thresholds"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:collect"
+    observation: "No recurring methodology-deviation pattern. Two hygiene notes evaluated and held sub-threshold: 2 of 21 docs without frontmatter (single occurrence — /gse:audit domain, not a coach axis) and 2 stale remote sprint-01 branches (explicitly user-deferred — not a deviation)."
+    evidence:
+      - "19/21 docs carry GSE frontmatter; the 2 without are isolated, not recurring"
+      - "0 recurring methodology-deviation DEC- entries across sprints"
+      - "Stale remote branches flagged user-deferred at this closure"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:collect"
+    observation: "No cadence or absence anomaly — sprint-01 closed fully (release + compound + alignment present), the session boundary shows no long-gap, and §8 point-total evaluation is deferred to the upcoming sprint-promotion / pause moments."
+    evidence:
+      - "No long-absence detection triggered; continuous session flow from the 07:31:32Z sweep"
+      - "sprint-01 closure artefacts complete; no overrun signal surfaced at this closure"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:37:01Z"
+    sprint: 1
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:collect"
+    observation: >-
+      skip: COLLECT is a light inventory pass (artefacts + registered sources) with no non-trivial
+      overlap with any active learning goal, and no inferred-gap signal (detected_gaps: []); the only
+      conceivable hook — 'AI security & prompt injection' vs scanning untrusted external content — is
+      not active (no new external sources in this COLLECT). No preamble proposed now: each queued topic
+      has a strictly more topical home in the imminent sprint-2 flow — 'complexity budget' re-offer at
+      /gse:plan --strategic (20+ pt pool vs 3-pt cadence and course-deadline tension is the live PLAN-time
+      decision, not COLLECT); 'testable acceptance criteria' re-offer at /gse:reqs; 'enforcement tiers'
+      at its first just-in-time guardrail event. The accepted deliveries B1 'Firing-probe verification'
+      (quick) and B2 'Runtime validation at the first boundary' (deep) remain queued — dispatch B2 when
+      sprint-2 production first crosses a runtime-validation boundary, B1 at its first probe/test-fire
+      context. Sprint-2 cap stays 0/3, conserved for these on-moment deliveries; proposing at COLLECT
+      would be off-moment and risk saturation (sprint 1 closed at cap 3/3; 4 quick preambles already
+      delivered project-wide).
+    evidence:
+      - "learning_goals: [GSE-One methodology, Testing & verification, AI security & prompt injection, Runtime validation at trust boundaries] — none exercised non-trivially by a COLLECT inventory pass"
+      - "detected_gaps: [] — no repeated-question, hesitation, explicit-confusion, or shotgun-fix signal"
+      - "pedagogy cap: sprint 1 closed 3/3; sprint 2 treated as opening with a fresh cap (0/3) per invocation brief"
+      - "accepted & queued for sprint-2 delivery: B2 'Runtime validation at the first boundary' (deep) → first runtime-validation boundary; B1 'Firing-probe verification' (quick) → first firing-probe context"
+      - "queued not-now re-offers (sprint-2 re-proposable): 'complexity budget' (sprint 0) → PLAN --strategic; 'testable acceptance criteria' (sprint 1) → REQS; 'enforcement tiers' (sprint 1) → first guardrail event"
+      - "status.yaml current_sprint still reads 1 pending /gse:plan --strategic promotion; logged under sprint 2 for cycle/cap accounting (COLLECT/ASSESS staged pre-increment, migrated by PLAN)"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:37:04Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:integrate"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T07:26:59Z"            # ISO 8601 timestamp
+last_activity: "/gse:collect"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T07:37:44Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -649,6 +755,11 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T07:26:59Z"
     sprint: 1
     notes: "LC03 pair closed — Axe 1: 4 pool debt items (TASK-011..014); Axe 2: skip (github disabled; local export preserved; no draft); Axe 3: no-op (already persisted by COMPOUND); Integration Outcomes recorded in compound.md; sprint cycle complete"
+
+  - activity: collect
+    completed_at: "2026-12-11T07:37:44Z"
+    sprint: 1
+    notes: "Sprint-2 opening — internal inventory: 64 project files (src 13 / tests 17 / docs 22 / root 12); 19/21 docs with GSE frontmatter; sprint-01 complete, sprint-02 seeded; 3 learning notes; 6 dev / 0 prod deps, audit 0 vulnerabilities; repo clean @ 20e8e7a, 9 ahead of origin, 2 stale remote sprint-01 branches (user-deferred)"
 
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
