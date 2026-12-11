@@ -1,4 +1,9 @@
+# Environment / credential files (TASK-016 — keep the course file outside the project folder)
 .env
+.env.training
+env-training.txt
+# macOS Finder metadata (TASK-014)
+.DS_Store
 # GSE-One worktrees
 .worktrees/
 # GSE-One local state
@@ -9,7 +14,7 @@
 docs/dashboard.html
 # Python bytecode written when GSE-One tools run
 __pycache__/
-# Node / Vite (TASK-010 scaffold)
-node_modules/
+# Node / Vite (TASK-010 scaffold) — bare form also matches symlinked worktree checkouts
+node_modules
 dist/
 coverage/
