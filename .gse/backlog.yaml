@@ -523,10 +523,10 @@ items:
     priority: should
     complexity: 1
     traces:
-      implements: []
+      implements: [REQ-001]
       derives_from: []
     acceptance_criteria: "From the project root with sprint worktrees present under `.worktrees/`, `npm test` counts only the main checkout's specs; vitest exclude covers `**/.worktrees/**`."
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -534,9 +534,9 @@ items:
     origin_ref: "sprint-3 delivery run"
     git:
       branch: "gse/sprint-04/chore/vitest-exclude"
-      branch_status: planned
-      worktree: null
-      worktree_status: null
+      branch_status: merged
+      worktree: ".worktrees/sprint-04-chore-vitest-exclude"
+      worktree_status: active
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
@@ -545,11 +545,12 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
+      status: pass
+      campaign_ref: "TCP-006"
+      timestamp: "2026-12-11T14:02:42Z"
+      pass_rate: "114/114 in-worktree; 342→114 pollution→clean"
       code_coverage: null
-      summary: null
+      summary: "vitest .worktrees exclusion — pollution reproduced 57 files/342 tests from the root, 19/114 with the pattern; build+lint exit 0; coverage n/a (collection-only change — LRN-010 caveat)"
+
     created: "2026-12-11T10:51:31Z"
-    updated: "2026-12-11T13:21:43Z"
+    updated: "2026-12-11T14:02:42Z"
