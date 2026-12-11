@@ -719,6 +719,30 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Status:** accepted
 - **Decided by:** user
 
+### DEC-032 — Sprint 4: partial delivery (12/19 pts) per explicit user direction; review deferred to the successor sprint
+
+- **Sprint:** 4
+- **Type:** scope
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:deliver
+- **Branch:** main
+- **Decision:** Deliver partial — v0.4.0 ships the 7 completed TASKs (TASK-019 · TASK-007 report · TASK-014/016 hygiene · TASK-003 full P1–P5 · TASK-002 four-scenario coverage · TASK-012 validator reconciliation). **TASK-005 / 008 / 013 / 018 are deferred to the successor sprint** (explicit user direction: time-boxed wrap-up — "keep the rest for another sprint"). The delivered content is **unreviewed** (REVIEW/FIX deferred with the successor sprint) — listed in the release notes as a known limitation. Merge Gate approved `--no-ff`.
+- **Context:** user call mid-production, after the report/policies/simulator landed green on integration; the three in-flight runners (005/013/018) keep their branches + worktrees for the successor sprint.
+- **Exit used:** "Override — deliver anyway" (for `review`-status TASKs) + "Deliver partial" (remaining scope). The review-coverage gap is the accepted cost — visible here and in `release.md`.
+- **Options considered:** wait for review first (rejected — the user's time box); deliver partial now (chosen); abandon (rejected).
+- **Consequence horizon:**
+  - **Now:** v0.4.0 live; 4 tasks + the review carry over.
+  - **3 months:** if partial deliveries recur, revisit sprint sizing (sprint-close calibration feeds this).
+  - **1 year:** pattern check at the successor compounds.
+- **Reversibility:** Low cost — the successor sprint continues on preserved branches.
+- **Review trigger:** successor sprint REVIEW — sweep the 7 delivered-unreviewed TASKs + the carried branches' work.
+- **Traces:**
+  - derives_from: [PLN-004, DEC-027]
+  - impacts: [TASK-002, TASK-003, TASK-005, TASK-007, TASK-008, TASK-012, TASK-013, TASK-014, TASK-016, TASK-018, TASK-019]
+- **Status:** accepted
+- **Decided by:** user
+
 ### DEC-028 — Report contract: self-contained HTML (static render + embedded JSON data block), deterministic bytes
 
 - **Sprint:** 4

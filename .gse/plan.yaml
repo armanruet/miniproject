@@ -7,7 +7,7 @@ version: 1
 id: "PLN-004"
 sprint: 4
 mode: full
-status: active
+status: completed
 goal: "Sprint 4 — the final push: complete the product per the card (report · full policies P1–P5 · full simulator · full timeline UI) + remaining debts; delivered before day-6 11:30"
 
 tasks:
@@ -115,4 +115,4 @@ risks:
     mitigation: "DEC-024 posture + new review custom check (report-import boundary hygiene); negative tests at TESTS; TASK-012 folds the validator follow-through"
 
 created: "2026-12-11T13:21:43Z"
-updated: "2026-12-11T14:23:22Z"
+updated: "2026-12-11T14:25:54Z"
