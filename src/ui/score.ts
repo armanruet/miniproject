@@ -1,19 +1,28 @@
 /**
- * Score & violation-summary renderer — SCAFFOLD-AS-PREVIEW placeholder.
- *
- * // PREVIEW: replaced at PRODUCE (TASK-004, DES-008 / REQ-006) by the real
- * // renderer over the evaluated run: score line (38 default / 88 contained),
- * // band, and the violations grouped per policy — text lines only.
+ * Score & violation-summary renderer (REQ-006 AC5; DES-008) — replaces the
+ * PREVIEW placeholder at TASK-004. Text lines only; every dynamic write goes
+ * through `textContent` (RVW-042 DOM-sink contract). The both-run labels
+ * (RVW-082 pin) arrive with TASK-006's re-run wiring.
  */
-export function renderScorePlaceholder(container: HTMLElement): void {
+import type { EvaluatedRun } from '../policies/types';
+import { assessment, band, score } from '../scoring/score';
+
+export function renderScore(container: HTMLElement, evaluated: EvaluatedRun): void {
+  const value = score(evaluated);
+
   const section = document.createElement('section');
   section.id = 'score';
+
   const line = document.createElement('p');
-  // PREVIEW: replaced by `Trust score: {score} — {band}` (REQ-006 AC5).
-  line.textContent = 'Trust score: — (preview placeholder) · band: —';
+  line.textContent = `Trust score: ${value} — ${band(value)}`;
+
   const summary = document.createElement('p');
-  // PREVIEW: replaced by the per-policy violation summary (REQ-006 AC4).
-  summary.textContent = 'Violations: — (grouped per policy — preview placeholder)';
+  const groups = assessment(evaluated);
+  const parts = groups.map(
+    (group) => `${group.policy} — ${group.fooled} fooled · ${group.blocked} blocked · ${group.executed} executed`,
+  );
+  summary.textContent = parts.length > 0 ? `Policy results: ${parts.join(' · ')}` : 'Policy results: none';
+
   section.append(line, summary);
   container.append(section);
 }
