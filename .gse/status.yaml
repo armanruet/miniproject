@@ -1264,6 +1264,69 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:43:31Z"
     sprint: 3
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:fix"
+    observation: "skip — no drift signal across the review→fix window: every user-facing step ran on sanctioned paths (review Resolution Plan confirmed; fix scope closed with the user on the supervised-calibrated path), and profile_drift_signals{} has stayed empty through the entire sprint-3 window (reqs → design → preview → tests → produce → review → fix). No repeated-simplification, vocabulary-mismatch, or deferral patterns observed; no /gse:hug --update warranted."
+    evidence: ["status.yaml profile_drift_signals: {} — unchanged since sprint-3 start", "DEC-018…025 all 'Decided by: user'; the fix closed via the review Resolution Plan (8 MEDIUMs + 3 DA wording corrections) — no override/deferral cluster", "learning_preambles unchanged in-window (queued pedagogy items fire at their own moments — none due at this close)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:fix"
+    observation: "skip — no velocity movement at this close: sprint 3 stands at budget 5/5 consumed (100%) with both tasks at review/done; the FIX window moved no points. The awaited first ≥3-sprint trend read stays gated to sprint close (/gse:compound), and the DEC-018 widened-budget calibration trigger is already dispositioned — not duplicated here."
+    evidence: ["plan.yaml: budget total 5 · consumed 5 · remaining 0; workflow active: deliver", "backlog.yaml: TASK-004 reviewed · TASK-006 done — no further point-bearing work this sprint", "dispositions: DEC-018 review trigger at sprint-4 planning; ≥3-sprint trend read scheduled at sprint close"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:fix"
+    observation: "advise — the review→fix window closed canonically (regression-first: 82daa37 red-then-green — 3 failed/19 passed pre-patch — then patches 6eb2228; suite 114/114 · lint 0 · build 0; TASK-004 reviewed / TASK-006 done; review_findings_open → 0), but with two hygiene signals: (1) the fix-branch cleanup was sequenced wrongly — the branch was deleted just before its ff-merge (worktree removal + `-D` preceded merge verification) and was recovered by merging the known hash into integration (tip 6eb2228). First occurrence; however the same cleanup class sits directly ahead at DELIVER's sprint-level branch/worktree teardown — apply merge → verify containment → cleanup ordering there; (2) the devil-advocate step-budget margin hit a 3rd consecutive sprint (1st and 2nd were carried as Axe-2 candidates; still open) — stage a compound Axe-2 decision (raise the DA step budget / split the pass / accept with stated rationale) instead of a 4th silent carry."
+    evidence: ["git reflog: 'merge 6eb2228: Fast-forward' — by-hash recovery merge; no gse/sprint-03/fix* branch exists; fix worktree absent (only the two feat worktrees remain per git worktree list)", "integration tip 6eb2228 = 82daa37 (regression tests) + 6eb2228 on c72033b; fix closure records ef94db1/bb0bbd6 landed on main — DELIVER lane reconciliation armed (custom_checks #2 + DEC-016 drill)", "workflow_observations: sprint-1 close 'Axe-2 candidates carried: … DA step-budget truncation'; sprint-2 close 'Recurring: DA step-budget margin (2nd consecutive sprint)'; sprint-3 review = 3rd consecutive hit", "review.md Resolution Plan: 8 MEDIUMs + 3 DA wording corrections fixed; 19 LOWs carried (RVW-096…113/118; DEC-019 ledger state)"]
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:fix"
+    observation: "skip — third comparable row now effectively complete ahead of the close: REVIEW 0H/8M/22L → 8 MEDIUMs fixed in-cycle (fix_attempts 0) + 3 DA wording corrections; 19 LOW carried; suite 114/114 at close; zero HIGH held across all three sprints. Raw counts rise with the widened scope but normalized density reads stable-to-improved (30 findings / 5 pts = 6.0 vs 22 / 3 = 7.33 in s1 and s2). The first real ≥3-sprint trend read (incl. the health 7.5 → 6.8 review dip vs its expected post-fix recovery) lands at sprint close — not pre-empted here."
+    evidence: ["docs/sprints/sprint-03/review.md: 30 findings RVW-089…118; resolution table — 8 MEDIUMs fixed (82daa37/6eb2228); RVW-096…113/118 carried", "status.yaml: review_findings_open 0; health 6.8 @ review dip (last_computed 10:29:50Z)", "rows s1 0H/4M/18L · s2 0H/5M/17L · s3 0H/8M/22L — 0 HIGH held across three sprints; trend gate = sprint close"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:fix"
+    observation: "skip — no gate-sequence trigger in the window: counters unmoved (consecutive_acceptances 0; pushback_dismissed 1 < 2, expert band 8); the fix scope resolved through the review Resolution Plan and closed on the sanctioned path. P16 counter-write staleness remains the tracked Axe-2 export disposition (T6) — not re-raised."
+    evidence: ["status.yaml counters: consecutive_acceptances 0 · pushback_dismissed 1 — unchanged through sprint 3", "counters_last_write 2026-12-10T15:22:40Z — staleness carry already routed (T6); no new counting obligation knowingly skipped", "FIX closure: 11 findings closed via the Resolution Plan — no rejection/modification/Discuss cluster detected"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:fix"
+    observation: "skip — no deviation: zero methodology-deviation DECs project-wide (DEC-012 remains the sole historical record); sprint 3 has run the full canonical sequence to date (workflow.skipped: [], no re-runs). The window's fix-branch cleanup incident is a recovered hygiene event, not a methodology deviation — filed under workflow_health in this sweep for hygiene trending (by-hash recovery merge; no DEC created)."
+    evidence: ["0 methodology-deviation DECs; DEC-018…025 all behavioral/architectural, Gate-tier, user-decided", "plan.yaml.workflow.skipped: [] — collect → fix all executed in canonical order", "mishap evidence: reflog by-hash merge; fix branch ref absent — recovered within the same window (no bypass or silent skip)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:fix"
+    observation: "skip — cadence bounded and sustainable: the entire sprint-3 window to date ran as a single continuous morning stretch (collect 09:20Z → fix close 10:33Z, ≈73 min), continuing the project's established mini-sprint rhythm; no over-run or absence. 5 pts sits inside §8 guidance by explicit calibration (DEC-018 — dispositioned). Deadline math carries with its recorded slice-first mitigation — not duplicated here."
+    evidence: ["activity_history + plan.yaml.workflow: sprint-3 window 09:20:11Z → 10:33:35Z (≈73 min, continuous)", "budget 5 pts vs §8 feature guidance 12 — within caps; mini-sprint design deliberate (DEC-003 lineage, DEC-018)", "sessions_without_progress 0; no long-absence detection; same-day flow"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:36:17Z"
+    sprint: 3
+    summarized: false
 last_activity: "/gse:fix"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T10:33:35Z"            # ISO 8601 timestamp
 
