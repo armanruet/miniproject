@@ -1201,8 +1201,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:20:37Z"
     sprint: 2
     summarized: false
-last_activity: "/gse:plan"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:25:47Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:41:12Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1212,6 +1212,10 @@ activity_history:
     completed_at: "2026-12-11T09:25:47Z"
     sprint: 3
     notes: "Sprint 3 planned — config-diff demo (TASK-004 + TASK-006, 5 pts; budget widened 3→5 DEC-018); LOW ledger waived (DEC-019); workflow active: reqs; integration branch gse/sprint-03/integration"
+  - activity: reqs
+    completed_at: "2026-12-11T09:41:12Z"
+    sprint: 3
+    notes: "Sprint-3 REQS — 3 REQs approved (REQ-006/007/104); DEC-020/021; analyst pass 0H/1M/2L all fixed by amendment; OQ-013 → DESIGN; requirements test-driven — ACs become the TST specs"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open

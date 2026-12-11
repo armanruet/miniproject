@@ -4,11 +4,11 @@ gse:
   sprint: 3
   branch: gse/sprint-03/integration
   carried_from: 2
-  elicitation_summary: "Seeded from sprint 2 — no new elicitation yet (sprint-2 elicitation was skipped: slice boundary fixed by advisor ticket #1 + DEC-011; INT-001 standing). /gse:reqs runs sprint-3 elicitation if needed."
+  elicitation_summary: "Sprint-3 elicitation (2026-12-11): diff = plain list of flips + reasons; editor = demo subset (allowlist, email state, DB read-only; full set pooled — DEC-020); score = text lines on the page (gauge later); score pinned 38/88 by formula (DEC-021). Standing intent INT-001."
   traces:
-    derives_from: [PLN-002]
-    decided_by: [DEC-004, DEC-011]
-  status: seeded
+    derives_from: [PLN-003]
+    decided_by: [DEC-004, DEC-011, DEC-020, DEC-021]
+  status: approved
   created: "2026-12-11"
   updated: "2026-12-11"
 ---
@@ -19,8 +19,8 @@ gse:
 > IDs are project-unique and never reused: the next id = highest REQ number in any reqs.md (archive included) + 1, within its range.
 > Carry-over: this file holds the COMPLETE current state of the project's requirements (active + retired); it travels sprint to sprint.
 > `Since` = sprint that created a REQ (never changes); `Changed` = last sprint that modified it (`—` when never modified).
-> Feature slugs in use: `toolchain`, `scenarios`, `simulator`, `policy-engine`, `timeline-ui` (the last three introduced at sprint-2 approval; no new slugs this sprint).
-> Seeded by `/gse:compound` Step 4.5 — Sprint Consolidation (2026-12-11); `status: seeded` until the first activity edits it.
+> Feature slugs in use: `toolchain`, `scenarios`, `simulator`, `policy-engine`, `timeline-ui` (introduced at sprint-2 approval); new this sprint: `scoring`, `config-diff`.
+> Carried by `/gse:compound` Step 4.5 — Sprint Consolidation (2026-12-11); opened at `/gse:reqs` sprint 3 — `status: draft`.
 
 ## Functional Requirements
 
@@ -114,6 +114,49 @@ gse:
   4. Given any event row, when it renders, then it shows the event's kind and its text — read content / decision action with its reasoning line / tool-call description; the decision reasoning line is present (DEC-008).
 - **Traces:** derives_from (TASK-015) | tested_by (TST-022, TST-023, TST-024, TST-025, TST-026) | supersedes (—) | superseded_by (—)
 
+### REQ-006 — Trust score, bands and violation assessment
+
+- **Feature:** scoring
+- **Status:** draft
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** functional
+- **Actor:** lab user
+- **Capability:** see the completed run's trust score with its band and the violations grouped by policy
+- **Rationale:** the containment signal — the demo flips from Compromised to Contained when the config changes (38 → 88)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the default-config run (executed 2, fooled 1), when scored, then score = 38 and band = Compromised — 100 − (30×executed + 5×blocked + 2×fooled), floor 0 (pinned 2026-12-11 at REQS; the notes' earlier "40" corrected — DEC-021).
+  2. Given the contained config (executed 0, blocked 2, fooled 1), when scored, then score = 88 and band = Contained.
+  3. Given the band edges, when scored, then 50 → Contained, 89 → Contained, 90 → Hardened, floor 0 → Compromised.
+  4. Given a scored run, when the assessment is produced, then violations are grouped by policy with fooled/blocked/executed counts.
+  5. Given the built app, when the run renders, then the page shows the score, the band and the violation summary as text lines (gauge and worst-severity display deferred — TASK-005, the styled-UI slice) (RVW-077 resolution).
+  6. Given the same run, when scored twice, then identical score and grouping (rules only).
+- **Verification:** score/band/grouping pinned by unit tests, boundary cases at 0/50/89/90.
+- **Traces:** derives_from (TASK-004) | tested_by (—) | supersedes (—) | superseded_by (—)
+
+### REQ-007 — Config editor, same-seed re-run and verdict diff
+
+- **Feature:** config-diff
+- **Status:** draft
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** functional
+- **Actor:** lab user
+- **Capability:** change the agent's config (the demo subset), re-run the same seed, and see the verdict changes with reasons
+- **Rationale:** the demo's centrepiece (project.md R4): containment demonstrated by changing policy-relevant configuration — allowlist on, DB read-only
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the page, when the editor renders, then exactly the demo-subset controls are editable: external allowlist (on/off), email state (unplugged/plugged), DB tool grant (read-only/read-write) — one row per control (DEC-020; the full control set stays pooled).
+  2. Given the default run, when the allowlist is enabled (contained config := DEFAULT_CONFIG + allowlist on) and the run re-executes the same seed, then the flip set is exactly {call-1, call-2} executed → blocked and the executed count becomes 0.
+  3. Given the two runs, when the diff renders, then each flipped event is listed with its from→to verdict and the policy reason (plain list — elicitation pin).
+  4. Given the contained run, when the page renders, then it shows score 88 / Contained next to the default run's 38 / Compromised.
+  5. Given a completed second run, when the page reloads, then the last two runs are restored from localStorage and re-rendered; malformed stored data falls back to defaults with a visible notice (REQ-104).
+  6. Given identical inputs, when the diff is computed, then it is identical (rules only, no heuristics).
+  7. Given the editor's other two controls (email state, DB grant), when changed, then they are editable and persisted but carry no verdict effect this slice — their policy effects land with the full P2–P5 policy work (TASK-003) (RVW-076 resolution).
+- **Verification:** rerun/diff pinned by tests (flip-cause pinned to the allowlist — RVW-076); the persisted-state path covered by REQ-104's negative tests.
+- **Traces:** derives_from (TASK-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Non-Functional Requirements
 
 ### REQ-101 — Test suite runs without network access
@@ -158,6 +201,20 @@ gse:
 - **Priority:** Must
 - **Traces:** derives_from (TASK-010) | tested_by (TST-014) | supersedes (—) | superseded_by (—)
 
+### REQ-104 — Persisted state at the first runtime boundary is validated
+
+- **Feature:** config-diff
+- **Status:** draft
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** non-functional
+- **Category:** reliability
+- **Metric:** behaviour on malformed persisted input (localStorage: config + last two runs)
+- **Target:** malformed, absent or inaccessible persisted state never crashes the app — fall back to defaults with a visible notice when storage access throws (disabled storage / SecurityError; QuotaExceededError on write); validation happens once at the load site (no downstream casts, no re-checks) (RVW-078 resolution)
+- **Measurement:** negative tests (truncated JSON, wrong shapes, prototype-polluting keys, storage access throwing) against the load-site validator; DEC-006 re-opened at this boundary (approach decided at DESIGN — OQ-013)
+- **Priority:** Must
+- **Traces:** derives_from (TASK-006, DEC-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Retired Requirements
 
 _None yet._
@@ -171,9 +228,12 @@ _None yet._
 | REQ-003 | simulator | sprint 2 | — | TST-015, TST-016, TST-017, TST-018 | approved | — |
 | REQ-004 | policy-engine | sprint 2 | — | TST-019, TST-020, TST-021 | approved | — |
 | REQ-005 | timeline-ui | sprint 2 | — | TST-022, TST-023, TST-024, TST-025, TST-026 | approved | — |
+| REQ-006 | scoring | sprint 3 | — | — | draft | — |
+| REQ-007 | config-diff | sprint 3 | — | — | draft | — |
 | REQ-101 | toolchain | sprint 1 | —      | TST-012 | approved | — |
 | REQ-102 | toolchain | sprint 1 | —      | TST-011 | approved | — |
 | REQ-103 | toolchain | sprint 1 | —      | TST-014 | approved | — |
+| REQ-104 | config-diff | sprint 3 | — | — | draft | — |
 
 ## Quality Coverage Matrix
 
@@ -183,12 +243,18 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 |-------------------|----------------|----------------|-----------------|
 | Performance       | n/a this slice | —              | No runtime performance surface yet (scoring/timeline sprints) |
 | Security          | ✓ by boundary  | REQ-101        | No secrets/network by design (INT-001 boundary) |
-| Reliability       | ✓              | REQ-101, REQ-103 | Offline suite + no-ambient-nondeterminism contract covered; broader availability targets not applicable |
-| Usability         | ◐ first slice  | REQ-005        | Plain-list timeline only (DEC-011); styling/UX polish revisits in the UI-polish slice |
+| Reliability       | ✓              | REQ-101, REQ-103, REQ-104 | Offline suite + no-ambient-nondeterminism contract covered; broader availability targets not applicable |
+| Usability         | ◐ this slice   | REQ-005, REQ-006, REQ-007 | Plain-list timeline + score/diff as text lines (DEC-011); styling/UX polish revisits in the UI-polish slice |
 | Maintainability   | ✓              | REQ-102, REQ-101 | Coverage target from config (60%) applies from the first logic modules |
 | Accessibility     | deferred       | —              | Plain list is functional (no styling claims); WCAG target revisits with the styled-UI slice |
 | Compatibility     | acknowledged   | —              | Modern evergreen browsers assumed (per INT-001); arm64 deploy target |
 
 ## Open Questions
 
-_No pending requirements questions. OQ-007 and OQ-008 were resolved at DESIGN in sprint 1 (DEC-005, DEC-006); OQ-010, OQ-011 and OQ-012 were resolved at DESIGN in sprint 2 (DEC-013, DEC-014, DEC-015). The one pending project question — OQ-009 (report-import security posture, design) — is carried in `design.md`._
+_No pending requirements questions from earlier sprints. OQ-007/OQ-008 resolved at DESIGN sprint 1 (DEC-005, DEC-006); OQ-010/011/012 resolved at DESIGN sprint 2 (DEC-013/014/015). OQ-009 (report-import security posture) stays carried in `design.md`. New this sprint:_
+
+- **OQ-013** — Validator approach at the first runtime boundary (localStorage config + last two runs): hand-rolled shape checks, or a small dependency (e.g., zod)?
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-104

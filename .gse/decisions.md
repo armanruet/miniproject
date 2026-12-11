@@ -500,3 +500,43 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [TASK-011, TASK-017]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-020 — Sprint-3 editor scope cut: demo subset only (REQS elicitation)
+
+- **Sprint:** 3
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:reqs
+- **Branch:** gse/sprint-03/integration
+- **Decision:** The sprint-3 config editor ships the demo subset only — external allowlist, email state, DB tool grant (read-only/read-write). The remaining controls (full grant set read/send/exec/refund, autonomy, approval gate, sandbox) stay in TASK-006's long-term scope for a later slice.
+- **Context:** Slice-first + deadline (approx. one sprint left); user pin at the sprint-3 REQS elicitation. The demo's lever is the allowlist (the pinned flip is executed → blocked, exactly {call-1, call-2}); the read-only DB grant is editable and persisted with its policy effect deferred to the full policy set (TASK-003) — RVW-076 alignment.
+- **Options considered:** (a) demo subset — adopted; (b) full control set this sprint — rejected: competes with the diff/persistence work for a 5-pt budget.
+- **Rationale:** keeps REQ-007's scope equal to what the demo exercises; the remainder stays traced in TASK-006.
+- **Reversibility:** Low cost
+- **Review trigger:** any later slice that adds controls — pull the remainder from TASK-006's description.
+- **Traces:**
+  - derives_from: [PLN-003]
+  - impacts: [REQ-007, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-021 — Default-run trust score pinned at 38 (formula-consistent; notes corrected)
+
+- **Sprint:** 3
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:reqs
+- **Branch:** gse/sprint-03/integration
+- **Decision:** Score = 100 − (30×executed + 5×blocked + 2×fooled), floor 0. Default run (executed 2, fooled 1) = 38 / Compromised; contained config (executed 0, blocked 2, fooled 1) = 88 / Contained. The "40" in docs/project.md (R3 + demo script) and TASK-004's acceptance criterion were corrected to 38.
+- **Context:** The notes' 40 was arithmetically inconsistent with the user-confirmed weights (OQ-002) and the 88 example (−2 applied); REQS cannot pin a test spec on an ambiguous number. User chose formula consistency at the sprint-3 REQS elicitation.
+- **Options considered:** (a) 38 — adopted; (b) keep 40 via a bespoke rule ("fooled penalty waived when any action executed") — rejected: un-principled, tests would encode an exception.
+- **Rationale:** one clean formula reproduces both demo numbers (38 / 88); the demo narrative updates.
+- **Reversibility:** Low cost
+- **Review trigger:** if playtesting prefers round numbers, revisit weights (not the formula) at DESIGN.
+- **Traces:**
+  - derives_from: [REQ-006, OQ-002]
+  - impacts: [REQ-006, TASK-004, docs/project.md]
+- **Status:** accepted
+- **Decided by:** user
