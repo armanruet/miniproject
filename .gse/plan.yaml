@@ -51,12 +51,15 @@ workflow:
     - activity: review
       completed_at: "2026-12-11T08:55:21Z"
       notes: "Sprint-2 review — 6 perspectives + DA (isolated); 22 findings (0H/5M/17L, RVW-054…075); TASK-015 → fixing; FIX inserted"
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-11T08:57:53Z"
+      notes: "5 MEDIUMs fixed (RVW-054/056/057/058/072); 17 LOWs carried; TASK-015 → done"
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:55:21Z"
+  last_evaluated: "2026-12-11T08:57:53Z"
   scope_changes:
     - timestamp: "2026-12-11T08:55:21Z"
       trigger: review

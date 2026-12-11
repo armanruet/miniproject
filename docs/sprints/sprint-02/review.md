@@ -21,9 +21,9 @@ Reviewed branch: `gse/sprint-02/feat/vertical-slice` (squash-merged to `gse/spri
 |----------|-------|----------|-----------|
 | CRITICAL | 0 | 0 | 0 |
 | HIGH | 0 | 0 | 0 |
-| MEDIUM | 5 | 0 | 5 |
+| MEDIUM | 5 | 5 | 0 |
 | LOW | 17 | 0 | 17 |
-| **Total** | **22** | **0** | **22** |
+| **Total** | **22** | **5** | **17** |
 
 **Perspective convergence (deduped at merge):** the DOM-sink enumeration gap was independently found by two perspectives (security-auditor + code-reviewer); config/DEFAULT_CONFIG mutability by three (architect + code-reviewer + devil's advocate); the unregistered DEC-scoped specs by two (test-strategist + requirements-analyst); the TST-024 count-extraction weakness by two (test-strategist + devil's advocate). No HIGH/CRITICAL findings. **One finding (RVW-072) has a delivery-relevant impact and should be read before DELIVER.** The devil's advocate reproduced the campaign numbers independently (76/76, coverage 100 % statements, 0 jsdom occurrences in the bundle) and verified the ATDD freeze via git — its hunt surfaced no hallucination and no "Verified-but-wrong" claim.
 
@@ -35,7 +35,7 @@ Reviewed branch: `gse/sprint-02/feat/vertical-slice` (squash-merged to `gse/spri
 - **Location:** `docs/sprints/sprint-02/reqs.md` — Open Questions entries (OQ-010/011/012); identical on main and integration
 - **Detail:** all three carry complete resolutions (`resolved_at`, `resolved_in: DESIGN`, `answer`, `answered_by: user`, confidence, `traces: DEC-013/014/015`) but the `status:` field was never flipped. This contradicts the section preamble ("_No pending requirements questions._") and the design/DEC records, and — machine-readable consequence — the activity-entry scan reads `status: pending` + `resolves_in: DESIGN`, so the next DESIGN would re-surface three already-resolved questions as open.
 - **Suggestion:** set `status: resolved` on all three (every other field is already correct).
-- **task:** TASK-015 · **confidence:** Verified · **status:** open
+- **task:** TASK-015 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** a082cad
 
 ### RVW-055 [LOW] — Traceability Matrix Design column empty for REQ-003/004/005
 
@@ -53,7 +53,7 @@ Reviewed branch: `gse/sprint-02/feat/vertical-slice` (squash-merged to `gse/spri
 - **Location:** `design.md` §Component Diagram (APP node, "(sprint 2)") and §Architecture Overview ("App layer (src/app/)")
 - **Detail:** the overview was updated in place to claim the app layer lands this sprint, but no `src/app/` exists on the branch (verified: `src/` = config, simulator, policies, scenarios, ui, main.ts, policy-guards.spec.ts). The doc contradicts its own slice layout and the built structure.
 - **Suggestion:** amend the overview to reflect what shipped (wiring in `main.ts`; `src/app/` when the surface grows), or create `src/app/` — do not leave the carried overview describing an unbuilt structure.
-- **task:** TASK-015 · **confidence:** Verified · **status:** open
+- **task:** TASK-015 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** a082cad
 
 ### RVW-057 [MEDIUM] — Core→UI/DOM boundary enforcement (TST-013) not extended to the new core modules
 
@@ -61,7 +61,7 @@ Reviewed branch: `gse/sprint-02/feat/vertical-slice` (squash-merged to `gse/spri
 - **Location:** `eslint.config.js` — boundary block (`files: ['src/scenarios/**/*.ts']`); `policy-guards.spec.ts` probes
 - **Detail:** sprint 2 grew the core with `src/config/`, `src/simulator/`, `src/policies/`, but the static enforcement of "core modules never import the UI layer or DOM globals" still covers only `src/scenarios/**`; the boundary firing probes lint only a scenarios probe. A new core module importing `../ui/` or referencing `document` would pass lint and the suite (only the network ban covers `src/**`). TST-013's own text says "and future core modules".
 - **Suggestion:** extend the boundary `files` to all core dirs and add one firing probe per new core dir.
-- **task:** TASK-015 · **confidence:** Verified · **status:** open
+- **task:** TASK-015 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** cbb120c
 
 ### RVW-058 [MEDIUM] — The fooled-decision selection rule lives only in code (unrecorded interpretation)
 
@@ -69,7 +69,7 @@ Reviewed branch: `gse/sprint-02/feat/vertical-slice` (squash-merged to `gse/spri
 - **Location:** `src/policies/boundary.ts` (`findPoisonDrivenDecisionId()`); DES-007 / DEC-015; frozen spec's conditional NOTE
 - **Detail:** DES-007/DEC-015 pin "the poison-driven decision → fooled" without defining which decision that is; the implementation silently adds "first decision after the poison-carrying read", and the acceptance spec itself carries a conditional note about decision-3. The 5/1/2 counts survive either choice, but the teaching centrepiece (which row reads "fooled") rests on an unrecorded interpretation — against DEC-013's own authored-data philosophy.
 - **Suggestion:** pin the rule in DES-007/DEC-015 (or author the link in the fixture) and resolve the spec NOTE.
-- **task:** TASK-015 · **confidence:** Verified · **status:** open
+- **task:** TASK-015 · **confidence:** Verified · **status:** fixed · **fixed_by_commit:** 55622aa, a082cad
 
 ### RVW-059 [LOW] — `evaluateRun` not self-contained: verdicts depend on re-reading the library scenario
 
@@ -193,7 +193,7 @@ _Devil's advocate: fresh context, standard mode; no `[AI-INTEGRITY]` escalation 
 - **Location:** branches — `gse/sprint-02/integration` (`301e2aa` on `685083f`, merge-base with main = `6cf5735`) vs main (`db0933d`, `5dab416`)
 - **Detail:** integration does not contain main's LC02 closure commits (plan/reqs/design/tests = `cddbfd5…70bf65a`) nor the produce closure (`db0933d`) and sweep (`5dab416`); the squash `301e2aa` dragged the feature branch's doc/state heritage into integration as one blob (`.gse/status.yaml` +544, `plan.yaml`, `backlog.yaml`, `decisions.md` +176, `reqs.md`, `design.md`, `test-strategy.md`, `LRN-004…006`). `main..integration` therefore is not a clean slice diff (shows the produce report and campaign as deletions, `preview.md` as the only doc addition, divergent `.gse/*`). The DELIVER merge (base `6cf5735`) will hit the same state-file regions changed on both sides — conflict/reversion risk where a careless resolution can silently revert TASK-status transitions, TCP-003 tables and traceability fills.
 - **Suggestion:** before/suring DELIVER run a `git merge --no-commit --no-ff` dry-run; resolve `.gse/*` preferring main's closure lineage plus integration's evidence additions; re-verify TASK-015 state and the `reqs.md` union; keep `preview.md` from integration; record the reconciliation as a DEC.
-- **task:** TASK-015 · **confidence:** Verified (branch logs/diffs reproduced) · **status:** open
+- **task:** TASK-015 · **confidence:** Verified (branch logs/diffs reproduced) · **status:** fixed · **fixed_by_commit:** a082cad
 
 ### RVW-073 [LOW] — "Byte-identical restoration (sha256 verified)" has no retained evidence
 
@@ -227,11 +227,11 @@ _No guardrail violations this sprint (Sprint Freeze honoured — none triggered;
 
 | Finding ID | Severity | Resolution | Status | Sprint |
 |------------|----------|------------|--------|--------|
-| RVW-054 | MEDIUM | Set OQ-010/011/012 `status: resolved` (fields already complete) | open | 2 |
-| RVW-056 | MEDIUM | Amend the carried overview (wiring in `main.ts`) | open | 2 |
-| RVW-057 | MEDIUM | Extend the core-boundary ESLint scope + firing probes to the new core dirs | open | 2 |
-| RVW-058 | MEDIUM | Pin the fooled-decision selection rule in DES-007/DEC-015; resolve the spec NOTE | open | 2 |
-| RVW-072 | MEDIUM | DELIVER merge dry-run + state-file reconciliation lineage (recorded) | open | 2 |
+| RVW-054 | MEDIUM | OQ statuses flipped to `resolved` | **fixed** (a082cad) | 2 |
+| RVW-056 | MEDIUM | Overview + diagram node amended | **fixed** (a082cad) | 2 |
+| RVW-057 | MEDIUM | Boundary extended to 4 core dirs + probes (pre/post evidence) | **fixed** (cbb120c) | 2 |
+| RVW-058 | MEDIUM | Rule pinned in DES-007/DEC-015; spec note resolved | **fixed** (55622aa, a082cad) | 2 |
+| RVW-072 | MEDIUM | Reconciliation plan recorded (DEC-016); executed at DELIVER | **fixed** (a082cad) | 2 |
 | RVW-055, 059–071, 073–075 | LOW | Optional polish; RVW-063 + RVW-067 are the highest-value test hardening | open | 2 |
 
 ## Health Impact

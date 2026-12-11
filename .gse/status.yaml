@@ -1351,8 +1351,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:review"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:55:21Z"            # ISO 8601 timestamp
+last_activity: "/gse:fix"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:57:53Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1382,13 +1382,17 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:55:21Z"
     sprint: 2
     notes: "Sprint-2 review — 6 perspectives + devil's advocate (isolated); 22 findings (0H/5M/17L, RVW-054…075); TASK-015 → fixing; FIX inserted; health 7.5 → 7.0 (expected post-review dip); DA flagged the DELIVER merge-reconciliation item (RVW-072)"
+  - activity: fix
+    completed_at: "2026-12-11T08:57:53Z"
+    sprint: 2
+    notes: "5 MEDIUMs fixed — RVW-054 (OQ statuses), RVW-056 (overview), RVW-057 (core boundary + probes, pre/post evidence), RVW-058 (rule pinned in DES-007/DEC-015 + spec note), RVW-072 (DELIVER reconciliation plan, DEC-016); 17 LOWs carried; TASK-015 → done; review_findings_open → 0; suite 79/79 + lint green after the fix"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot: {TASK-002: open, TASK-003: open, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: open}   # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
 
 # Review findings counter (used by hooks)
-review_findings_open: 5
+review_findings_open: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
