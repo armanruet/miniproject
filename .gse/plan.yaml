@@ -39,12 +39,15 @@ workflow:
     - activity: design
       completed_at: "2026-12-11T08:05:40Z"
       notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (MEDIUM mechanized — ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-11T08:13:37Z"
+      notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs parked as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:05:40Z"
+  last_evaluated: "2026-12-11T08:13:37Z"
   scope_changes: []
   alerts: []
 

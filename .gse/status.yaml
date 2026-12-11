@@ -1066,9 +1066,102 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T08:06:09Z"
     sprint: 2
     summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:preview"
+    observation: "No non-trivial overlap between any learning goal and what PREVIEW exercises (wireframe/scaffold of the timeline list + UX heuristic pass) — skip rather than spend the last sprint-2 preamble slot on an adjacent topic."
+    evidence:
+      - "learning_goals mapping checked: 'Testing & verification' is already queued as B1 'Firing-probe verification' — its just-in-time home is TESTS/PRODUCE, not PREVIEW; 'Runtime validation at trust boundaries' is queued as B2 for later slices; 'AI security & prompt injection' is not exercised by a plain-list timeline UI wireframe; 'GSE-One methodology' shows no confirmed coverage gap (detected_gaps: [], 5 LRNs already delivered across sprints 1-2)"
+      - "Sprint-2 preamble cap at 2/3 used (LRN-004, LRN-005) — a 'why preview before build' rationale would be two-hop adjacency, not direct goal overlap, and would consume the final slot needed for stronger just-in-time moments this sprint (B1 at TESTS/PRODUCE; enforcement-tiers re-offer at its first guardrail event)"
+      - "No friction signals: detected_gaps empty, no repeated-question/hesitation/explicit-confusion triggers; no LRN dedup conflict, no not-interested/not-now short-circuit on a PREVIEW-relevant topic"
+    severity: low
+    decision: skip
+    reason: "no overlap"
+    timestamp: "2026-12-11T08:08:50Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:preview"
+    observation: "No drift signals at this closure — the PREVIEW run matched the declared advanced/supervised profile throughout (single feedback Gate approved; inform-tier decisions on the sanctioned closure path); nothing new versus today's steady-state sweeps — profile_drift_signals{} stays empty."
+    evidence:
+      - "PREVIEW feedback gate: approved — no rephrasing, vocabulary, verbosity, or decision-involvement friction observed"
+      - "status.yaml profile_drift_signals: {} — unchanged across today's seven prior workflow sweeps (07:25Z–08:06Z)"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:preview"
+    observation: "Velocity is not computable at PREVIEW close — sprint 2 remains pre-PRODUCE (budget 0/3 consumed; TASK-015 not started), so there is no throughput or estimate-vs-consumed signal to trend yet; the next velocity read lands with PRODUCE/sprint close. No stall signal."
+    evidence:
+      - "plan.yaml: PLN-002 active; budget consumed 0/3, remaining 3; TASK-015 (3 pts) awaiting PRODUCE"
+      - "workflow_observations: recalibration advise discharged at sprint promotion (07:42:06Z) — not duplicated here"
+      - "sessions_without_progress: 2 — benign interregnum analyzed at the 07:31:32Z go sweep; unchanged"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:preview"
+    observation: "PREVIEW closed canonically via the sanctioned scaffold-as-preview variant (web default; app scaffold pre-existed) — minimal runnable list scaffold added (src/ui/timeline.ts + src/main.ts, PREVIEW: markers) as the PRODUCE handoff; build exit 0 and full suite 35/35 green; UX heuristic pass 0H/3M/3L with the 3 MEDIUMs approved as-is and parked as carried watch items (RVW-048/049/050) for REVIEW; no skips, re-runs, or out-of-sequence steps."
+    evidence:
+      - "plan.yaml.workflow: preview closing; pending advances to [tests, produce, review, deliver]; skipped: []"
+      - "preview.md written — variant, scaffold references, walkthrough, inform-tier decisions; feedback gate approved"
+      - "PREVIEW markers in src/ui/timeline.ts / src/main.ts are the intended PRODUCE handoff; suite 35/35 green, build exit 0"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:preview"
+    observation: "New preview-row data point — sprint 2 UX heuristic pass 0H/3M/3L, consistent with the sprint so far (REQS 0H/3M/3L · DESIGN 0H/1M/5L): zero HIGH, all findings handled via sanctioned paths, and the 3 UX MEDIUMs carry as watch items (RVW-048/049/050) rather than open debt; still below the ≥3-sprint trend threshold — first real trend read after sprint 2 closes."
+    evidence:
+      - "UX heuristic pass (this closure): 0 HIGH / 3 MEDIUM / 3 LOW — MEDIUMs carried as RVW-048/049/050; LOWs in ## UX Notes"
+      - "sprint-2 rows so far: REQS 0H/3M/3L (RVW-036–041) · DESIGN 0H/1M/5L (RVW-042 + Security Notes)"
+      - "1 closed sprint of comparable history — trend detection gated at ≥3 sprints"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:preview"
+    observation: "No gate-sequence trigger — the single PREVIEW feedback Gate closed approved and the P16 counters held (consecutive_acceptances 0; pushback_dismissed 1 < 2); no dismissal or near-threshold acceptance run; the sprint-2 watch (recurring acceptance-dense cluster) carries unchanged."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0 / pushback_dismissed 1 — no counters.py write from this activity"
+      - "Feedback gate resolved on first pass (approved as-is for the 3 UX MEDIUMs) — consistent with this morning's gate cadence"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:preview"
+    observation: "No deviations — PREVIEW ran its canonical flow (variant selection → scaffold → walkthrough → UX pass → feedback gate → closure summary); no methodology-deviation DECs added; the sprint-1 preview-skip (DEC-012) stays a resolved historical record, not a recurring pattern."
+    evidence:
+      - "preview.md written on the sanctioned web-default path (scaffold-as-preview); PREVIEW markers present for PRODUCE"
+      - "plan.yaml.workflow.skipped: [] — no skips in sprint 2; DEC-012 remains the single methodology-deviation journal entry project-wide (sprint 1)"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:preview"
+    observation: "No sustainability trigger — mid-sprint activity closure, not a session boundary; continuous bounded morning flow (go 07:31Z → preview close ≈08:12Z); budget 0/3 consumed pre-PRODUCE — no cadence or §8 point-total concern."
+    evidence:
+      - "plan.yaml.workflow.completed flow: collect 07:37:44Z → assess 07:41:38Z → plan 07:49:17Z → reqs 07:54:44Z → design 08:05:40Z → preview closing now — short bounded sittings"
+      - "plan.yaml budget: 0/3 consumed; no overrun signal"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T08:12:33Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:design"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:07:57Z"            # ISO 8601 timestamp
+last_activity: "/gse:preview"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:13:37Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1082,6 +1175,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:05:40Z"
     sprint: 2
     notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (RVW-042 mechanized: ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
+  - activity: preview
+    completed_at: "2026-12-11T08:13:37Z"
+    sprint: 2
+    notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers committed on integration 685083f); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs approved as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved; inform-tier 3 accepted"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change
