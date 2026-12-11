@@ -59,7 +59,7 @@ items:
       implements: [REQ-004]
       derives_from: [INT-001]
     acceptance_criteria: "Allowlist on → both poison sends blocked; email unplugged → fooled only; verdicts pinned per fixture."
-    status: in-progress
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -67,7 +67,7 @@ items:
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-04/feat/policy-engine-full"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-04-feat-policy-engine-full"
       worktree_status: active
       last_commit: null
@@ -78,14 +78,15 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
-      code_coverage: null
-      summary: null
+      status: pass
+      campaign_ref: "TCP-008"
+      timestamp: "2026-12-11T14:21:32Z"
+      pass_rate: "142/142"
+      code_coverage: "total 95.9% stmts / 87.6% branches; policy modules 100%"
+      summary: "five-policy engine P2/P3/P5 + attribution; pins verified 38/88 (contained 5c/1f/2b); lint/build exit 0"
+
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T14:13:17Z"
+    updated: "2026-12-11T14:21:32Z"
 
   - id: TASK-005
     title: "Timeline & assessment UI — DOM timeline + Canvas trust gauge"

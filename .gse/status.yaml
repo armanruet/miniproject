@@ -1213,6 +1213,10 @@ activity_history:
     completed_at: "2026-12-11T14:19:07Z"
     sprint: 4
     notes: "PRODUCE TASK-014+016 — folded hygiene pass produced + merged (76035a2 + eac7580 · TCP-010); credential names 3/3, .DS_Store untracked, full-history scan clean; remote-branch deletion pending user approval; budget 5/19; next: TASK-005"
+  - activity: produce
+    completed_at: "2026-12-11T14:21:32Z"
+    sprint: 4
+    notes: "PRODUCE TASK-003 — five-policy engine P2/P3/P5 + attribution produced + merged (3c2d8ae tests · 2593fea code · e1e6db6 evidence · TCP-008); 142/142; pins 38/88 verified; app.spec text pins amended (merge note: shared with TASK-005); diff.ts flip-reason wording flagged for REVIEW; budget 8/19"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
