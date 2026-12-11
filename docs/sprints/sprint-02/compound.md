@@ -134,7 +134,7 @@ Aligned with compound.md activity §2.1–§2.6 — Axe 2 (Methodology Capitaliz
 _User's learning journey — update notes, competency map, propose next topics.
 Aligned with compound.md activity §3 — Axe 3 (Competency Capitalization) steps._
 
-> **Step 3 coach feed (moment: `compound_axe3_feed`) — ran inline** [Inform, same depth-limit fallback as Axe 2]: `pedagogy`/**propose** — competency review + sprint-3 LEARN proposals drafted below (user gate pending); `profile_calibration`/**skip** — no drift signals; no `/gse:hug --update` warranted. `detected_gaps[]` reviewed — empty, stays empty (no repeated-question/hesitation/confusion signals all sprint).
+> **Step 3 coach feed (moment: `compound_axe3_feed`) — ran inline** [Inform, same depth-limit fallback as Axe 2]: `pedagogy`/**propose** — competency review + sprint-3 LEARN proposals drafted below (gate resolved 2026-12-11 — 1 deep + 3 quick; see §Proactive LEARN Proposals); `profile_calibration`/**skip** — no drift signals; no `/gse:hug --update` warranted. `detected_gaps[]` reviewed — empty, stays empty (no repeated-question/hesitation/confusion signals all sprint).
 
 ### Learning Notes Updated / Created
 
@@ -165,7 +165,7 @@ _Written to `profile.yaml → competency_map.topics` (updates applied 2026-12-11
 
 ### Proactive LEARN Proposals
 
-> **Presented at the Step 3 gate; outcomes pending** (drafted 2026-12-11 — the orchestrator presents the 5-option P14 Gate; nothing below is applied until the user answers).
+> **Presented at the Step 3 gate; outcomes recorded 2026-12-11** — **1 deep** (queued to the first runtime boundary) · **2 quick** (queued to the next delivery moment) · **3 quick** (queued to the sprint-3 static-checks moment) · **4 quick** (queued to the sprint-3 evidence moment). Goals: **no change — 4 kept**. Persisted to `status.yaml → learning_preambles[]`.
 
 1. **Runtime validation at the first boundary** *(carried B2 — still undelivered)* — accepted in the sprint-1 compound and queued as a deep session; sprint 2 did not cross a runtime boundary (no localStorage/report import in this slice, DEC-006 trigger not reached). Deliver at the first boundary — the persistence slice (localStorage, TASK-006) or report import (OQ-009), whichever lands first. Matching goal: *Runtime validation at trust boundaries* · suggested depth: **deep**.
 2. **Merge topology & two-lane delivery** *(new — from RVW-072/DEC-016)* — why a record lane (main) and a code lane (integration) diverge, and the reconciliation drill that puts them back together (dry-run → state-file lineage → re-verify). Grounded in the sprint's one delivery-relevant finding; the drill was executed at v0.2.0 and will recur while both lanes stay split. Matching goal: *GSE-One methodology* · suggested depth: **quick**, at the next delivery moment.
@@ -174,7 +174,7 @@ _Written to `profile.yaml → competency_map.topics` (updates applied 2026-12-11
 
 _Not re-proposed: "the complexity budget" (sprint-0 not-now) — judged covered experientially at the sprint-2 reqs-start and kept deferred unless real friction appears; no `not-interested` flags exist._
 
-**Learning-goals evolution (draft — user gate pending):** proposed **no change** — the four existing goals cover sprint-2's themes (merge topology → *GSE-One methodology*; evidence hygiene → *Testing & verification*; runtime validation stays queued under its own goal). Optional alternative for the gate: add *"Delivery & repository topology"* as a 5th goal if the two-lane drill recurs in sprint 3.
+**Learning-goals evolution (outcome recorded 2026-12-11 — no change applied):** proposed **no change** — the four existing goals cover sprint-2's themes (merge topology → *GSE-One methodology*; evidence hygiene → *Testing & verification*; runtime validation stays queued under its own goal). Not adopted at the gate (remains available): add *"Delivery & repository topology"* as a 5th goal if the two-lane drill recurs in sprint 3.
 
 ## Integration Outcomes
 
@@ -203,7 +203,7 @@ _Not re-proposed: "the complexity budget" (sprint-0 not-now) — judged covered 
 | Items completed               | 1/1 task delivered (TASK-015) · 3/3 pts (100 %) |
 | Complexity consumed           | 3/3 pts (100 %) — front half ≈51 m vs sprint-1 ≈90 m; full close cycle ≈71 m |
 | Review findings resolved      | 5/22 resolved (all MEDIUM, root-caused in-cycle; `fix_attempts` 0); 0 HIGH/CRITICAL; 17 LOW open (optional) |
-| Learning notes generated      | 3 in-sprint (LRN-004/005/006); competency map +3 topics advanced (testable-acceptance, allowlist, firing-probe → practiced); 4 sprint-3 proposals drafted (gate pending) |
+| Learning notes generated      | 3 in-sprint (LRN-004/005/006); competency map +3 topics advanced (testable-acceptance, allowlist, firing-probe → practiced); 4 sprint-3 proposals gate-resolved (1 deep + 3 quick queued) |
 | Health score delta            | 7.5 → 7.5 (7.0 post-review dip recovered at delivery) |
 
 ### Top 3 Takeaways

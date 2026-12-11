@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                        # filled by /gse:hug from VERSION registry at project init
 current_sprint: 2                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -127,6 +127,27 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
 # Reviewed at /gse:compound Axe 3; may seed new learning_goals with user consent.
+  - topic: "Runtime validation at the first boundary (compound proposal 1)"
+    offered_at: "2026-12-11T09:07:52Z"
+    sprint: 2
+    response: "deep — queued to the first runtime boundary"
+    timestamp: "2026-12-11T09:11:08Z"
+  - topic: "Merge topology & two-lane delivery (compound proposal 2)"
+    offered_at: "2026-12-11T09:07:52Z"
+    sprint: 2
+    response: "quick — queued to the next delivery moment"
+    timestamp: "2026-12-11T09:11:08Z"
+  - topic: "Enforcement tiers — specs vs static checks (compound proposal 3)"
+    offered_at: "2026-12-11T09:07:52Z"
+    sprint: 2
+    response: "quick — queued to the sprint-3 static-checks moment"
+    timestamp: "2026-12-11T09:11:08Z"
+  - topic: "Evidence hygiene for verification protocols (compound proposal 4)"
+    offered_at: "2026-12-11T09:07:52Z"
+    sprint: 2
+    response: "quick — queued to the sprint-3 evidence moment"
+    timestamp: "2026-12-11T09:11:08Z"
+
 detected_gaps: []                      # list of { concept, source, occurrences, last_seen, addressed_by_lrn }
 
 # Coach agent — profile-calibration axis (persistent drift signals)
@@ -991,8 +1012,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     count_raw_entries: 9
 
-last_activity: "/gse:deliver"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:59:24Z"            # ISO 8601 timestamp
+last_activity: "/gse:compound"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:11:08Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1030,6 +1051,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:59:24Z"
     sprint: 2
     notes: "v0.2.0 delivered — merge c554565 (DEC-016 reconciliation: 6 record files to main's lineage; code merged clean); tag v0.2.0; branches + worktree cleaned (3 backup tags); release.md + plan-summary.md; plan completed; health 7.5; advisor #1 closed; 17 LOWs + DA notes as known issues"
+  - activity: compound
+    completed_at: "2026-12-11T09:11:08Z"
+    sprint: 2
+    notes: "Sprint-2 capitalization — Axe 1-3; 17 obs → 6 themes (0H/4M/13L, local export); ledger 125→72; competency map +3 practiced; sprint-3 seeded + alignment OK; TASK-015 archived; gate outcomes: 1 deep + 3 quick queued, goals unchanged; DEC-017 ledger fold; phase cursor reconciled LC01→LC03"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change

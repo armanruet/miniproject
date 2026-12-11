@@ -440,3 +440,23 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [PLN-002]
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-017 — Coach-ledger hygiene: one-time fold of the staged sprint-1 entries (T6)
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Inform
+- **Date:** 2026-12-11
+- **Activity:** /gse:compound
+- **Branch:** main
+- **Decision:** Perform a one-time fold of the ~30 staged sprint-1-tagged coach entries (2026-12-11 close-out window: pause/integrate/go/collect/assess moments) into the existing sprint-1 per-axis summaries at the sprint-3 COMPOUND. No re-tag backfill; no immediate extra pass.
+- **Context:** Compound condensation filters by closing-sprint field; the staged sprint-1 entries sit outside every future compound's scope and would stay uncondensed indefinitely (theme T6, sprint-2 methodology feedback; found during the sprint-2 condensation).
+- **Options considered:** (a) fold now via an extra pass — rejected: extra ceremony with no benefit over batching; (b) re-tag backfill into another sprint — rejected: distorts sprint provenance; (c) leave staged — rejected: the audit trail stays noisy and unsummarized in perpetuity.
+- **Rationale:** batching with the next condensation reuses the existing machinery, keeps the self-captured timestamps verbatim, and costs no extra agent time.
+- **Reversibility:** Low cost
+- **Review trigger:** sprint-3 compound closure — verify the staged entries are folded into the sprint-1 summaries.
+- **Traces:**
+  - derives_from: [PLN-002]
+  - impacts: [PLN-003]
+- **Status:** accepted
+- **Decided by:** agent
