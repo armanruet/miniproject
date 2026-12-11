@@ -33,12 +33,15 @@ workflow:
     - activity: plan
       completed_at: "2026-12-11T07:49:17Z"
       notes: "Sprint 2 planned — 3 pts (TASK-015 vertical slice; recut DEC-011); TASK-009 closed (evidence) and RVW-035 DEC-012 at close-out"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-11T07:54:44Z"
+      notes: "3 slice REQs defined + approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; analyst pass RVW-036…041 — 3 MEDIUMs resolved by amendment, 3 LOWs fixed; OQ-010/011/012 → DESIGN); LRN-004 quick session delivered"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T07:49:17Z"
+  last_evaluated: "2026-12-11T07:54:44Z"
   scope_changes: []
   alerts: []
 

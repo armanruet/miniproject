@@ -105,6 +105,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: deep
     lrn_ref: null
     timestamp: "2026-12-11T07:20:57Z"
+  - topic: "Testable acceptance criteria — writing Given/When/Then now that will become the sprint-2 vertical slice's executable validation tests."
+    offered_at: "2026-12-11T07:50:15Z"
+    sprint: 2
+    response: quick
+    lrn_ref: "LRN-004"
+    timestamp: "2026-12-11T07:55:53Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -842,14 +848,133 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T07:42:06Z"
     sprint: 2
     summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:reqs"
+    observation: >-
+      PROPOSE one preamble — "Testable acceptance criteria". Rationale: this is a scheduled re-offer —
+      the sprint-1 not-now ("testable acceptance criteria") was explicitly queued for /gse:reqs at the
+      sprint-1 collect-start note, and the per-sprint not-now suppression expired when sprint 1 closed.
+      Topicality is maximal: REQS is about to write the Given/When/Then acceptance criteria that will
+      become the sprint-2 vertical slice's executable validation tests at TESTS/DELIVER, and the topic
+      matches two learning goals ('GSE-One methodology' and 'Testing & verification'). No LRN exists on
+      the topic; no not-interested flag; sprint-2 pedagogy cap fresh (0/3). Suggested depth: quick
+      (just-in-time, tied to this exact moment; user may escalate via option 2). Trigger: explicit-goal
+      (scheduled re-offer). Not proposed now: (a) "the complexity budget" — judged covered
+      experientially, the user just lived scope-vs-cadence decisions, DEC-011 slice-first selection,
+      advisor ticket #1 and the coach recalibration advise at PLAN, so a preamble adds little (remains
+      deferred); (c) "enforcement tiers" — stays deferred to its first just-in-time guardrail event.
+      Accepted sessions B1 ("Firing-probe verification") and B2 ("Runtime validation at the first
+      boundary") are not topical at REQS — they fire at their own contexts (first probe/test-fire,
+      first runtime boundary).
+      Proposed topic text (exact): "Testable acceptance criteria — writing Given/When/Then now that will
+      become the sprint-2 vertical slice's executable validation tests."
+      Five canonical P14 options for the Gate:
+      (1) Quick overview (5 min) — concise introduction, tied to the acceptance criteria being written in this REQS session;
+      (2) Deep session (15 min) — worked example + practice on this slice's own requirements;
+      (3) Not now — remind me next sprint;
+      (4) Not interested — don't propose this topic again;
+      (5) Discuss — tell me more before I decide.
+    evidence:
+      - "learning_preambles entry (b): 'testable acceptance criteria' answered not-now in sprint 1, with re-offer explicitly scheduled for /gse:reqs"
+      - "Current activity /gse:reqs writes Given/When/Then acceptance criteria for the sprint-2 vertical slice — the exact context the re-offer was queued for"
+      - "learning_goals: 'GSE-One methodology' and 'Testing & verification' both match the topic"
+      - "Sprint-1 not-now suppression is per-sprint scope and has expired; no LRN on the topic; no not-interested flag"
+      - "Sprint-2 pedagogy cap fresh (0/3); detected_gaps: []"
+      - "Complexity-budget topic judged covered experientially (PLAN: scope-vs-cadence decisions, DEC-011 slice-first selection, advisor ticket #1, coach recalibration advise)"
+    severity: low
+    decision: propose
+    timestamp: "2026-12-11T07:50:15Z"
+    sprint: 2
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:reqs"
+    observation: "No calibration drift at this closure — the REQS run produced no rephrasing requests, vocabulary mismatches, or off-profile signals; nothing new versus the same-day steady-state sweeps."
+    evidence:
+      - "REQ-003/004/005 approved after a single quality pass (0 HIGH / 3 MED / 3 LOW, RVW-036–041); no friction signals in the closure context"
+      - "No profile_drift_signals change this session (prior sweeps steady-state)"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:reqs"
+    observation: "Velocity is not computable at REQS close — sprint 2 is still pre-PRODUCE, so there is no throughput or estimate-vs-consumed signal to trend yet."
+    evidence:
+      - "PLN-002 remains at the requirements stage; TASK-015 derived from REQ-003/004/005, not yet started"
+      - "No velocity change versus same-day sweeps"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:reqs"
+    observation: "Workflow executed as planned — all six analyst findings resolved in-activity and the three parked questions (OQ-010/011/012) are queued for DESIGN's Step 0 Open Questions Gate; nothing anomalous to escalate."
+    evidence:
+      - "RVW-036–041: 3 MED resolved by amendment, 3 LOW amended in place — no escalation required"
+      - "OQ-010 (policy subset), OQ-011 (ordering rule), OQ-012 (default config) all resolve_in DESIGN, per the resolution invariant"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:reqs"
+    observation: "Quality is healthy but the series is too short for a trend — first REQS closure of sprint 2 shows 0 HIGH findings with every MED/LOW closed in-activity; no cross-sprint inference possible before ≥3 sprints."
+    evidence:
+      - "RVW-036–041: 0 HIGH / 3 MED / 3 LOW, all resolved within REQS"
+      - "No multi-sprint review series available at this stage"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:reqs"
+    observation: "No engagement trigger — no rubber-stamping or dismissed-pushback signal in this activity; consecutive_acceptances not reported near threshold."
+    evidence:
+      - "REQS approvals closed without P16 engagement flags in the closure context"
+      - "No pushback_dismissed recorded for this closure"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:reqs"
+    observation: "No deviation — canonical REQS flow ran end-to-end (draft → analyst pass → amendments → approval → OQ routing); nothing skipped and nothing improvised."
+    evidence:
+      - "Analyst findings handled by in-place amendment and OQ routing exactly as the Open Questions Resolution Invariant prescribes"
+      - "No methodology-deviation signals reported for this closure"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:reqs"
+    observation: "No sustainability trigger — no long-absence, cadence, or point-budget signal at this closure; consistent with the steady-state pattern observed today."
+    evidence:
+      - "No session-boundary or session-length anomaly reported"
+      - "No budget-pressure signal at the requirements stage of sprint 2"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T07:55:32Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:plan"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T07:49:17Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T07:55:53Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes } — reset at sprint promotion; sprint-1 history archived in plan-summary.md; LC01 collect/assess migrated to plan.yaml.workflow.completed
+activity_history:                      # list of { activity, completed_at, sprint, notes }
+  - activity: reqs
+    completed_at: "2026-12-11T07:55:53Z"
+    sprint: 2
+    notes: "3 slice REQs approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; all Must, deriving TASK-015); analyst pass RVW-036…041 (0H/3M/3L — all resolved: amendments + OQ-011/012 → DESIGN); LRN-004 quick session delivered (preamble accepted)"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change
