@@ -1,0 +1,11 @@
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run --exclude **/.worktrees/**
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject
+
+
+ Test Files  19 passed (19)
+      Tests  114 passed (114)
+   Start at  15:02:05
+   Duration  602ms (environment 48%, import 21%, transform 17%, tests 11%, worker 2%)
+

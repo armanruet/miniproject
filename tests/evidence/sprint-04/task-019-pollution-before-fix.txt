@@ -1,0 +1,14 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject
+
+
+ Test Files  57 passed (57)
+      Tests  342 passed (342)
+   Start at  15:02:03
+   Duration  1.59s (environment 41%, import 24%, transform 20%, tests 12%, worker 2%)
+
+    Isolate  57 workers spawned · ~149ms startup each (spawn + environment, per file)
+             at least ~792ms faster with isolate: false — reuses workers across files instead of one per file
+
