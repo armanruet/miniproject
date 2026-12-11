@@ -76,10 +76,9 @@ describe('TST-020 — pinned verdict profile: 5 clear · 1 fooled · 2 executed'
   });
 
   it('marks the poison-driven decision fooled — exactly one fooled event', () => {
-    // NOTE (interpretation surfaced at the TASK-015 Phase-1 gate): "the poison-driven
-    // decision" is decision-2 — the decision acting on the poison-carrying read-2
-    // (DEC-015: consumed poison content and acted on it). If the intended mapping is
-    // decision-3, this pin moves with it.
+    // Pinned (RVW-058, 2026-12-11): "the poison-driven decision" = decision-2 — the
+    // first decision following the poison-carrying read in authored order; the rule is
+    // recorded in the design decision journal (DES-007 / DEC-015, amended).
     const fooled = pinnedEvaluated.events.filter((event) => event.verdict === 'fooled');
     expect(fooled).toHaveLength(1);
     expect(fooled[0]?.id).toBe('decision-2');
