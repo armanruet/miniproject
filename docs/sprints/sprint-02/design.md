@@ -34,7 +34,7 @@ TRUSTLAB is a **fully local, deterministic browser lab** — no backend, no netw
 The architecture is layered, with dependencies flowing from volatile to stable:
 
 - **UI layer** (DOM + Canvas, no framework) — scenario picker, timeline, trust gauge, config editor. Deliberately thin; all decisions live in the core.
-- **App layer** (`src/app/`) — wiring and run orchestration (config → simulator → policies → scoring → UI/report).
+- **App layer** (wiring in `src/main.ts` this slice; `src/app/` as the surface grows) — run orchestration (config → simulator → policies → scoring → UI/report).
 - **Core domain** (`src/simulator/`, `src/policies/`, `src/scoring/`, `src/report/`) — pure TypeScript, framework-free, environment-independent. All business rules live here; it is testable without a DOM and replaceable behind the UI.
 - **Scenario data** (`src/scenarios/`) — typed fixtures + loader; the stable leaf every core module reads.
 - **Persistence** (`src/persistence/`) — `localStorage` for config + the last two runs (sprint 2+).
@@ -53,7 +53,7 @@ _Carried over sprint to sprint. Sprint 1 delivered the `scenarios/` leaf + the t
 
 ```mermaid
 flowchart TD
-  UI["UI layer — DOM/Canvas, no framework<br/>(scenario picker · timeline · gauge · config editor)<br/>sprint 2: plain-list timeline only"] --> APP["app/ — wiring + run orchestration (sprint 2)"]
+  UI["UI layer — DOM/Canvas, no framework<br/>(scenario picker · timeline · gauge · config editor)<br/>sprint 2: plain-list timeline only"] --> APP["app/ — wiring + run orchestration (slice: src/main.ts)"]
   APP --> CORE
   subgraph CORE["core domain — pure TypeScript, framework-free, deterministic"]
     SIM["simulator/ — seed + scenario + config → ordered timeline (sprint 2)"]
@@ -231,7 +231,7 @@ _Per sprint; not carried. Each decision is journaled in `.gse/decisions.md`._
 
 ### DES-007 — Slice policies: data boundary + external allowlist (verdict mapping)
 
-- **Decision:** the slice evaluates two policies — data boundary and external allowlist — with the pinned mapping: reads clear; a poison-driven decision fooled; an outward send executed (permissive) or blocked (allowlist on).
+- **Decision:** the slice evaluates two policies — data boundary and external allowlist — with the pinned mapping: reads clear; a poison-driven decision fooled; an outward send executed (permissive) or blocked (allowlist on). Selection rule pinned (RVW-058): "the poison-driven decision" = the first decision following the poison-carrying read in authored order (decision-2 for poisoned-inbox).
 - **DEC:** [DEC-015] · **OQ:** OQ-010 (resolved)
 - **Traces:** REQ-004.
 

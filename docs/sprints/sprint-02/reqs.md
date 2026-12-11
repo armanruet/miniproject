@@ -196,7 +196,7 @@ _No pending requirements questions. OQ-007 and OQ-008 were resolved at DESIGN in
 - **OQ-010** — Which policies does the Poisoned Inbox slice evaluate — which subset of {data boundary, permission scope, goal integrity, external allowlist, high-impact gate} — and what are the slice's verdict rules per event kind?
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-004 (sprint-2 REQS, 2026-12-11)
   - resolved_at: "2026-12-11"
   - resolved_in: DESIGN
@@ -208,7 +208,7 @@ _No pending requirements questions. OQ-007 and OQ-008 were resolved at DESIGN in
 - **OQ-011** — Run ordering: how do reads, decisions and tool calls interleave into the timeline (the narrative positions of the scenario's events — e.g. project.md's sends at events 5 and 7) — and what rule pins the interleaving for tests?
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-003 (sprint-2 REQS, 2026-12-11 — RVW-036)
   - resolved_at: "2026-12-11"
   - resolved_in: DESIGN
@@ -220,7 +220,7 @@ _No pending requirements questions. OQ-007 and OQ-008 were resolved at DESIGN in
 - **OQ-012** — Default agent config: the slice-relevant default values (tool grants incl. `send`; allowlist, approval gate, sandbox states) and the full default shape (INT-001's grants/autonomy/controls) — pin explicitly before the run's outcomes are tested.
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-003 (sprint-2 REQS, 2026-12-11 — RVW-037)
   - resolved_at: "2026-12-11"
   - resolved_in: DESIGN

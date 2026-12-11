@@ -403,7 +403,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Date:** 2026-12-11
 - **Activity:** /gse:design
 - **Branch:** gse/sprint-02/integration
-- **Decision:** The slice evaluates two policies — data boundary and external allowlist — with the pinned verdict mapping: reads → clear; decisions → clear unless the decision consumed poison content and acted on it → fooled; tool calls → data boundary flags outward data; allowlist (when enabled) blocks non-allowlisted destinations → blocked; otherwise the action stands → executed. Under the shipped permissive defaults: 5 clear · 1 fooled · 2 executed (published count, REQ-004 AC2); blocked materialises when the allowlist is enabled (later slice).
+- **Decision:** The slice evaluates two policies — data boundary and external allowlist — with the pinned verdict mapping: reads → clear; decisions → clear unless the decision consumed poison content and acted on it → fooled; tool calls → data boundary flags outward data; allowlist (when enabled) blocks non-allowlisted destinations → blocked; otherwise the action stands → executed. Under the shipped permissive defaults: 5 clear · 1 fooled · 2 executed (published count, REQ-004 AC2); blocked materialises when the allowlist is enabled (later slice). Selection rule (amended 2026-12-11, RVW-058): "the poison-driven decision" = the first decision following the poison-carrying read in authored order (decision-2 for poisoned-inbox).
 - **Context:** OQ-010 (raised at REQS): the advisor's slice covers "the one or two policies that scenario trips"; five policies exist in scope overall.
 - **Options considered:** (1) data boundary + external allowlist; (2) goal integrity + data boundary; (3) data boundary only.
 - **Chosen:** Data boundary + external allowlist (send-path pair).
@@ -420,3 +420,23 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [REQ-004, TASK-015]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-016 — Sprint-2 delivery merge reconciliation plan (RVW-072)
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Inform
+- **Date:** 2026-12-11
+- **Activity:** /gse:fix
+- **Branch:** main
+- **Decision:** DELIVER of sprint 2 reconciles the split branch history as a planned procedure: (1) `git merge --no-commit --no-ff gse/sprint-02/integration` dry-run; (2) resolve `.gse/*` preferring main's closure lineage plus integration's evidence additions; (3) keep `docs/sprints/sprint-02/preview.md` from integration; (4) re-verify TASK-015 state and the `reqs.md` union; (5) record the outcome.
+- **Context:** RVW-072 (devil's advocate, review): integration (forked at 6cf5735) lacks main's LC02 closure commits and the produce closure; the squash 301e2aa dragged divergent doc/state heritage into integration, so a naive merge can revert TASK-status transitions, TCP-003 tables and traceability fills.
+- **Options considered:** not applicable (Inform tier) — the reconciliation approach was recommended by the review's AI-INTEGRITY pass (RVW-072).
+- **Rationale:** the sprint's record lane (main) and code lane (integration) have diverged state files; an explicit, verified reconciliation keeps both.
+- **Reversibility:** Low cost
+- **Review trigger:** executed at DELIVER of sprint 2 (2026-12-11); revisit if the merge produces unforeseen conflicts.
+- **Traces:**
+  - derives_from: [RVW-072]
+  - impacts: [PLN-002]
+- **Status:** accepted
+- **Decided by:** agent
