@@ -175,10 +175,11 @@ items:
       implements: [REQ-007, REQ-104]
       derives_from: [INT-001]
     acceptance_criteria: "Allowlist + read-only DB: executed 2 → 0; diff highlights the flipped verdicts with reasons; last two runs kept."
-    status: fixing
+    status: done
     requires_review: true
+    review_findings_fixed: 11
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-11T10:33:35Z"
     origin: user
     origin_ref: "INT-001"
     git:
@@ -201,7 +202,7 @@ items:
       code_coverage: "95.4% stmts / 81.8% branches (gate 60%)"
       summary: "Canonical run TCP-005 — 105/105 specs; diff/validator/persistence + app wiring green; TST-013 diff/persistence firing RED→GREEN; evidence tests/evidence/sprint-03/"
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T10:29:50Z"
+    updated: "2026-12-11T10:33:35Z"
 
   - id: TASK-007
     title: "Report export — self-contained HTML (run A vs B)"

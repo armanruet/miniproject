@@ -1264,8 +1264,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:43:31Z"
     sprint: 3
     summarized: false
-last_activity: "/gse:review"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:29:50Z"            # ISO 8601 timestamp
+last_activity: "/gse:fix"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:33:35Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1303,6 +1303,10 @@ activity_history:
     completed_at: "2026-12-11T10:29:50Z"
     sprint: 3
     notes: "Sprint-3 review — 6 isolated perspectives + DA: 30 findings (0 HIGH / 8 MEDIUM / 22 LOW, RVW-089…118); regression scan 105/105 clean; DA verified all headline claims; TASK-004 → reviewed, TASK-006 → fixing; FIX inserted; health 7.5 → 6.8 (review dip)"
+  - activity: fix
+    completed_at: "2026-12-11T10:33:35Z"
+    sprint: 3
+    notes: "FIX — 11 findings closed (RVW-089…095, RVW-114, RVW-115…117: storage guard, focus retention, single score path, run labels, shipped-path pins, wording); 19 LOWs carried; TASK-006 → done; review_findings_open → 0; suite 114/114; fix tip 6eb2228 on integration"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open
@@ -1320,7 +1324,7 @@ task_status_snapshot:
   TASK-016: open
   TASK-017: open
   TASK-018: open
-review_findings_open: 8
+review_findings_open: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
