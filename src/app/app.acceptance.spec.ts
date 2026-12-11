@@ -27,8 +27,11 @@ function memoryStorage(initial?: Record<string, string>): Storage {
 }
 
 function freshRoot(): HTMLElement {
-  document.body.innerHTML = '<div id="app"></div>';
-  return document.querySelector<HTMLElement>('#app') as HTMLElement;
+  document.body.replaceChildren();
+  const root = document.createElement('div');
+  root.id = 'app';
+  document.body.append(root);
+  return root;
 }
 
 function flipAllowlist(): void {
