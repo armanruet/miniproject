@@ -517,6 +517,90 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T07:25:41Z"
     sprint: 1
     summarized: false
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    observation: "skip — no drift signals (profile_drift_signals stays empty). The sprint-1 close-out tails (compound + integrate) and the pause session-boundary sweep minutes earlier (07:25:41Z) already cleared all observed behavior against the declared advanced/supervised profile; this invocation adds no new behavioral read (recovery check and the live counter write are orchestrator mechanics, not user signals)."
+    evidence:
+      - "status.yaml profile_drift_signals: {}"
+      - "workflow_observations: profile_calibration skips @ sprint_close and @ activity_close:/gse:compound + /gse:integrate (2026-12-10/11)"
+      - "learning_preambles (8): 4× quick / 1× deep / 3× not-now re-offers queued — all consistent with the declared profile"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    observation: "skip — no new velocity data (no active sprint; sprint 1 closed at 3/3 = 100%). sessions_without_progress reads 2 after this invocation — benign interregnum, not a stall: plan.yaml is completed (nothing to stall) and the no-progress sessions were LC03 closure work plus pool record moves (TASK-001/010 archived; TASK-011…014 added), not missed progress. Stale Gate (threshold 3) not applicable. Recalibration of the ≈0.65 h/pt first calibration point (understated by the multi-session compound tail) stays scheduled for the sprint-2 planning gate (axes 3/4/5/8 retrospective sweep at /gse:plan --strategic) — not duplicated here."
+    evidence:
+      - "git diff: status.yaml = sessions_without_progress 1→2 + task_status_snapshot refresh (this invocation's own write)"
+      - "plan-summary.md Outcome Metrics: velocity_points 3/3; findings_per_point 7.33"
+      - "workflow_observations forward notes: 'recalibrate at the sprint-planning gate' (compound-close + pause sweeps)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "skip — recovery check clean: no active worktrees, no stray uncommitted work (the only working-tree delta is this invocation's own live state write — sessions_without_progress + snapshot). Ledger-tracked carries unchanged and user-deferred: 2 stale remote sprint branches (origin/gse/sprint-01/feat/scaffold, origin/gse/sprint-01/integration) + origin/main 8 commits ahead / 0 behind (unpushed since deploy; push at user convenience — TASK-014 tracks the hygiene half). Dependency audit ran this session — no criticals surfaced. No new advise warranted: the compound-close disposition ('tracked, user-deferred') holds."
+    evidence:
+      - "git worktree list: project root only"
+      - "git branch -r: 2 stale sprint branches + origin/main; rev-list origin/main..main = 8, main..origin/main = 0"
+      - "HEAD e09feac (integrate closure); git status delta = the live counter write only"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    observation: "skip — no new quality data since sprint close; the single-point ledger row stands (0 CRITICAL/HIGH all sprint; REQS 0H/1M/6L · DESIGN 0H/3M/3L · TESTS 0 · PRODUCE TCP-001/TCP-002 100% · REVIEW 0H/4M/18L → 4M root-caused fixed, 18L open → now TASK-011; health 7.5, improving). Trend detection needs ≥3 sprints — first trend read lands after sprint 2."
+    evidence:
+      - "review.md (sprint-01): 22 findings RVW-014…035; 4 MEDIUMs fixed with root-cause evidence"
+      - "status.yaml health: 7.5 (last_computed 2026-12-10T15:32:55Z)"
+      - "backlog.yaml: TASK-011 carries the 18 LOWs (priority could, unsized)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    observation: "skip — no gate-sequence trigger: consecutive_acceptances 0, pushback_dismissed 1 (<2). P16 integrity-counter backstop reads stale (5 activity transitions since the last counter write 2026-12-10T15:22:40Z) — informational only: no counting obligation was knowingly skipped, and no engagement signal attaches. Sprint-2 watch stands (recurring acceptance-dense cluster)."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0; pushback_dismissed 1"
+      - "counters_last_write 2026-12-10T15:22:40Z vs 5 transitions since (deliver, deploy, compound, integrate, this /gse:go)"
+      - "workflow_observations: engagement summaries (sprint_close + pause) — watch carried to sprint 2"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    observation: "skip — no new deviations; 0 methodology-deviation DECs project-wide. Sprint-2 planning carries tracked (user call): TASK-009 reconciliation (deploy front-ran its Dockerfile deliverable, bdb0fff) and the RVW-035 preview-skip DEC entry; Axe-2 feedback preserved as a local export by explicit route choice (github.enabled: false — declared config, not a deviation)."
+    evidence:
+      - "plan.yaml.workflow.skipped: [preview]"
+      - "backlog.yaml TASK-009 open; deploy commit bdb0fff carries Traces: TASK-009"
+      - "compound.md Closure Gate Outcome: route = local export (option 1, user decision)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    observation: "skip — no cadence concern: bounded sittings (2026-12-10 ≈2h40 carried the full LC01+LC02 cycle; 2026-12-11 short sessions for the compound/integrate tail and this check-in). The second no-progress session is closure/interregnum work, not over-run or absence. Next calibration point: sprint-2 planning — 3-pt mini-sprint cadence vs the ~7–8-sprint implication of the pool (recorded with mitigation at DELIVER)."
+    evidence:
+      - "activity_history: closure window 2026-12-10T15:43:16Z → 2026-12-11T07:26:59Z (short tail, bounded)"
+      - "status.yaml sessions_without_progress: 2 (benign — no active sprint; increment is this invocation's own)"
+      - "plan-summary.md Risks: course deadline vs 23-pt pool at 3-pt cadence — mitigation: mini-sprint slices"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T07:31:32Z"
+    sprint: 1
+    summarized: false
 
 last_activity: "/gse:integrate"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T07:26:59Z"            # ISO 8601 timestamp
@@ -568,8 +652,8 @@ activity_history:                      # list of { activity, completed_at, sprin
 
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {TASK-001: delivered, TASK-002: open, TASK-003: open, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-010: delivered}   # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
+sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change
+task_status_snapshot: {TASK-002: open, TASK-003: open, TASK-004: open, TASK-005: open, TASK-006: open, TASK-007: open, TASK-008: open, TASK-009: open, TASK-011: open, TASK-012: open, TASK-013: open, TASK-014: open}   # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
 
 # Review findings counter (used by hooks)
 review_findings_open: 0
