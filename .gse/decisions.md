@@ -460,3 +460,43 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - impacts: [PLN-003]
 - **Status:** accepted
 - **Decided by:** agent
+
+### DEC-018 — Sprint-3 budget calibration: widen to 5 points (DEC-003 review trigger)
+
+- **Sprint:** 3
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic
+- **Branch:** main
+- **Decision:** Widen `complexity.budget_per_sprint` 3 → 5 for sprint 3 to hold the config-diff demo whole (TASK-004 + TASK-006 = 5 pts).
+- **Context:** Two consecutive exact 3/3 fills with measured pair effort ≈0.39 h/pt (down from ≈0.65); the recorded next slice (scoring + config-diff) exceeds a 3-pt cut — DEC-003's own review trigger (revisit when mini-sprints prove too small to hold meaningful increments). User decision at the sprint-3 planning gate, coach-advised.
+- **Options considered:** (a) keep 3 pts — rejected: the demo centrepiece cannot fit and the cap no longer binds measured capacity; (b) widen to ≈5 — adopted; (c) wider still — rejected: unmeasured headroom before the deadline.
+- **Rationale:** the deadline leaves roughly one sprint; the strongest remaining demo (config re-run → verdict diff → Contained band) needs both tasks.
+- **Reversibility:** Low cost
+- **Review trigger:** sprint-4 planning (or post-deadline) — reassess against measured effort; revert toward 3 if fills drift with defect pressure.
+- **Traces:**
+  - derives_from: [PLN-002, DEC-003]
+  - impacts: [PLN-003, TASK-004, TASK-006]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-019 — LOW-findings ledger: explicit waiver (sweep-or-drop decision)
+
+- **Sprint:** 3
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan --strategic
+- **Branch:** main
+- **Decision:** Waive both carried LOW sets — TASK-011 (18 findings, RVW-018…034) and TASK-017 (17 findings, RVW-055…075) — as documented known issues; no sweep sprint. Both tasks set `deferred`. A post-course sweep stays optional (RVW-063/067 the cheapest high-value items).
+- **Context:** The sprint-2 close-sweep advise asked for an explicit sweep-or-drop decision at sprint-3 planning; the deadline leaves ≈one sprint and both sets are non-blocking (0 HIGH/CRITICAL across both sprints).
+- **Options considered:** (a) sweep now — rejected: competes with the demo centrepiece for the last sprint; (b) keep pooled (defer again) — rejected: would let the ledger age silently, the exact pattern the advise flagged; (c) explicit waiver — adopted.
+- **Rationale:** explicit acceptance is honest and zero-cost; findings remain traceable (review docs + release notes) and can be swept post-course.
+- **Reversibility:** Low cost
+- **Review trigger:** post-course / sprint-4 — if a sweep happens, reopen TASK-011/017.
+- **Traces:**
+  - derives_from: [PLN-002, RVW-018…034, RVW-055…075]
+  - impacts: [TASK-011, TASK-017]
+- **Status:** accepted
+- **Decided by:** user

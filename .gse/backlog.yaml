@@ -90,22 +90,22 @@ items:
     title: "Scoring & assessment — trust score, bands, violation grouping"
     description: "Weights: executed -30, blocked -5, fooled -2, floor 0. Bands: <50 Compromised, 50–89 Contained, ≥90 Hardened. Assessment groups violations by policy with fooled/blocked/executed counts. Deferred to the next slice per DEC-011 (slice-first ordering — no scoring in sprint 2)."
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: must
     complexity: 2
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Default run: executed 2 → score 40 Compromised; contained config: executed 0, blocked 2, fooled 1 → score 88 Contained."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/feat/scoring-assessment"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -123,7 +123,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T09:25:47Z"
 
   - id: TASK-005
     title: "Timeline & assessment UI — DOM timeline + Canvas trust gauge"
@@ -168,22 +168,22 @@ items:
     title: "Config editor, re-run & verdict diff"
     description: "Edit tool grants (read/send/exec/refund), autonomy and controls (allowlist, approval gate, sandbox, email unplugged). Re-running the same seed yields a diff of verdict changes with reasons; localStorage keeps the last two runs."
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: must
     complexity: 3
     traces:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Allowlist + read-only DB: executed 2 → 0; diff highlights the flipped verdicts with reasons; last two runs kept."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: "INT-001"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/feat/config-diff"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -201,7 +201,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-10T13:03:35Z"
+    updated: "2026-12-11T09:25:47Z"
 
   - id: TASK-007
     title: "Report export — self-contained HTML (run A vs B)"
@@ -322,7 +322,7 @@ items:
 
   - id: TASK-011
     title: "LOW findings cleanup pass — 18 open LOWs (RVW-018…034)"
-    description: "Optional hardening pass over the 18 LOW review findings left open after sprint 1 — typos, doc slips, minor hardening gaps; see docs/sprints/sprint-01/review.md. Sprint-1 Technical Debt row 1, routed by /gse:integrate (2026-12-11)."
+    description: "Optional hardening pass over the 18 LOW review findings left open after sprint 1 — typos, doc slips, minor hardening gaps; see docs/sprints/sprint-01/review.md. Sprint-1 Technical Debt row 1, routed by /gse:integrate (2026-12-11). WAIVED 2026-12-11 — explicit sweep-or-drop decision at sprint-3 planning (DEC-019): accepted as documented known issues; post-course sweep optional."
     artefact_type: code
     sprint: null
     priority: could
@@ -331,7 +331,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "Each of the 18 LOW findings is fixed or explicitly waived; suites, lint and build stay green."
-    status: open
+    status: deferred
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -357,7 +357,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T07:25:29Z"
+    updated: "2026-12-11T09:25:47Z"
 
   - id: TASK-012
     title: "Runtime validator at the first trust boundary (DEC-006 follow-through)"
@@ -517,7 +517,7 @@ items:
 
   - id: TASK-017
     title: "LOW findings cleanup — sprint-2 set (RVW-055…075)"
-    description: "Optional hardening pass over the 17 LOW review findings left open after sprint 2 — test-hardening gaps, doc slips and minor robustness items; see docs/sprints/sprint-02/review.md. RVW-063/067 are the cheapest high-value hardening; RVW-073/074 evidence-hygiene amendments track to TASK-018. Sprint-2 Technical Debt row 1 + close-sweep advise (sweep-or-drop at sprint-3 planning) — routed by /gse:integrate (2026-12-11). Co-decide with TASK-011 (sprint-1 LOW set) at sprint-3 planning."
+    description: "Optional hardening pass over the 17 LOW review findings left open after sprint 2 — test-hardening gaps, doc slips and minor robustness items; see docs/sprints/sprint-02/review.md. RVW-063/067 are the cheapest high-value hardening; RVW-073/074 evidence-hygiene amendments track to TASK-018. Sprint-2 Technical Debt row 1 + close-sweep advise (sweep-or-drop at sprint-3 planning) — routed by /gse:integrate (2026-12-11). Co-decide with TASK-011 (sprint-1 LOW set) at sprint-3 planning. WAIVED 2026-12-11 — explicit sweep-or-drop decision (DEC-019): accepted as documented known issues; post-course sweep optional."
     artefact_type: code
     sprint: null
     priority: could
@@ -526,7 +526,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "Each of the 17 LOW findings is fixed or explicitly waived; suites, lint and build stay green."
-    status: open
+    status: deferred
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -552,7 +552,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T09:12:51Z"
-    updated: "2026-12-11T09:12:51Z"
+    updated: "2026-12-11T09:25:47Z"
 
   - id: TASK-018
     title: "Evidence hygiene — pre/post hashes in the firing protocol + artifact-aware coverage caveats (RVW-073/074)"

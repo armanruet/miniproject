@@ -22,7 +22,7 @@ Reviewed branch: `gse/sprint-02/feat/vertical-slice` (squash-merged to `gse/spri
 | CRITICAL | 0 | 0 | 0 |
 | HIGH | 0 | 0 | 0 |
 | MEDIUM | 5 | 5 | 0 |
-| LOW | 17 | 0 | 17 |
+| LOW | 17 | 0 | 17 (waived 2026-12-11 — DEC-019) |
 | **Total** | **22** | **5** | **17** |
 
 **Perspective convergence (deduped at merge):** the DOM-sink enumeration gap was independently found by two perspectives (security-auditor + code-reviewer); config/DEFAULT_CONFIG mutability by three (architect + code-reviewer + devil's advocate); the unregistered DEC-scoped specs by two (test-strategist + requirements-analyst); the TST-024 count-extraction weakness by two (test-strategist + devil's advocate). No HIGH/CRITICAL findings. **One finding (RVW-072) has a delivery-relevant impact and should be read before DELIVER.** The devil's advocate reproduced the campaign numbers independently (76/76, coverage 100 % statements, 0 jsdom occurrences in the bundle) and verified the ATDD freeze via git — its hunt surfaced no hallucination and no "Verified-but-wrong" claim.

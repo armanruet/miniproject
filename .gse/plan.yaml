@@ -4,79 +4,62 @@
 # This is the AUTHORITATIVE schema — plan.md and spec reference this template.
 
 version: 1
-id: "PLN-002"
-sprint: 2
+id: "PLN-003"
+sprint: 3
 mode: full
-status: completed
-goal: "Sprint 2 — First visible slice: Poisoned Inbox end-to-end (seed 7 → verdicts → plain-list timeline on the page)"
+status: draft
+goal: "Sprint 3 — The config-diff demo: reconfigure → same-seed re-run → verdict diff (score bands; the run flips to Contained)"
 
 tasks:
-  - id: TASK-015
+  - id: TASK-004
     order: 1
+    complexity: 2
+    branch: gse/sprint-03/feat/scoring-assessment
+  - id: TASK-006
+    order: 2
     complexity: 3
-    branch: gse/sprint-02/feat/vertical-slice
+    branch: gse/sprint-03/feat/config-diff
 
 budget:
-  total: 3
-  consumed: 3
-  remaining: 0
+  total: 5
+  consumed: 0
+  remaining: 5
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-11T07:37:44Z"
-      notes: "Sprint-2 opening — internal inventory: 64 project files; sprint-01 complete, sprint-02 seeded; audit 0; git clean"
+      completed_at: "2026-12-11T09:20:11Z"
+      notes: "Sprint-3 opening — internal inventory: 107 project files (src 28 / tests 30 / docs 38); sprint-01+02 complete (v0.2.0 live); sprint-03 seeded; audit 0; 0 runtime deps"
     - activity: assess
-      completed_at: "2026-12-11T07:41:38Z"
-      notes: "Gap analysis — 2/9 covered, 7/9 partial all pooled, 0 new gaps; advisor tickets #1/#2 accepted (DEC-009/010)"
+      completed_at: "2026-12-11T09:21:04Z"
+      notes: "Gap analysis — 4/9 covered (up from 2/9), 5/9 partial all pooled, 0 uncovered, 0 new gaps"
     - activity: plan
-      completed_at: "2026-12-11T07:49:17Z"
-      notes: "Sprint 2 planned — 3 pts (TASK-015 vertical slice; recut DEC-011); TASK-009 closed (evidence) and RVW-035 DEC-012 at close-out"
-    - activity: reqs
-      completed_at: "2026-12-11T07:54:44Z"
-      notes: "3 slice REQs defined + approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; analyst pass RVW-036…041 — 3 MEDIUMs resolved by amendment, 3 LOWs fixed; OQ-010/011/012 → DESIGN); LRN-004 quick session delivered"
-    - activity: design
-      completed_at: "2026-12-11T08:05:40Z"
-      notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (MEDIUM mechanized — ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
-    - activity: preview
-      completed_at: "2026-12-11T08:13:37Z"
-      notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs parked as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved"
-    - activity: tests
-      completed_at: "2026-12-11T08:24:42Z"
-      notes: "Strategy updated (carried; jsdom per-file, 60% scoped) + TST-015…027 derived; TST-027 DOM-sink policy test accepted; auto-review zero triggers; B1 firing-probe quick delivered"
-    - activity: produce
-      completed_at: "2026-12-11T08:40:21Z"
-      notes: "TASK-015 slice produced (ATDD: specs e030cc4 frozen → impl e0b8235); TST-027 + firing evidence (0778d49); TCP-003 — 76/76 green, coverage 100% stmts; budget 3/3"
-    - activity: review
-      completed_at: "2026-12-11T08:55:21Z"
-      notes: "Sprint-2 review — 6 perspectives + DA (isolated); 22 findings (0H/5M/17L, RVW-054…075); TASK-015 → fixing; FIX inserted"
-    - activity: fix
-      completed_at: "2026-12-11T08:57:53Z"
-      notes: "5 MEDIUMs fixed (RVW-054/056/057/058/072); 17 LOWs carried; TASK-015 → done"
-    - activity: deliver
-      completed_at: "2026-12-11T08:59:24Z"
-      notes: "v0.2.0 delivered — merge c554565 (DEC-016 reconciliation); tag v0.2.0; branches + worktree cleaned; plan completed"
-  active: deliver
-  pending: []
+      completed_at: "2026-12-11T09:25:47Z"
+      notes: "Sprint 3 planned — 5 pts (config-diff demo: TASK-004 + TASK-006; budget widened 3→5 per DEC-018); LOW ledger waived (DEC-019); integration branch gse/sprint-03/integration"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T08:57:53Z"
+  last_evaluated: "2026-12-11T09:25:47Z"
   scope_changes:
-    - timestamp: "2026-12-11T08:55:21Z"
-      trigger: review
-      description: "22 findings (0 HIGH / 5 MEDIUM / 17 LOW) → fix inserted"
-      budget_impact: "0"
+    - timestamp: "2026-12-11T09:25:47Z"
+      trigger: plan-budget-calibration
+      description: "Budget widened 3 → 5 (DEC-018, DEC-003 review trigger) to hold the config-diff demo whole"
+      budget_impact: "+2 pts"
   alerts: []
 
 risks:
-  - description: "Course deadline vs remaining scope at a 3-pt cadence — ~7 sprints of remaining work vs the day-6 11:30 target"
+  - description: "Course deadline vs remaining scope — roughly one sprint fits before the day-6 11:30 target; the pool cannot fit either way"
     likelihood: high
-    mitigation: "Slice-first ordering (DEC-011): every sprint delivers a demoable slice; partial delivery stays a demo of the product"
-  - description: "Slice scope creep — the vertical slice could pull scoring/diff/export forward"
+    mitigation: "Slice-first (DEC-011): this sprint is the strongest remaining demo increment (the config-diff centrepiece from project.md); partial delivery expected and demoable"
+  - description: "First runtime boundary crossed — TASK-006 reads/writes localStorage and can receive malformed state"
     likelihood: medium
-    mitigation: "DEC-011 scope boundary: slice = Poisoned Inbox, seed 7, default config, plain-list timeline only; scoring/diff deferred to the next slice"
+    mitigation: "DEC-006 trigger: runtime-validator placement decided at DESIGN (pairs with TASK-012); negative tests at TESTS; B2 deep LEARN session queued for this boundary"
+  - description: "Shared-surface overlap — TASK-004 and TASK-006 both touch src/main.ts / src/ui/"
+    likelihood: medium
+    mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
-created: "2026-12-11T07:49:17Z"
-updated: "2026-12-11T09:18:22Z"
+created: "2026-12-11T09:25:47Z"
+updated: "2026-12-11T09:25:47Z"

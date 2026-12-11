@@ -22,7 +22,7 @@ Reviewed branches: `gse/sprint-01/feat/scaffold` @ `061c8ce` (diff 20 files, +30
 | CRITICAL | 0 | 0 | 0 |
 | HIGH | 0 | 0 | 0 |
 | MEDIUM | 4 | 4 | 0 |
-| LOW | 18 | 0 | 18 |
+| LOW | 18 | 0 | 18 (waived 2026-12-11 — DEC-019) |
 | **Total** | **22** | **4** | **18** |
 
 **Perspective convergence (deduped at merge):** the missing "import-scan spec" was independently found by five perspectives (2a, 2b, 2c, 2d, 2e); the tautological order test by two (2a, 2e); shallow immutability by two (2a, 2d); the implicit Decision→ToolCall link by two (2a, 2d); the version typo by two (2a, 2b); AC3's naming clause by two (2c, 3). No HIGH/CRITICAL findings. TST-004 verified genuinely load-bearing (fails in all three regression directions); ATDD freeze verified (`2072d3d..0d10e33` touched no acceptance spec); coverage reproduced at 100%. **FIX pass (RVW-014…017): all four MEDIUMs fixed — see Resolution Plan.**

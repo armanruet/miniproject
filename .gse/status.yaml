@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                        # filled by /gse:hug from VERSION registry at project init
-current_sprint: 2                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 3                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -1138,71 +1138,80 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:18:19Z"
     sprint: 2
     summarized: false
-last_activity: "/gse:assess"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:21:04Z"            # ISO 8601 timestamp
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    observation: "skip — no drift signals at the boundary: profile_drift_signals{} has stayed empty through the full sprint-2 window (7 closure/promotion sweeps + both compound feeds + the LC03 closes); this go's checks are orchestrator mechanics, not user-behavior reads — nothing new to compare against the declared advanced/supervised profile."
+    evidence: ["status.yaml profile_drift_signals: {} — unchanged since sprint 2 close", "sprint-2 close summary: zero drift across 7 sweeps + both compound feeds (DEC-013/014/015 user-decided; no deferrals under supervised mode)", "learning_preambles: sprint-2 3× quick accepted (cap 3/3, no declines); B2 (deep) queued — consistent with the declared profile"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    observation: "skip — no new velocity data at the sprint-2→3 boundary: two sprints at exact 3/3 fill (100% each); the first real cross-sprint trend read remains gated to after sprint 3 (≥3-sprint threshold) and the budget/deadline recalibration stays staged for the imminent /gse:plan --strategic promotion — not duplicated here. The benign-interregnum thread from the last sweep closes: sessions_without_progress reset 2→0 at this go (TASK statuses had changed)."
+    evidence: ["plan.yaml: PLN-002 status completed; budget 3/3 consumed, remaining 0", "plan-summaries: velocity_points 3/3 (sprint 1) and 3/3 (sprint 2); sprint-2 full close cycle ≈71m", "workflow_observations sprint-2 close summary: 'the 3-sprint advice threshold is not yet reached'", "go closure: sessions_without_progress 2 → 0; task snapshot refreshed (15 items)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "skip — boundary state clean: recovery check clean (no worktrees, no stray work), git baseline OK, npm audit 0, dashboard refreshed; sprint 2 ran the full canonical sequence (no skips, no re-runs) and its frozen plan was left untouched by this go; sync verified 0/0 at this sweep; all carries remain tracked and user-deferred."
+    evidence: ["go bookkeeping commit 5df23c4: 'npm audit 0 vulns · dashboard refreshed · git baseline OK'; sessions_without_progress 2→0 (TASK statuses changed); snapshot refreshed", "git: HEAD 5df23c4; working tree clean; main...origin/main = 0/0 at this sweep", "plan.yaml.workflow.skipped: [] — full sequence; carries unchanged (2 stale remote sprint-01 branches; TASK-011/017 LOW sets)", "integrate-close cosmetic record observations largely resolved (activity_start_sha now cleared with the comment updated; plan-summary deliver row present, updated 09:18:22Z); the plan.yaml frozen-shape half stays logged for the next compound/audit"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    observation: "skip — no new quality data at the boundary: two comparable rows, both 0 CRITICAL/HIGH (sprint-1 REVIEW 0H/4M/18L → sprint-2 0H/5M/17L, 5 MEDIUMs root-caused in-cycle with fix_attempts 0; TCP-003 76/76, coverage 100% stmts); composition stable, no regression flags; the first real trend read lands after sprint 3 (≥3-sprint gate) and the LOW sweep-or-drop call stays staged at sprint-3 planning — not re-advised."
+    evidence: ["docs/sprints/sprint-02/review.md: 22 findings RVW-054…075 (0H/5M/17L)", "test-reports/campaign-2026-12-11-TASK-015.md: TCP-003 76/76; 100% stmts / 90.9% branches; firing probes RED→GREEN", "health 7.5 → 7.0 → 7.5; LOW decision recorded (TASK-011 co-decides with TASK-017 at sprint-3 planning)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    observation: "skip — no gate-sequence trigger at this moment: counters unmoved (consecutive_acceptances 0; pushback_dismissed 1 < 2) and the go itself presented no P16 transitions; the sprint's acceptance-dense cadence was closed on sanctioned paths and characterised at the sprint-2 close; the counter-write staleness remains routed to the Axe-2 export (T6) — tracked, not re-raised."
+    evidence: ["status.yaml counters: consecutive_acceptances 0; pushback_dismissed 1 — unchanged", "counters_last_write 2026-12-10T15:22:40Z — same condition; the go re-flagged it as Inform only (T6 disposition holds)", "workflow_observations sprint-2 engagement summary: no threshold event materialised; watch closed"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    observation: "skip — no deviation: zero methodology-deviation DECs project-wide (DEC-012 remains the sole historical record; DEC-016 is behavioral/Inform); sprint 2 ran the full canonical sequence and this go's checks all passed clean; nothing bypassed or silently skipped."
+    evidence: ["plan.yaml.workflow.skipped: [] — no skip events in sprint 2; the frozen plan (status completed) left untouched", "0 methodology-deviation DECs; DEC-012 sole historical record", "DEC-017 accepted: staged sprint-1-tagged ledger entries fold at sprint-3 compound (review trigger declared) — sanctioned, not a gap"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    observation: "skip — cadence sustainable: sprint 2 ran as three bounded sittings (≈70/86/71m, ≈3h47m) within a single day; this session continues the same bounded day-2 flow as a short check-in; 3-pt mini-sprints sit well inside §8 guidance by deliberate design (DEC-003), and the pool/deadline calibration stays staged at sprint-3 planning — not duplicated."
+    evidence: ["sprint-2 close summary: sittings ≈70/86/71m, bounded; no over-run, no absence", "activity_history: go closure 2026-12-11T09:19:34Z — same-day continuation, short sitting", "plan.yaml.risks: course deadline vs slice-first cadence — mitigation live, carried to sprint-3 planning"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T09:20:37Z"
+    sprint: 2
+    summarized: false
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:25:47Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes }
-  - activity: reqs
-    completed_at: "2026-12-11T07:55:53Z"
-    sprint: 2
-    notes: "3 slice REQs approved (REQ-003 simulator, REQ-004 policy-engine, REQ-005 timeline-ui; all Must, deriving TASK-015); analyst pass RVW-036…041 (0H/3M/3L — all resolved: amendments + OQ-011/012 → DESIGN); LRN-004 quick session delivered (preamble accepted)"
-  - activity: design
-    completed_at: "2026-12-11T08:05:40Z"
-    sprint: 2
-    notes: "Slice design approved — components/interfaces/data (DES-005…007 ↔ DEC-013/014/015; OQ-010/011/012 resolved); security pass 0H/1M/5L (RVW-042 mechanized: ESLint DOM-sink ban + injection-payload spec; LOWs in Security Notes); inform-tier 7 accepted; LRN-005 quick delivered"
-  - activity: preview
-    completed_at: "2026-12-11T08:13:37Z"
-    sprint: 2
-    notes: "Scaffold-as-preview — minimal runnable timeline list (src/ui/timeline.ts + src/main.ts; PREVIEW: markers committed on integration 685083f); build exit 0 + suite 35/35; UX pass 0H/3M/3L (MEDIUMs approved as watch items RVW-048…050; LOWs in UX Notes); feedback gate approved; inform-tier 3 accepted"
-  - activity: tests
-    completed_at: "2026-12-11T08:24:42Z"
-    sprint: 2
-    notes: "Test strategy updated in place (jsdom per-file for the slice's UI specs; 60% target scoped to the new modules; E2E/visual still deferred) + 13 TSTs derived (TST-015…027: simulator ordering/determinism/reasoning/run-identity; policy invariants incl. executed 2; jsdom render suite + injection-payload probe; TST-027 DOM-sink ban policy test accepted); auto-review passes: no triggers (13 < 20; domain not listed as security-sensitive); B1 firing-probe quick delivered (LRN-006)"
-  - activity: produce
-    completed_at: "2026-12-11T08:40:21Z"
-    sprint: 2
-    notes: "TASK-015 slice produced — ATDD (specs e030cc4 frozen → impl e0b8235 → policy+firing 0778d49); TCP-003 76/76 green (coverage 100% stmts, 90.9% branches); TST-026/027 firing checks RED→GREEN; jsdom dev-only; 5 PREVIEW markers replaced; TASK → review; inform-tier 7 pending the gate"
-  - activity: review
-    completed_at: "2026-12-11T08:55:21Z"
-    sprint: 2
-    notes: "Sprint-2 review — 6 perspectives + devil's advocate (isolated); 22 findings (0H/5M/17L, RVW-054…075); TASK-015 → fixing; FIX inserted; health 7.5 → 7.0 (expected post-review dip); DA flagged the DELIVER merge-reconciliation item (RVW-072)"
-  - activity: fix
-    completed_at: "2026-12-11T08:57:53Z"
-    sprint: 2
-    notes: "5 MEDIUMs fixed — RVW-054 (OQ statuses), RVW-056 (overview), RVW-057 (core boundary + probes, pre/post evidence), RVW-058 (rule pinned in DES-007/DEC-015 + spec note), RVW-072 (DELIVER reconciliation plan, DEC-016); 17 LOWs carried; TASK-015 → done; review_findings_open → 0; suite 79/79 + lint green after the fix"
-  - activity: deliver
-    completed_at: "2026-12-11T08:59:24Z"
-    sprint: 2
-    notes: "v0.2.0 delivered — merge c554565 (DEC-016 reconciliation: 6 record files to main's lineage; code merged clean); tag v0.2.0; branches + worktree cleaned (3 backup tags); release.md + plan-summary.md; plan completed; health 7.5; advisor #1 closed; 17 LOWs + DA notes as known issues"
-  - activity: compound
-    completed_at: "2026-12-11T09:11:08Z"
-    sprint: 2
-    notes: "Sprint-2 capitalization — Axe 1-3; 17 obs → 6 themes (0H/4M/13L, local export); ledger 125→72; competency map +3 practiced; sprint-3 seeded + alignment OK; TASK-015 archived; gate outcomes: 1 deep + 3 quick queued, goals unchanged; DEC-017 ledger fold; phase cursor reconciled LC01→LC03"
-  - activity: integrate
-    completed_at: "2026-12-11T09:12:51Z"
-    sprint: 2
-    notes: "Sprint-2 LC03 close — Axe 1: review.custom_checks (3 checks) + TASK-017/018 pooled; Axe 2: GH disabled, local export stands; Axe 3: 4 proposal responses persisted, LRN-001/002/003 callbacks appended; cycle complete"
-  - activity: deploy
-    completed_at: "2026-12-11T09:18:22Z"
-    sprint: 2
-    notes: "Sprint-2 redeploy — pushed main (60dd73a..331d059) so Coolify built v0.2.0; miniproject-v08 rebuilt healthy (HTTP 200); live bundle index-CB3RY5ze.js verified vs old DHlXs2Kx.js; training mode, no cost change"
-  - activity: go
-    completed_at: "2026-12-11T09:19:34Z"
-    sprint: 2
-    notes: "Session start — sprint 2 delivered + capitalized, v0.2.0 live, repo synced; recovery clean; npm audit 0; dashboard refreshed; git baseline OK; progress counter reset 2→0 (TASK statuses changed); proposal: open sprint 3 (collect → assess → plan)"
-  - activity: collect
-    completed_at: "2026-12-11T09:20:11Z"
-    sprint: 2
-    notes: "Sprint-3 opening — internal inventory: 107 project files (src 28 / tests 30 / docs 38 / root 11); sprint-01+02 complete (v0.2.0); sprint-03 seeded (reqs 8 REQs, design, test-strategy); 6 learning notes; 0 runtime deps (audit 0); main clean, 1 record commit ahead; carries: TASK-014/016/017/018 + LOW sweeps"
-  - activity: assess
-    completed_at: "2026-12-11T09:21:04Z"
-    sprint: 2
-    notes: "Sprint-3 opening — gap analysis: 4/9 INT-001 clauses covered (up from 2/9), 5/9 partial all pooled, 0 uncovered, 0 new gaps; slice clauses upgraded (timeline + demoable); carries: TASK-002 (sim coverage), TASK-003 (P1-P5), TASK-004 (scoring), TASK-006 (config editor + persistence), TASK-007 (report); live v0.2.0 evidence at miniproject-v08"
-
-# Stale sprint detection (complexity/session-based, not calendar-based)
+activity_history:
+  - activity: plan
+    completed_at: "2026-12-11T09:25:47Z"
+    sprint: 3
+    notes: "Sprint 3 planned — config-diff demo (TASK-004 + TASK-006, 5 pts; budget widened 3→5 DEC-018); LOW ledger waived (DEC-019); workflow active: reqs; integration branch gse/sprint-03/integration"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open
