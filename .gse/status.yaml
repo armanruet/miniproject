@@ -1453,6 +1453,91 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T10:56:03Z"
     sprint: 3
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no drift signal: the deploy-window interactions (deploy chosen over the proposed compound; adjudicated preflight warnings accepted at the Gate; --port 80 adjudication) are all deliberate, sanctioned-path behavior consistent with the declared advanced/supervised profile; profile_drift_signals{} stays empty."
+    evidence:
+      - "status.yaml profile_drift_signals: {} — unchanged across the full sprint-3 window"
+      - "deploy interactions: operational adjudications on sanctioned paths — no re-ask, simplification request, vocabulary mismatch, or autonomy-handover cluster"
+      - "standing single signal (merge --no-ff over the config squash proposal, 1 of 3) unchanged since deliver close — below threshold"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no velocity movement at this close: deploy moved no points (sprint 3 stands at 5/5 = 100%, third consecutive exact fill); the first ≥3-sprint trend read was discharged at the sprint-close sweep (nominal), and the DEC-018 widened-budget review stays staged for sprint-4 planning — not duplicated here."
+    evidence:
+      - "plan.yaml: budget 5/5 consumed; status: completed; TASK-004 (2 pts) + TASK-006 (3 pts) delivered"
+      - "sprint-close sweep 2026-12-11T10:53:52Z: 'Budget consumed exactly as planned… velocity nominal'"
+      - "deploy: no TASK transitions (backlog snapshot unchanged, 16 items)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:deploy"
+    observation: "advise — Deploy-flow tooling friction recurs: the preflight's benign static-flow false-negative class is now at occurrence #2 (the sprint-2 sweep's conditional disposition 'route to the next Axe-2 export only if it recurs' is triggered), and the port adjudication exposed the same node-vs-static root on a second surface; the version-probe observation belongs to the same deploy-tooling bundle. Meanwhile the sprint-2 'sync discharges at DEPLOY' passive watch resolves cleanly (origin 0/0; push-per-closure cadence held). Route to the sprint-3 /gse:compound Axe-2 export (imminent) as one item — preflight warning-class recurrence #2 (conditional disposition fulfilled), port-default misfire #1, version-probe #1; candidate refinement: teach the preflight the static-nginx flow (suppress the node start-script warning; honor the container EXPOSE / existing app-record port; consider the version check the authoritative post-rebuild verification)."
+    evidence:
+      - "preflight: overall warnings — node_start_script (the recurring element; sprint-2 recorded it as first occurrence with the recurrence condition) + git_clean (resume state write only; remote in sync at 03a5e36) — both adjudicated benign, accepted at the Gate"
+      - "port: preflight node default 3000 vs actual container port 80 (Dockerfile EXPOSE 80; matches the existing app record) — first occurrence, same node-vs-static root; --port 80 passed on adjudication"
+      - "version probe: first poll served the old container (index-CB3RY5ze.js, v0.2.0-era) during the build window — the deploy tool's health poll can pass against the old container while the new build runs (first observation); the Step-6 version check caught it and worked as designed; re-poll confirmed the swap (index-foENZG4F.js, sha256-identical to the local v0.3.0 build)"
+      - "sync: origin/main 0/0 after a81f563; sprint-3 ran a push-per-closure cadence — sprint-2's sync-at-deploy watch closed"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no new ledger row: the deploy's live result is delivery evidence, not quality data (v0.3.0 bundle verified sha256-identical local↔live; healthy HTTP 200). The three-sprint read stands from the close sweep (0 HIGH across s1–s3; health 7.5→7.0→7.4); the LOW-ledger waiver (DEC-019) remains dispositioned — not re-advised."
+    evidence:
+      - "deploy.json: status healthy; last_deploy_at 2026-12-11T12:03:34Z; app miniproject-v08"
+      - "live bundle index-foENZG4F.js (19.4 kB) sha256 == local v0.3.0 build — release integrity confirmed"
+      - "sprint-close sweep 10:53:52Z: three-sprint rows REVIEW 0H/4M/18L · 0H/5M/17L · 0H/8M/22L; density 6.0/pt vs 7.33; 19 LOWs → DEC-019"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no gate-sequence trigger: counters unmoved (consecutive_acceptances 0; pushback_dismissed 1 < 2, expert band 8); the deploy's gates resolved deliberately (adjudicated preflight accepted at the Gate; --port 80 adjudication; deploy-over-compound scheduling choice — active engagement, not rubber-stamping). P16 counter-write staleness stays the tracked Axe-2 export disposition (T6) — not re-raised."
+    evidence:
+      - "status.yaml counters: consecutive_acceptances 0 · pushback_dismissed 1 — unchanged; counters_last_write 2026-12-10T15:22:40Z (T6, tracked)"
+      - "deploy Gate: user accepted the adjudicated warning pair explicitly — deliberate path, no Discuss/rejection/modification cluster"
+      - "scheduling choice (deploy over proposed compound) is a deliberate user call — no default-acceptance streak"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — no deviation: zero methodology-deviation DECs project-wide; deploy is a sanctioned cross-cutting activity and respected the sprint freeze (closure records only — deploy.json + status.yaml cursor; nothing written into frozen PLN-003 scope, backlog, or plan). Scheduling watch, not a deviation: LC03's compound has now been deferred twice (pause 10:56Z, then this deploy 11:55Z) — both deliberate and individually justified (end-of-session; ship v0.3.0 first), no cost observed; a third deferral would cross the pattern threshold."
+    evidence:
+      - "a81f563 scope: .gse/deploy.json + .gse/status.yaml only (resume state + closure cursor) — backlog.yaml / plan.yaml untouched; PLN-003 frozen state preserved"
+      - "0 methodology-deviation DECs; sprint-3 workflow.skipped: [] — no skip events all sprint"
+      - "compound deferrals: pause sweep 10:56:03Z ('pause over opening COMPOUND — scheduling choice, not re-advised'); resume 11:55Z → deploy chosen over the proposed compound"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:deploy"
+    observation: "skip — bounded and sustainable: this deploy sitting ran ≈10 min (resume 11:55Z → close 12:05Z) after a ~1h break (pause 10:56Z), continuing the day's multi-sitting rhythm with no adverse signal; no over-run, no long-absence; the deadline math carries with its recorded slice-first mitigation — not duplicated."
+    evidence:
+      - "checkpoint-2026-12-11-1054 → resume 11:55Z → last_activity_timestamp 12:05:27Z (≈10 min sitting, post-break)"
+      - "pause sweep: 'third activity block today… cumulative day-load noted for the next cadence check' — stands"
+      - "sprint 3: 5 pts in a single ≈92-min window — inside §8 caps; plan.yaml.risks deadline mitigation live"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T12:10:07Z"
+    sprint: 3
+    summarized: false
 last_activity: "/gse:deploy"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T12:05:27Z"            # ISO 8601 timestamp
 
