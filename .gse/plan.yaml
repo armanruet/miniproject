@@ -46,12 +46,15 @@ workflow:
     - activity: preview
       completed_at: "2026-12-11T09:53:17Z"
       notes: "PREVIEW — scaffold-as-preview (cce68a6): editor/score/diff placeholders, build 0 + suite 79/79; UX pass 0H/3M/5L — pins: both-run score labels (RVW-082), order score→violations→editor→diff→timeline (RVW-084); RVW-083 + LOWs → UX Notes"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-11T09:54:35Z"
+      notes: "TESTS — strategy updated (carried; 60% target extends to the new modules) + TST-028…042 derived + TST-013 boundary amendment accepted (scoring/diff/persistence); auto-review zero triggers; posture auto (ATDD)"
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T09:53:17Z"
+  last_evaluated: "2026-12-11T09:54:35Z"
   scope_changes:
     - timestamp: "2026-12-11T09:25:47Z"
       trigger: plan-budget-calibration
@@ -71,4 +74,4 @@ risks:
     mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
 created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T09:53:17Z"
+updated: "2026-12-11T09:54:35Z"
