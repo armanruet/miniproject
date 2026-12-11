@@ -8,6 +8,9 @@ import { evaluateRun } from './policies/evaluate';
 import { scenarioById } from './scenarios';
 import { runScenario } from './simulator/run';
 import { renderTimeline } from './ui/timeline';
+import { renderScorePlaceholder } from './ui/score';
+import { renderEditorPlaceholder } from './ui/editor';
+import { renderDiffPlaceholder } from './ui/diff';
 
 const appRoot = document.querySelector<HTMLElement>('#app');
 
@@ -25,4 +28,10 @@ if (appRoot) {
   const evaluated = evaluateRun(run);
 
   renderTimeline(appRoot, evaluated, { scenarioId: run.scenarioId, seed: run.seed });
+
+  // PREVIEW: sprint-3 scaffold — score / editor / diff section placeholders;
+  // replaced at PRODUCE by the real components (TASK-004 / TASK-006; DES-008/009/010).
+  renderScorePlaceholder(appRoot);
+  renderEditorPlaceholder(appRoot);
+  renderDiffPlaceholder(appRoot);
 }
