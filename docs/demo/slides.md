@@ -55,7 +55,7 @@
 |---------|-------|
 | **Lines of code** (tracked `src/` TypeScript, specs excluded) | **2,470** lines over **39 files** |
 | **Lines of tests** (`*.spec.ts`) | **3,020** lines over **29 files** |
-| **Lines of docs** (tracked Markdown under `docs/`) | **8,568** lines over **69 files** |
+| **Lines of docs** (tracked Markdown under `docs/`) | **8,730** lines over **70 files** |
 
 **Test coverage** — `npx vitest run --coverage` (Vitest 5.1.2 · @vitest/coverage-v8 5.1.2, v8 provider) on the delivered tree — **226/226 tests green**:
 
@@ -109,7 +109,7 @@ $ git ls-files | grep '\.spec\.ts$' | xargs wc -l | tail -1
 
 ```
 $ git ls-files | grep '^docs/.*\.md$' | xargs wc -l | tail -1
-   8568 total
+   8730 total
 ```
 
 **Coverage — TypeScript** (`@vitest/coverage-v8` already present at the vitest version; `npm ls` shows `vitest@5.1.2 └── @vitest/coverage-v8@5.1.2 deduped`; the install check left the tree unchanged):
