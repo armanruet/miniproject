@@ -693,6 +693,32 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Status:** accepted
 - **Decided by:** user
 
+### DEC-031 — REQS guardrail override: TASK-018 (evidence-protocol doc task, no REQ anchor)
+
+- **Sprint:** 4
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:produce
+- **Branch:** gse/sprint-04/docs/evidence-hygiene
+- **Decision:** Proceed with TASK-018 (evidence-hygiene protocol amendment) under the Hard-guardrail Override (spec §9.1 exit): pure documentation task — no REQ exists to trace, and none is warranted (acceptance criteria are objective and backlog-resident; the subject — firing-transcript hygiene — realises RVW-073/074 + LRN-010).
+- **Context:** The "no PRODUCE without REQS" guardrail fits code tasks; this doc task has no natural REQ anchor. User approved the override explicitly at the produce batch gate (2026-12-11).
+- **Options considered:** (a) override and proceed; (b) run REQS first to mint a REQ for process text; (c) defer the task.
+- **Chosen:** (a).
+- **Excluded alternative:** (b) — over-ceremony for a doc amendment; (c) — needlessly keeps a tracker item open.
+- **Rationale:** the deviation stays visible (this DEC); acceptance remains verifiable in the backlog.
+- **Consequence horizon:**
+  - **Now:** doc amended; zero code impact.
+  - **3 months:** the protocol is adopted in LRN-006/test-strategy references.
+  - **1 year:** if doc-only tasks recur without anchors, propose a `doc`-artefact exemption to the guardrail (export candidate).
+- **Reversibility:** Low cost
+- **Review trigger:** the next guardrail review / a recurring doc-task pattern.
+- **Traces:**
+  - derives_from: [TASK-018, RVW-073, RVW-074]
+  - impacts: [TASK-018]
+- **Status:** accepted
+- **Decided by:** user
+
 ### DEC-028 — Report contract: self-contained HTML (static render + embedded JSON data block), deterministic bytes
 
 - **Sprint:** 4

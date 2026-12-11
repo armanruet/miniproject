@@ -20,7 +20,7 @@ items:
       implements: [REQ-003]
       derives_from: [INT-001]
     acceptance_criteria: "Seed 7 + Poisoned Inbox + default config → exactly 8 timeline events (3 reads, 3 decisions, 2 tool calls); re-run → identical events, order, text."
-    status: in-progress
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -28,7 +28,7 @@ items:
     origin_ref: "INT-001"
     git:
       branch: "gse/sprint-04/feat/simulator-full"
-      branch_status: active
+      branch_status: merged
       worktree: ".worktrees/sprint-04-feat-simulator-full"
       worktree_status: active
       last_commit: null
@@ -39,14 +39,15 @@ items:
     deliverable: true
     outcome: null
     test_evidence:
-      status: absent
-      campaign_ref: null
-      timestamp: null
-      pass_rate: null
-      code_coverage: null
-      summary: null
+      status: pass
+      campaign_ref: "TCP-009"
+      timestamp: "2026-12-11T14:22:21Z"
+      pass_rate: "150/150"
+      code_coverage: "src/simulator/run.ts 100% stmts; project 95.4% stmts / 85.1% branches"
+      summary: "four-scenario coverage + determinism matrix (36 new tests, mutant-probed non-vacuity); engine unchanged — honest test-only reconciliation; lint/build exit 0"
+
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T14:13:17Z"
+    updated: "2026-12-11T14:22:21Z"
 
   - id: TASK-003
     title: "Policy engine — P1–P5 evaluated on every event"
@@ -397,7 +398,7 @@ items:
       timestamp: "2026-12-11T14:19:07Z"
       pass_rate: "114/114 (carried suite sanity)"
       code_coverage: null
-      summary: "hygiene — credential names ignored (3/3 check), .DS_Store untracked, full-history scan clean; remote-branch deletion pending user approval"
+      summary: "hygiene — credential names ignored (3/3 check), .DS_Store untracked, full-history scan clean; both stale remote sprint-01 branches deleted with user approval (origin push, 2026-12-11T14:22:36Z)"
 
     created: "2026-12-11T07:25:29Z"
     updated: "2026-12-11T14:19:07Z"
