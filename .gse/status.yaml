@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.0                           # Composite score 0-10
+  score: 7.5                           # Composite score 0-10
   dimensions:
     requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
     test_pass_rate: 10                 # 0-10: % of tests passing
     design_debt: 5.5                   # 0-10: inverse of known shortcuts
-    review_findings: 0.9               # 0-10: ratio of resolved findings
+    review_findings: 4.9               # 0-10: ratio of resolved findings
     complexity_budget: 0.0             # 0-10: budget consumption ratio
     traceability: 10                   # 0-10: % of artefacts with traces
     git_hygiene: 10.0                   # 0-10: branch health
     ai_integrity: 9.2                  # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-11T08:55:21Z"  # ISO 8601 timestamp
+  last_computed: "2026-12-11T08:59:24Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -1351,8 +1351,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:fix"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T08:57:53Z"            # ISO 8601 timestamp
+last_activity: "/gse:deliver"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T08:59:24Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1386,6 +1386,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T08:57:53Z"
     sprint: 2
     notes: "5 MEDIUMs fixed — RVW-054 (OQ statuses), RVW-056 (overview), RVW-057 (core boundary + probes, pre/post evidence), RVW-058 (rule pinned in DES-007/DEC-015 + spec note), RVW-072 (DELIVER reconciliation plan, DEC-016); 17 LOWs carried; TASK-015 → done; review_findings_open → 0; suite 79/79 + lint green after the fix"
+  - activity: deliver
+    completed_at: "2026-12-11T08:59:24Z"
+    sprint: 2
+    notes: "v0.2.0 delivered — merge c554565 (DEC-016 reconciliation: 6 record files to main's lineage; code merged clean); tag v0.2.0; branches + worktree cleaned (3 backup tags); release.md + plan-summary.md; plan completed; health 7.5; advisor #1 closed; 17 LOWs + DA notes as known issues"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 2           # incremented each /gse:go or /gse:resume with no TASK status change

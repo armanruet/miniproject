@@ -485,18 +485,18 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "Running Poisoned Inbox at seed 7 with the default config shows the ordered timeline as a plain list on the page — each event with its policy verdict — plus the executed-actions count."
-    status: done
+    status: delivered
     requires_review: true
     review_findings_fixed: 5
-    delivered_at: null
+    delivered_at: "2026-12-11T08:59:24Z"
     completed_at: "2026-12-11T08:57:53Z"
     origin: advisor
     origin_ref: "https://github.com/armanruet/miniproject/issues/1"
     git:
       branch: "gse/sprint-02/feat/vertical-slice"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-02-feat-vertical-slice"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "0778d4912e33da5d4a8763e3baf0c33fc1a96303"
       uncommitted_changes: 0
     github_issue: 1
@@ -512,7 +512,7 @@ items:
       code_coverage: 100
       summary: "TCP-003 — 76/76 specs green (TST-015…027 + carried suites); coverage 100% stmts/lines; firing checks RED→GREEN for both guards; lint/tsc/build/audit clean"
     created: "2026-12-11T07:47:09Z"
-    updated: "2026-12-11T08:57:53Z"
+    updated: "2026-12-11T08:59:24Z"
 
   - id: TASK-016
     title: "Public-repo credential hygiene — ignore the course file names"

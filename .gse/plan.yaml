@@ -7,7 +7,7 @@ version: 1
 id: "PLN-002"
 sprint: 2
 mode: full
-status: active
+status: completed
 goal: "Sprint 2 — First visible slice: Poisoned Inbox end-to-end (seed 7 → verdicts → plain-list timeline on the page)"
 
 tasks:
@@ -76,4 +76,4 @@ risks:
     mitigation: "DEC-011 scope boundary: slice = Poisoned Inbox, seed 7, default config, plain-list timeline only; scoring/diff deferred to the next slice"
 
 created: "2026-12-11T07:49:17Z"
-updated: "2026-12-11T07:49:17Z"
+updated: "2026-12-11T08:59:24Z"
