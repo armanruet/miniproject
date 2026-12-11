@@ -1264,8 +1264,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:43:31Z"
     sprint: 3
     summarized: false
-last_activity: "/gse:design"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T09:47:58Z"            # ISO 8601 timestamp
+last_activity: "/gse:preview"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T09:53:17Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1283,6 +1283,10 @@ activity_history:
     completed_at: "2026-12-11T09:47:58Z"
     sprint: 3
     notes: "Sprint-3 design — DES-008…011; DEC-022 inputs-only persistence · DEC-023 hand-rolled validator · DEC-024 report-import posture · DEC-025 dbReadOnly; design security pass 0H/1M/2L (RVW-079 closed by amendment); OQ-009/OQ-013 resolved; workflow active: preview"
+  - activity: preview
+    completed_at: "2026-12-11T09:53:17Z"
+    sprint: 3
+    notes: "Sprint-3 preview — scaffold-as-preview (cce68a6); UX pass 0H/3M/5L with 082/084 pinned at the gate, 083 + LOWs in UX Notes; inform-tier 4 accepted; workflow active: tests"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open

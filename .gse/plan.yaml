@@ -43,12 +43,15 @@ workflow:
     - activity: design
       completed_at: "2026-12-11T09:47:58Z"
       notes: "DESIGN — DES-008…011 + DEC-022…025 (persistence inputs-only · hand-rolled validator · dbReadOnly · report-import posture); security pass 0H/1M/2L — RVW-079 closed by amendment, 080/081 noted; OQ-009 + OQ-013 resolved"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-11T09:53:17Z"
+      notes: "PREVIEW — scaffold-as-preview (cce68a6): editor/score/diff placeholders, build 0 + suite 79/79; UX pass 0H/3M/5L — pins: both-run score labels (RVW-082), order score→violations→editor→diff→timeline (RVW-084); RVW-083 + LOWs → UX Notes"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T09:47:58Z"
+  last_evaluated: "2026-12-11T09:53:17Z"
   scope_changes:
     - timestamp: "2026-12-11T09:25:47Z"
       trigger: plan-budget-calibration
@@ -68,4 +71,4 @@ risks:
     mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
 created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T09:47:58Z"
+updated: "2026-12-11T09:53:17Z"
