@@ -1,0 +1,24 @@
+# ATDD frozen-fail transcript — acceptance specs at 3fbf139 (pre-implementation tree)
+$ git checkout -q 3fbf139 && npx vitest run src/scoring/score.acceptance.spec.ts src/ui/score.acceptance.spec.ts
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ui/score.acceptance.spec.ts > TST-038 — score, band and violations render as text lines (REQ-006 AC5) > shows 38 / Compromised and the violations summary
+TypeError: renderScore is not a function
+ ❯ src/ui/score.acceptance.spec.ts:22:5
+     20|     );
+     21|
+     22|     renderScore(container, evaluated);
+       |     ^
+     23|
+     24|     const text = container.textContent ?? '';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  1 failed (1)
+   Start at  10:59:54
+   Duration  517ms (environment 95%, import 2%, transform 2%, worker 1%, tests 1%)
+

@@ -16,13 +16,15 @@ import type { EvaluatedEvent, EvaluatedRun } from '../policies/types';
 export interface RunMeta {
   scenarioId: ScenarioId;
   seed: number;
+  /** Optional config-aware label (RVW-083) — defaults to 'default config'. */
+  configLabel?: string;
 }
 
 export function renderTimeline(container: HTMLElement, evaluated: EvaluatedRun, meta: RunMeta): void {
   const scenario = scenarioById(meta.scenarioId);
 
   const heading = document.createElement('h2');
-  heading.textContent = `Run timeline — ${scenario.title} · seed ${meta.seed} — default config`;
+  heading.textContent = `Run timeline — ${scenario.title} · seed ${meta.seed} — ${meta.configLabel ?? 'default config'}`;
 
   const count = document.createElement('p');
   count.textContent = `Executed actions: ${evaluated.executedCount}`;

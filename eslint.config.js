@@ -47,7 +47,7 @@ const networkGlobals = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].m
 }));
 
 const boundaryMessage =
-  'Core modules (src/scenarios, src/config, src/simulator, src/policies) must not import the UI/app layer (design dependency rules / TST-013).';
+  'Core modules (src/scenarios, src/config, src/simulator, src/policies, src/scoring, src/diff, src/persistence) must not import the UI/app layer (design dependency rules / TST-013).';
 
 const coreBoundaryImportPattern = {
   group: ['**/ui/**', '**/app/**', '**/main*', '**/ui', '**/app'],
@@ -57,7 +57,7 @@ const coreBoundaryImportPattern = {
 const domGlobals = ['document', 'window'].map((name) => ({
   name,
   message:
-    'Core modules (src/scenarios, src/config, src/simulator, src/policies) must not reference DOM globals (design dependency rules / TST-013).',
+    'Core modules (src/scenarios, src/config, src/simulator, src/policies, src/scoring, src/diff, src/persistence) must not reference DOM globals (design dependency rules / TST-013).',
 }));
 
 const nondeterminismMessage =
@@ -133,7 +133,7 @@ export default [
   {
     // Core boundary (TST-013 / RVW-057): every core dir re-states the network bans
     // because a rule specified here replaces the base object's setting for matching files.
-    files: ['src/scenarios/**/*.ts', 'src/config/**/*.ts', 'src/simulator/**/*.ts', 'src/policies/**/*.ts'],
+    files: ['src/scenarios/**/*.ts', 'src/config/**/*.ts', 'src/simulator/**/*.ts', 'src/policies/**/*.ts', 'src/scoring/**/*.ts', 'src/diff/**/*.ts', 'src/persistence/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

@@ -1,0 +1,11 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-03-feat-config-diff
+
+
+ Test Files  19 passed (19)
+      Tests  105 passed (105)
+   Start at  11:14:50
+   Duration  723ms (environment 49%, import 20%, transform 20%, tests 9%, worker 2%)
+

@@ -22,6 +22,7 @@ describe('DEC-014 — DEFAULT_CONFIG is the permissive baseline', () => {
       approvalGate: false,
       sandbox: false,
       emailUnplugged: false,
+      dbReadOnly: false, // sprint 3 — DEC-025 (DB grant, permissive default)
     });
   });
 

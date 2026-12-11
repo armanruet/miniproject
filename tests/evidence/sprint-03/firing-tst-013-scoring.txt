@@ -1,0 +1,24 @@
+# TST-013 firing check — scoring dir (LRN-006 protocol)
+$ git checkout cce68a6 -- eslint.config.js   # pre-extension boundary (no src/scoring entry)
+    104|     for (const dir of CORE_DIRS) {
+    105|       expect(lintCore('export const probe = document.title;', dir).len…
+       |                                                                            ^
+    106|       expect(lintCore('export const w = window;', dir).length).toBeGre…
+    107|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  10:59:52
+   Duration  588ms (import 65%, tests 21%, transform 14%, worker 1%)
+
+
+$ git checkout HEAD -- eslint.config.js      # restore + re-run
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  10:59:53
+   Duration  403ms (import 60%, tests 24%, transform 15%, worker 1%)
+

@@ -1,0 +1,11 @@
+npm notice run trustlab@0.0.0 test
+npm notice run vitest run
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-03-feat-scoring-assessment
+
+
+ Test Files  15 passed (15)
+      Tests  88 passed (88)
+   Start at  10:59:34
+   Duration  711ms (environment 45%, import 24%, transform 20%, tests 9%, worker 3%)
+

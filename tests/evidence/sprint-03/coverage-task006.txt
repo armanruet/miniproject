@@ -1,0 +1,38 @@
+npm notice run trustlab@0.0.0 test:coverage
+npm notice run vitest run --coverage
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-03-feat-config-diff
+      Coverage enabled with v8
+
+
+ Test Files  19 passed (19)
+      Tests  105 passed (105)
+   Start at  11:14:51
+   Duration  802ms (environment 38%, transform 23%, import 20%, worker 11%, tests 8%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.36 |    81.75 |     100 |   95.25 |                   
+ ...g-diff/src/app |   97.95 |    81.81 |     100 |   97.91 |                   
+  app.ts           |   97.95 |    81.81 |     100 |   97.91 | 65                
+ ...-diff/src/diff |   70.58 |    54.54 |     100 |   68.75 |                   
+  diff.ts          |   70.58 |    54.54 |     100 |   68.75 | 33-35,46-50       
+ ...rc/persistence |   87.09 |       82 |     100 |   86.88 |                   
+  persist.ts       |   94.11 |    83.33 |     100 |   94.11 | 30                
+  validate.ts      |   84.44 |    81.81 |     100 |   84.09 | ...48,54,69,73,77 
+ ...f/src/policies |     100 |    89.47 |     100 |     100 |                   
+  boundary.ts      |     100 |    83.33 |     100 |     100 | 32                
+  evaluate.ts      |     100 |     90.9 |     100 |     100 | 49                
+ ...ig-diff/src/ui |     100 |    73.68 |     100 |     100 |                   
+  editor.ts        |     100 |    66.66 |     100 |     100 | 30-36             
+  score.ts         |     100 |       50 |     100 |     100 | 24-57             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95.36% ( 288/302 )
+Branches     : 81.75% ( 121/148 )
+Functions    : 100% ( 55/55 )
+Lines        : 95.25% ( 281/295 )
+================================================================================
