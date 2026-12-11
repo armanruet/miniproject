@@ -7,7 +7,7 @@ version: 1
 id: "PLN-003"
 sprint: 3
 mode: full
-status: draft
+status: active
 goal: "Sprint 3 — The config-diff demo: reconfigure → same-seed re-run → verdict diff (score bands; the run flips to Contained)"
 
 tasks:
