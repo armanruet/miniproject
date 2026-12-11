@@ -1,7 +1,9 @@
 // ESLint flat config — the static checks pinned by the sprint-1 artefacts:
 //   REQ-101 / TST-012 — no network imports or network globals anywhere in src/**
 //   REQ-103 / TST-014 — no ambient nondeterminism (Date.now, Math.random, new Date(), performance.now)
-//   TST-013           — core modules (src/scenarios/**) import no UI modules and reference no DOM globals
+//   TST-013 / RVW-057 — core modules (src/scenarios, src/config, src/simulator, src/policies) import no UI modules and reference no DOM globals
+//   TST-027 / RVW-042 — no HTML-string DOM sinks (innerHTML/outerHTML/insertAdjacentHTML/document.write)
+//                       over src/ui/**, src/app/** and src/main.ts
 // TypeScript sources are parsed with @typescript-eslint/parser; every enforced rule is a core ESLint rule.
 // RVW-015/016 fix: dynamic imports (ImportExpression) and globalThis member access are now covered;
 // the boundary patterns include bare-directory (barrel) specifiers.
@@ -45,7 +47,7 @@ const networkGlobals = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].m
 }));
 
 const boundaryMessage =
-  'Core modules (src/scenarios/**) must not import the UI/app layer (design dependency rules / TST-013).';
+  'Core modules (src/scenarios, src/config, src/simulator, src/policies) must not import the UI/app layer (design dependency rules / TST-013).';
 
 const coreBoundaryImportPattern = {
   group: ['**/ui/**', '**/app/**', '**/main*', '**/ui', '**/app'],
@@ -55,7 +57,7 @@ const coreBoundaryImportPattern = {
 const domGlobals = ['document', 'window'].map((name) => ({
   name,
   message:
-    'Core modules (src/scenarios/**) must not reference DOM globals (design dependency rules / TST-013).',
+    'Core modules (src/scenarios, src/config, src/simulator, src/policies) must not reference DOM globals (design dependency rules / TST-013).',
 }));
 
 const nondeterminismMessage =
@@ -93,6 +95,22 @@ const boundaryDynamicImportSelector = {
   message: boundaryMessage,
 };
 
+// TST-027 / RVW-042: the UI paths must never build HTML from strings — every
+// dynamic write goes through textContent (the injection-payload spec TST-026 is
+// the runtime half of this contract). Covers the direct and computed-member forms.
+const domSinkMessage =
+  'HTML-string DOM sinks are banned in src/ui/**, src/app/** and src/main.ts — render data via textContent (RVW-042 / TST-027).';
+
+const domSinkSelectors = [
+  { selector: "MemberExpression[property.name='innerHTML']", message: domSinkMessage },
+  { selector: "MemberExpression[property.name='outerHTML']", message: domSinkMessage },
+  { selector: "MemberExpression[property.name='insertAdjacentHTML']", message: domSinkMessage },
+  { selector: "MemberExpression[computed=true][property.value='innerHTML']", message: domSinkMessage },
+  { selector: "MemberExpression[computed=true][property.value='outerHTML']", message: domSinkMessage },
+  { selector: "MemberExpression[computed=true][property.value='insertAdjacentHTML']", message: domSinkMessage },
+  { selector: "MemberExpression[object.name='document'][property.name='write']", message: domSinkMessage },
+];
+
 export default [
   {
     files: ['src/**/*.ts'],
@@ -113,9 +131,9 @@ export default [
     },
   },
   {
-    // Core boundary (TST-013): scenarios/** re-states the network bans because a
-    // rule specified here replaces the base object's setting for matching files.
-    files: ['src/scenarios/**/*.ts'],
+    // Core boundary (TST-013 / RVW-057): every core dir re-states the network bans
+    // because a rule specified here replaces the base object's setting for matching files.
+    files: ['src/scenarios/**/*.ts', 'src/config/**/*.ts', 'src/simulator/**/*.ts', 'src/policies/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -130,6 +148,20 @@ export default [
         ...nondeterminismSelectors,
         networkDynamicImportSelector,
         boundaryDynamicImportSelector,
+      ],
+    },
+  },
+  {
+    // DOM-sink ban (TST-027 / RVW-042): the UI/app paths must never build HTML
+    // from strings. Re-states the base restricted-syntax set because a later
+    // object's rule setting replaces it for matching files.
+    files: ['src/ui/**/*.ts', 'src/app/**/*.ts', 'src/main.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...nondeterminismSelectors,
+        networkDynamicImportSelector,
+        ...domSinkSelectors,
       ],
     },
   },

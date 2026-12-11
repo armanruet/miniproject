@@ -1,0 +1,40 @@
+$ npx vitest run src/ui/timeline.acceptance.spec.ts -t "TST-026"
+# Firing check (LRN-006) — TASK-015 phase 2, TST-026 injection probe.
+# STATE: src/ui/timeline.ts temporarily renders the row text via a string sink (innerHTML).
+# EXPECTED: RED — the no-injected-elements assertion fails (an <img> is created from the payload).
+
+npm notice run trustlab@0.0.0 npx
+npm notice run 'vitest' run src/ui/timeline.acceptance.spec.ts -t TST-026
+
+ RUN  v5.1.2 /Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice
+
+ ❯ src/ui/timeline.acceptance.spec.ts (7 tests | 1 failed | 6 skipped) 9ms
+   ❯ TST-026 — an injection payload renders as inert text (1)
+     × renders malicious event text as inert text; no elements are created from data 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ui/timeline.acceptance.spec.ts > TST-026 — an injection payload renders as inert text > renders malicious event text as inert text; no elements are created from data
+AssertionError: expected 'Run timeline — Poisoned Inbox · seed …' to contain '<img src=x onerror="alert(1)">'
+
+Expected: "<img src=x onerror="alert(1)">"
+Received: "Run timeline — Poisoned Inbox · seed 7 — default configExecuted actions: 0read:  — cleardecision: Open the page from the email — alert(2) — fooled"
+
+ ❯ src/ui/timeline.acceptance.spec.ts:144:26
+    142|
+    143|     const renderedText = container.textContent ?? '';
+    144|     expect(renderedText).toContain(IMG_PAYLOAD);
+       |                          ^
+    145|     expect(renderedText).toContain(SCRIPT_PAYLOAD);
+    146|     expect(container.querySelector('img')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  09:38:04
+   Duration  516ms (environment 89%, transform 6%, tests 2%, import 2%, worker 1%)
+
+
+exit: 1

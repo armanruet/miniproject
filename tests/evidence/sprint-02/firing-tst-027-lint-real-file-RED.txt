@@ -1,0 +1,15 @@
+$ npm run lint
+# Firing check (LRN-006) — TASK-015 phase 2, TST-027 ESLint ban on a real guarded file.
+# STATE: src/ui/timeline.ts temporarily carries a string sink.
+# EXPECTED: RED — ESLint flags the sink in the real UI file.
+
+npm notice run trustlab@0.0.0 lint
+npm notice run eslint src
+
+/Users/arman/ai4se/miniproject/.worktrees/sprint-02-feat-vertical-slice/src/ui/timeline.ts
+  38:5  error  HTML-string DOM sinks are banned in src/ui/**, src/app/** and src/main.ts — render data via textContent (RVW-042 / TST-027)  no-restricted-syntax
+
+✖ 1 problem (1 error, 0 warnings)
+
+
+exit: 1
