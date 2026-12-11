@@ -100,7 +100,7 @@ items:
       implements: [REQ-005]
       derives_from: [INT-001]
     acceptance_criteria: "Timeline scrolls and colors events by severity; gauge shows the run's score and band."
-    status: in-progress
+    status: deferred
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -126,7 +126,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T14:18:51Z"
+    updated: "2026-12-11T14:24:37Z"
 
   - id: TASK-007
     title: "Report export — self-contained HTML (run A vs B)"
@@ -179,7 +179,7 @@ items:
       implements: []
       derives_from: [INT-001]
     acceptance_criteria: "Suite green; every pinned fixture assertion deterministic across repeated runs."
-    status: planned
+    status: deferred
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -205,7 +205,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-10T13:03:35Z"
-    updated: "2026-12-11T13:21:43Z"
+    updated: "2026-12-11T14:24:37Z"
 
   - id: TASK-009
     title: "Deploy — multi-stage Dockerfile (Node build → nginx:alpine)"
@@ -336,7 +336,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "REQ-101 offline constraint verified by a network-denied suite run (or equivalent negative check); REQ-002 AC3 wording pinned or amended; both gaps closed."
-    status: in-progress
+    status: deferred
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -362,7 +362,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T07:25:29Z"
-    updated: "2026-12-11T14:23:00Z"
+    updated: "2026-12-11T14:24:37Z"
 
   - id: TASK-014
     title: "Repo hygiene — untrack .DS_Store; delete stale remote sprint branches"
@@ -494,7 +494,7 @@ items:
       implements: []
       derives_from: []
     acceptance_criteria: "Firing protocol retains pre/post hashes in future transcripts; artifact-aware coverage caveats defined and applied at the next test touch."
-    status: planned
+    status: deferred
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -520,7 +520,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-11T09:12:51Z"
-    updated: "2026-12-11T13:21:43Z"
+    updated: "2026-12-11T14:24:37Z"
   - id: TASK-019
     title: "Test-run isolation — exclude `.worktrees/**` from vitest discovery"
     description: "Running `npm test` from the project root with sprint worktrees under `.worktrees/` globs their spec files too (sprint-3 delivery verification: 53 files/307 tests vs 19 files/114 tests clean). Add a vitest `exclude` for `**/.worktrees/**` (or an equivalent root filter). Found at the sprint-3 delivery run."
