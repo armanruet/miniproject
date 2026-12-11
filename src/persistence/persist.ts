@@ -9,7 +9,7 @@ export const STORAGE_KEY = 'trustlab.state';
 
 export type LoadResult = { ok: true; state: PersistedState } | { ok: false; reason: string };
 
-export function loadState(storage: Storage = localStorage): LoadResult {
+export function loadState(storage: Storage): LoadResult {
   let raw: string | null;
   try {
     raw = storage.getItem(STORAGE_KEY);
@@ -32,7 +32,7 @@ export function loadState(storage: Storage = localStorage): LoadResult {
   return { ok: true, state: result.state };
 }
 
-export function saveState(state: PersistedState, storage: Storage = localStorage): boolean {
+export function saveState(state: PersistedState, storage: Storage): boolean {
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(state));
     return true;

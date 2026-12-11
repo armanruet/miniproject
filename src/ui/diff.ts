@@ -5,13 +5,23 @@
  */
 import type { VerdictFlip } from '../diff/types';
 
-export function renderDiff(container: HTMLElement, flips: VerdictFlip[]): void {
+export function renderDiff(
+  container: HTMLElement,
+  flips: VerdictFlip[],
+  meta?: { pairLabel?: string },
+): void {
   const section = document.createElement('section');
   section.id = 'diff';
 
   const heading = document.createElement('h2');
   heading.textContent = 'Verdict diff';
   section.append(heading);
+
+  if (meta?.pairLabel !== undefined) {
+    const pair = document.createElement('p');
+    pair.textContent = meta.pairLabel;
+    section.append(pair);
+  }
 
   if (flips.length === 0) {
     const empty = document.createElement('p');

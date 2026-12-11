@@ -17,7 +17,7 @@ gse:
 
 ## Summary
 
-Branch `gse/sprint-03/feat/config-diff` (5 commits, tip `aab890d`; forked from `gse/sprint-03/integration` @ `c7ccc02`). ATDD: baseline frozen failing (`25ffd96`, incl. two gate-approved amendments — live transcript), implementation turned it green untouched (`f726a84`), canonical-run evidence (`aab890d`). All checks green in the canonical run **TCP-005**:
+Branch `gse/sprint-03/feat/config-diff` (5 commits, tip `aab890d`; forked from `gse/sprint-03/integration` @ `c7ccc02`). ATDD: baseline frozen failing (`25ffd96`, incl. two gate-approved amendments — replay transcript captured at evidence-packaging time), implementation turned it green untouched (`f726a84`), canonical-run evidence (`aab890d`). All checks green in the canonical run **TCP-005**:
 
 | Check | Result |
 |---|---|
@@ -27,7 +27,7 @@ Branch `gse/sprint-03/feat/config-diff` (5 commits, tip `aab890d`; forked from `
 | Carried suites incl. TASK-004 | ✅ |
 | Lint · tsc · build | ✅ exit 0 |
 
-Coverage: **95.4 % statements** (288/302), 81.8 % branches (121/148); new modules 70.6–100 % stmts.
+Coverage: **95.4 % statements** (288/302 — project non-spec incl. `eslint.config.js`; src-only 273/287 = 95.1 %), 81.8 % branches (121/148); new modules 70.6–100 % stmts.
 
 Campaign: `docs/sprints/sprint-03/test-reports/campaign-2026-12-11-TASK-006.md` · Evidence: `tests/evidence/sprint-03/` (TASK-006 set).
 

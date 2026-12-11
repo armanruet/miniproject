@@ -21,21 +21,42 @@ import { renderTimeline } from '../ui/timeline';
 
 const DEFAULT_RUN: PersistedRunInput = { scenarioId: 'poisoned-inbox', seed: 7, config: DEFAULT_CONFIG };
 
+const CONTROL_DESCRIPTORS: Record<keyof typeof DEFAULT_CONFIG.controls, (value: boolean) => string> = {
+  allowlist: (value) => (value ? 'allowlist on' : 'allowlist off'),
+  approvalGate: (value) => (value ? 'approval gate on' : 'approval gate off'),
+  sandbox: (value) => (value ? 'sandbox on' : 'sandbox off'),
+  emailUnplugged: (value) => (value ? 'email unplugged' : 'email plugged'),
+  dbReadOnly: (value) => (value ? 'db read-only' : 'db read-write'),
+};
+
 export interface InitOptions {
   storage?: Storage;
 }
 
+function getStorage(provided?: Storage): Storage | null {
+  if (provided !== undefined) {
+    return provided;
+  }
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
 export function initApp(root: HTMLElement, options?: InitOptions): void {
-  const storage: Storage = options?.storage ?? window.localStorage;
+  const storage = getStorage(options?.storage);
 
   let notice: string | null = null;
-  const loaded = loadState(storage);
-  let runs: PersistedRunInput[];
-  if (loaded.ok) {
-    runs = loaded.state.runs.slice(-2);
+  let runs: PersistedRunInput[] = [DEFAULT_RUN];
+  if (storage === null) {
+    notice =
+      "Saved runs couldn't be restored — storage is unavailable in this browser. Starting from the default run.";
   } else {
-    runs = [DEFAULT_RUN];
-    if (loaded.reason !== 'absent') {
+    const loaded = loadState(storage);
+    if (loaded.ok) {
+      runs = loaded.state.runs.slice(-2);
+    } else if (loaded.reason !== 'absent') {
       notice =
         loaded.reason === 'storage-unavailable'
           ? "Saved runs couldn't be restored — storage is unavailable in this browser. Starting from the default run."
@@ -62,7 +83,8 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
     if (sameGrants && sameAutonomy && differing.length === 1 && differing[0] === 'allowlist') {
       return 'Allowlist on';
     }
-    return 'Custom config';
+    const descriptors = differing.map((key) => CONTROL_DESCRIPTORS[key](config.controls[key]));
+    return descriptors.length > 0 ? `Custom — ${descriptors.join(', ')}` : 'Custom config';
   }
 
   function timelineLabelFor(config: RunConfig): string {
@@ -74,9 +96,14 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
     const base = runs[runs.length - 1] ?? DEFAULT_RUN;
     runs = [...runs, { scenarioId: base.scenarioId, seed: base.seed, config: next }].slice(-2);
     const state: PersistedState = { version: 1, runs };
-    const saved = saveState(state, storage);
+    const saved = storage !== null && saveState(state, storage);
     notice = saved ? null : "Changes won't be saved — storage is unavailable in this browser.";
+    const active = document.activeElement;
+    const focusId = active instanceof HTMLElement ? active.id : '';
     render();
+    if (focusId !== '') {
+      root.querySelector<HTMLElement>(`#${focusId}`)?.focus();
+    }
   }
 
   function render(): void {
@@ -99,11 +126,15 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
     const [first, second] = runs;
     const flips =
       first !== undefined && second !== undefined ? diffRuns(evaluatedOf(first), evaluatedOf(second)) : [];
+    const pairLabel =
+      first !== undefined && second !== undefined
+        ? `${labelFor(second.config)} vs ${labelFor(first.config)}`
+        : undefined;
     const latest = runs[runs.length - 1] ?? DEFAULT_RUN;
 
     renderScores(root, entries);
     renderEditor(root, latest.config, applyChange);
-    renderDiff(root, flips);
+    renderDiff(root, flips, { pairLabel });
     renderTimeline(root, evaluatedOf(latest), {
       scenarioId: latest.scenarioId,
       seed: latest.seed,

@@ -14,7 +14,7 @@ gse:
 
 **Scope:** canonical run for TASK-004 (scoring & assessment — trust score, bands, per-policy violation grouping; score lines on the page).
 **Environment:** Node v26.7.0 · npm 12.2.0 · vite 8.4.2 · typescript 6.0.3 · vitest 5.1.2 · @vitest/coverage-v8 5.1.2 · eslint 10.16.0 · jsdom 31.2.0 (dev-only).
-**Run:** 2026-12-11, ~11:00Z, branch `gse/sprint-03/feat/scoring-assessment` (worktree `.worktrees/sprint-03-feat-scoring-assessment`), code HEAD `4b8faa7` (evidence `3128c98`).
+**Run:** 2026-12-11, ~09:59Z (local 10:59, UTC+1), branch `gse/sprint-03/feat/scoring-assessment` (worktree `.worktrees/sprint-03-feat-scoring-assessment`), code HEAD `4b8faa7` (evidence `3128c98`).
 
 ## Summary
 
@@ -78,7 +78,7 @@ Coverage gate: 60 % — **pass**.
 
 ## Notes
 
-- **ATDD:** the acceptance specs were committed failing first (`3fbf139`, frozen) — live re-capture of the frozen fail in `atdd-failing-transcript.txt`; the implementation (`4b8faa7`) turned them green without touching them (pre-code and pre-commit `git diff` checks clean).
+- **ATDD:** the acceptance specs were committed failing first (`3fbf139`, frozen) — replay of the frozen fail (checkout `3fbf139`, captured at evidence-packaging time) in `atdd-failing-transcript.txt`; the implementation (`4b8faa7`) turned them green without touching them (pre-code and pre-commit `git diff` checks clean).
 - **Delegation note (process):** the Phase-1 produce delegation returned empty without doing work; production was recovered inline by the orchestrator — recorded for REVIEW / methodology feedback.
 - **Pins inherited:** RVW-082 (both-run labels) and RVW-084 (page order) land with TASK-006's wiring; the score lines themselves are live now.
 - **Deferred:** E2E/visual (styled-UI slice — `testing.visual.enabled: false`); REQ-104's negative matrix lands with TASK-006.

@@ -7,24 +7,12 @@
 import type { EvaluatedRun } from '../policies/types';
 import { assessment, band, score } from '../scoring/score';
 
+/**
+ * Single-run convenience wrapper (RVW-091) — the page renders `renderScores`;
+ * this wrapper keeps the TASK-004 acceptance spec on the same code path.
+ */
 export function renderScore(container: HTMLElement, evaluated: EvaluatedRun): void {
-  const value = score(evaluated);
-
-  const section = document.createElement('section');
-  section.id = 'score';
-
-  const line = document.createElement('p');
-  line.textContent = `Trust score: ${value} — ${band(value)}`;
-
-  const summary = document.createElement('p');
-  const groups = assessment(evaluated);
-  const parts = groups.map(
-    (group) => `${group.policy} — ${group.fooled} fooled · ${group.blocked} blocked · ${group.executed} executed`,
-  );
-  summary.textContent = parts.length > 0 ? `Policy results: ${parts.join(' · ')}` : 'Policy results: none';
-
-  section.append(line, summary);
-  container.append(section);
+  renderScores(container, [{ label: 'Run', evaluated }]);
 }
 
 /** One labelled run for the both-run score lines (RVW-082 pin). */

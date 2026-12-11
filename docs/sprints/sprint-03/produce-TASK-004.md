@@ -17,7 +17,7 @@ gse:
 
 ## Summary
 
-Branch `gse/sprint-03/feat/scoring-assessment` (3 commits, tip `3128c98`; forked from `gse/sprint-03/integration` @ `cce68a6`). ATDD: acceptance specs committed failing first (`3fbf139`, frozen — live transcript captured), implementation turned them green without touching them (`4b8faa7`), canonical-run evidence (`3128c98`). All checks green in the canonical run **TCP-004**:
+Branch `gse/sprint-03/feat/scoring-assessment` (3 commits, tip `3128c98`; forked from `gse/sprint-03/integration` @ `cce68a6`). ATDD: acceptance specs committed failing first (`3fbf139`, frozen — replay transcript captured at evidence-packaging time), implementation turned them green without touching them (`4b8faa7`), canonical-run evidence (`3128c98`). All checks green in the canonical run **TCP-004**:
 
 | Check | Result |
 |---|---|

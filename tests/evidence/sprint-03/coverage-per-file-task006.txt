@@ -30,4 +30,5 @@ Per-file coverage — full suite (coverage-final.json, spec files excluded)
   src/ui/score.ts                                stmts  27/27  (100.0%)  branches  3/6  ( 50.0%)
   src/ui/timeline.ts                             stmts  21/21  (100.0%)  branches  5/5  (100.0%)
 
-TOTAL (src, non-spec): stmts 288/302 (95.4%) · branches 121/148 (81.8%)
+TOTAL (project non-spec, incl. eslint.config.js — src-only = 273/287 = 95.1%): stmts 288/302 (95.4%) · branches 121/148 (81.8%)
+NOTE: rows at 0/0 (type-only or bootstrap artifacts, e.g. main.ts) print "100.0%" by convention and are excluded from the denominator.

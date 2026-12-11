@@ -14,14 +14,14 @@ gse:
 
 **Scope:** canonical run for TASK-006 (config editor — demo subset, same-seed re-run, verdict diff, both-run labels; the first runtime boundary: localStorage inputs-only + hand-rolled validator).
 **Environment:** Node v26.7.0 · npm 12.2.0 · vite 8.4.2 · typescript 6.0.3 · vitest 5.1.2 · @vitest/coverage-v8 5.1.2 · eslint 10.16.0 · jsdom 31.2.0 (dev-only).
-**Run:** 2026-12-11, ~11:15Z, branch `gse/sprint-03/feat/config-diff` (worktree `.worktrees/sprint-03-feat-config-diff`), code `f726a84` (baseline amendments `61a5e4c`/`25ffd96`; evidence `aab890d`).
+**Run:** 2026-12-11, ~10:15Z (local 11:15, UTC+1), branch `gse/sprint-03/feat/config-diff` (worktree `.worktrees/sprint-03-feat-config-diff`), code `f726a84` (baseline amendments `61a5e4c`/`25ffd96`; evidence `aab890d`).
 
 ## Summary
 
 - Executed: 105 in-suite specs across 19 files — the new TST-032…037 + TST-039…042 (17 specs), TST-013's extended probes (diff/persistence dirs), the TASK-004 set, and all carried suites.
 - Passed: 105/105 (100 %); lint clean; `tsc --noEmit` + `npm run build` exit 0.
 - Failed: 0.
-- Code coverage (src, non-spec): statements **95.4 %** (288/302) · branches **81.8 %** (121/148) — gate 60 % **pass**. New modules: `src/app/app.ts` 98.0 % · `src/diff/diff.ts` 70.6 % · `src/persistence/persist.ts` 94.1 % · `src/persistence/validate.ts` 84.4 % · `src/config/controls.ts`, `src/ui/diff.ts`, `src/ui/editor.ts`, `src/ui/score.ts`, `src/ui/timeline.ts` 100 % stmts. Remaining uncovered = defensive error-message arms (REVIEW candidates).
+- Code coverage (project non-spec incl. `eslint.config.js`; src-only 273/287 = 95.1 %): statements **95.4 %** (288/302) · branches **81.8 %** (121/148) — gate 60 % **pass**. New modules: `src/app/app.ts` 98.0 % · `src/diff/diff.ts` 70.6 % · `src/persistence/persist.ts` 94.1 % · `src/persistence/validate.ts` 84.4 % · `src/config/controls.ts`, `src/ui/diff.ts`, `src/ui/editor.ts`, `src/ui/score.ts`, `src/ui/timeline.ts` 100 % stmts. Remaining uncovered = defensive error-message arms (REVIEW candidates).
 - Firing checks (LRN-006): the TST-013 diff/persistence extension proven RED→GREEN — without the two boundary entries the new probes escaped lint (2 failed / 17 passed); restored → 19/19 green (`firing-tst-013-diff-persistence.txt`).
 
 ## Results per test
@@ -83,7 +83,7 @@ Coverage gate: 60 % — **pass**.
 
 ## Notes
 
-- **ATDD:** the baseline was frozen failing (`c5be37f` + two gate-approved amendments — `61a5e4c` label vocabulary, `25ffd96` innerHTML-free fixture helper) at `25ffd96`; the implementation (`f726a84`) turned it green without touching the frozen expectations (pre-code and pre-commit `git diff` checks clean; live frozen-fail transcript `atdd-fail-task006.txt`).
+- **ATDD:** the baseline was frozen failing (`c5be37f` + two gate-approved amendments — `61a5e4c` label vocabulary, `25ffd96` innerHTML-free fixture helper) at `25ffd96`; the implementation (`f726a84`) turned it green without touching the frozen expectations (pre-code and pre-commit `git diff` checks clean; replay frozen-fail transcript `atdd-fail-task006.txt` (checkout `25ffd96`, captured at evidence-packaging time)).
 - **Gate amendments (2, both user-approved pre-implementation):** (1) TST-042's malformed-case assertion aligned to the RVW-082 label vocabulary; (2) the spec's `freshRoot()` helper rebuilt without `innerHTML` — the original tripped TST-027 (lint + source scan) — identical observable behaviour.
 - **Carried spec update:** `default-config.spec.ts` pins `dbReadOnly: false` (DEC-025 contract change).
 - **Deferred:** E2E/visual (styled-UI slice); the write-failure notice variant has a REVIEW-candidate uncovered branch.
