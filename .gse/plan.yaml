@@ -49,17 +49,24 @@ workflow:
     - activity: tests
       completed_at: "2026-12-11T09:54:35Z"
       notes: "TESTS — strategy updated (carried; 60% target extends to the new modules) + TST-028…042 derived + TST-013 boundary amendment accepted (scoring/diff/persistence); auto-review zero triggers; posture auto (ATDD)"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-11T10:16:00Z"
+      notes: "Both tasks produced — TASK-004 (scoring; TCP-004) and TASK-006 (config-diff, persistence; TCP-005); 105/105 specs · coverage 95.4% stmts · budget 5/5; both at review"
+  active: fix
+  pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T10:15:34Z"
+  last_evaluated: "2026-12-11T10:29:50Z"
   scope_changes:
     - timestamp: "2026-12-11T09:25:47Z"
       trigger: plan-budget-calibration
       description: "Budget widened 3 → 5 (DEC-018, DEC-003 review trigger) to hold the config-diff demo whole"
       budget_impact: "+2 pts"
+    - timestamp: "2026-12-11T10:29:50Z"
+      trigger: review
+      description: "Sprint-3 review — 30 findings (0 HIGH / 8 MEDIUM / 22 LOW) → fix inserted"
+      budget_impact: "0"
   alerts: []
 
 risks:
@@ -74,4 +81,4 @@ risks:
     mitigation: "Sequential order (scoring → config-diff) through gse/sprint-03/integration; conflict watch at REVIEW"
 
 created: "2026-12-11T09:25:47Z"
-updated: "2026-12-11T10:15:34Z"
+updated: "2026-12-11T10:29:50Z"

@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.5                           # Composite score 0-10
+  score: 6.8                           # Composite score 0-10
   dimensions:
     requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
     test_pass_rate: 10                 # 0-10: % of tests passing
     design_debt: 5.5                   # 0-10: inverse of known shortcuts
-    review_findings: 4.9               # 0-10: ratio of resolved findings
+    review_findings: 0.0               # 0-10: ratio of resolved findings
     complexity_budget: 0.0             # 0-10: budget consumption ratio
     traceability: 10                   # 0-10: % of artefacts with traces
     git_hygiene: 10.0                   # 0-10: branch health
     ai_integrity: 9.2                  # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-11T08:59:24Z"  # ISO 8601 timestamp
+  last_computed: "2026-12-11T10:29:50Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -1264,8 +1264,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T09:43:31Z"
     sprint: 3
     summarized: false
-last_activity: "/gse:produce"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:15:34Z"            # ISO 8601 timestamp
+last_activity: "/gse:review"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T10:29:50Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -1299,6 +1299,10 @@ activity_history:
     completed_at: "2026-12-11T10:15:34Z"
     sprint: 3
     notes: "TASK-006 produced — editor · re-run · diff + validated persistence (code f726a84, evidence aab890d); ATDD 25ffd96 frozen (2 gate amendments) → green untouched; 105/105, coverage 95.4% stmts; TST-013 diff/persistence firing RED→GREEN; scope 29/29 aligned; TASK-006 → review; both tasks await review"
+  - activity: review
+    completed_at: "2026-12-11T10:29:50Z"
+    sprint: 3
+    notes: "Sprint-3 review — 6 isolated perspectives + DA: 30 findings (0 HIGH / 8 MEDIUM / 22 LOW, RVW-089…118); regression scan 105/105 clean; DA verified all headline claims; TASK-004 → reviewed, TASK-006 → fixing; FIX inserted; health 7.5 → 6.8 (review dip)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open
@@ -1316,7 +1320,7 @@ task_status_snapshot:
   TASK-016: open
   TASK-017: open
   TASK-018: open
-review_findings_open: 0
+review_findings_open: 8
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
