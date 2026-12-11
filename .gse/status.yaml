@@ -1327,6 +1327,69 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T10:36:17Z"
     sprint: 3
     summarized: false
+  - axis: sprint_velocity
+    moment: "sprint_close"
+    observation: "Budget consumed exactly as planned — 5/5 pts (TASK-004 scoring 2 pts + TASK-006 config-diff 3 pts), both tasks delivered in a single ~92-minute session; no scope drift or stall surfaced at close. Velocity nominal; budget calibration DEC-018 already staged for sprint-4 planning review — not re-advised."
+    evidence: ["budget 5/5 (100%) — exact plan match", "TASK-004 (2 pts) + TASK-006 (3 pts) → delivered", "sprint window 09:20 → 10:52Z (~92 min)", "review_rounds 1; fix_rounds 1 — no replan triggered"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "sprint_close"
+    observation: "No downward quality trend: 0 HIGH findings, all in-cycle findings closed (1 review round, 1 fix round), close health recovered 6.8 → 7.4 (three-sprint trend 7.5 → 7.0 → 7.4). Findings density 6.0/pt is this sprint's baseline — no cross-sprint density history to signal a stabilization sprint; carried LOWs sit under DEC-019 (staged, not re-advised)."
+    evidence: ["30 findings: 0 HIGH / 8 MEDIUM / 22 LOW — density 6.0 per point", "11 closed in-cycle: 8 MEDIUM + 3 DA wording corrections", "review_rounds 1; fix_rounds 1", "health trend 7.5 → 7.0 → 7.4; close delta 6.8 → 7.4", "19 carried LOWs → DEC-019 ledger state"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "sprint_close"
+    observation: "Sustainable — 5 pts sits well below spec §8 guidance for any sprint type (foundation 15 / feature 12 / stabilization 8) and was delivered in a single ~92-minute continuous session with close health recovered to 7.4. No long-absence, overwork, or cadence deviation signal."
+    evidence: ["5 pts total for sprint 3", "window 09:20 → 10:52Z (~92 min continuous)", "close health 6.8 → 7.4"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:deliver"
+    observation: "Below drift threshold — no repeated calibration signals this sprint. One signal logged for the drift ledger: user chose merge --no-ff over the config's squash proposal at the merge Gate (1 of the default-3 signals); no /gse:hug --update suggestion warranted yet."
+    evidence: ["merge Gate: no-ff chosen over config squash proposal — 1 preference signal", "no repeated requests for simpler/longer explanations or vocabulary mismatches reported at close", "counters unchanged: consecutive_acceptances 0; pushback_dismissed 1"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:deliver"
+    observation: "Canonical sequence ran end-to-end with no skips or re-runs; the prior fix-close advise (merge → verify-containment → cleanup order) was applied with zero incidents. Both hygiene frictions carry dispositions: vitest .worktrees nested-checkout glob pollution → pooled TASK-019 (1 pt, ad-hoc); protect-main blocks → correct guardrail behavior, agent-sequencing root cause, resolved via the canonical test-reports path. Delivered state fully verified on clean main."
+    evidence: ["sequence: collect → assess → plan → reqs → design → preview → tests → produce → review → fix → deliver — no skips", "DELIVER pre-flight green; dry-run merge-tree exit 0; zero shared files between lanes (DEC-016 lane drill)", "cleanup: 2 worktrees + 3 branches + 4 backup tags — zero incidents", "clean main: 19 files / 114 tests green; lint + build exit 0; transcripts in docs/sprints/sprint-03/test-reports/", "carried v0.2.0 tag pushed alongside v0.3.0 — tag state now consistent"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:deliver"
+    observation: "Engagement healthy — no default-acceptance streak (consecutive_acceptances 0) and the user exercised the merge Gate actively (no-ff chosen over the proposed squash). pushback_dismissed at 1, far below any broader-checkpoint trigger."
+    evidence: ["consecutive_acceptances: 0", "pushback_dismissed: 1", "active user decision at merge Gate (no-ff) — not a default acceptance"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:deliver"
+    observation: "No recurring un-dispositioned deviation at close. Single occurrences recorded for pattern tracking: phase tracker held LC01 across sprint-3's LC02 activities (LC01→LC02 transition missed at reqs closure; corrected to LC03 at delivery); protect-main friction twice (guardrail correct, agent-sequencing root cause); vitest glob → TASK-019. DA step-budget truncation (3rd recurrence) already staged for COMPOUND Axe-2 — not re-advised."
+    evidence: ["current_phase: LC01 stale through LC02 activities; corrected to LC03 at delivery — first recorded occurrence, no prior recurrence", "protect-main: 2 blocks (staging persisted across first block); correct behavior; resolved via canonical path — agent sequencing", "vitest nested-worktree glob: pooled TASK-019 (origin ad-hoc, 1 pt) — dispositioned", "DA step-budget truncation: 3rd recurrence — staged for COMPOUND Axe-2 decision (not re-advised)"]
+    severity: low
+    decision: skip
+    timestamp: "2026-12-11T10:53:52Z"
+    sprint: 3
+    summarized: false
 last_activity: "/gse:deliver"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T10:51:21Z"            # ISO 8601 timestamp
 
