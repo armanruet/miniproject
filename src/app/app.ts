@@ -13,9 +13,13 @@ import type { EvaluatedRun } from '../policies/types';
 import { loadState, saveState } from '../persistence/persist';
 import type { PersistedRunInput, PersistedState } from '../persistence/types';
 import { scenarioById } from '../scenarios';
+import { band, score } from '../scoring/score';
 import { runScenario } from '../simulator/run';
 import { renderDiff } from '../ui/diff';
 import { renderEditor } from '../ui/editor';
+import { renderGauge } from '../ui/gauge';
+import { renderPicker } from '../ui/picker';
+import { renderReportControls } from '../ui/report';
 import { renderScores } from '../ui/score';
 import { renderTimeline } from '../ui/timeline';
 
@@ -139,6 +143,18 @@ export function initApp(root: HTMLElement, options?: InitOptions): void {
       scenarioId: latest.scenarioId,
       seed: latest.seed,
       configLabel: timelineLabelFor(latest.config),
+    });
+
+    renderPicker(root, latest.scenarioId, () => undefined); // PREVIEW: TASK-005 — selection runs the scenario at PRODUCE.
+
+    const latestEvaluated = evaluatedOf(latest);
+    const latestScore = score(latestEvaluated);
+    renderGauge(root, latestScore, band(latestScore));
+
+    renderReportControls(root, {
+      // PREVIEW: TASK-007 — export/import handlers land at PRODUCE.
+      onExport: () => undefined,
+      onImport: () => undefined,
     });
   }
 

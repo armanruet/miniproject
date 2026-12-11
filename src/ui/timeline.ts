@@ -11,6 +11,7 @@
 import { scenarioById } from '../scenarios';
 import type { ScenarioId } from '../scenarios/types';
 import type { EvaluatedEvent, EvaluatedRun } from '../policies/types';
+import { applySeverity } from './severity';
 
 /** Run identity shown in the heading (REQ-003 AC4). */
 export interface RunMeta {
@@ -43,6 +44,7 @@ export function renderTimeline(container: HTMLElement, evaluated: EvaluatedRun, 
     verdict.textContent = ` — ${event.verdict}`;
 
     item.append(kind, text, verdict);
+    applySeverity(item, event.verdict); // PREVIEW: TASK-005 — severity cue (styling lands at PRODUCE)
     list.append(item);
   }
 
