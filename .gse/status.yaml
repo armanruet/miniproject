@@ -7,8 +7,8 @@ current_sprint: 3                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                 # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: true                  # true between /gse:pause and /gse:resume
+pause_checkpoint: "checkpoint-2026-12-11-1230.yaml"                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -514,8 +514,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     count_raw_entries: 6
 
-last_activity: "/gse:deploy"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T12:05:27Z"            # ISO 8601 timestamp
+last_activity: "/gse:compound"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T12:30:05Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -561,6 +561,10 @@ activity_history:
     completed_at: "2026-12-11T10:51:21Z"
     sprint: 3
     notes: "DELIVER — merge --no-ff 3c53430 (Gate); v0.3.0 tagged; cleanup 2 worktrees + 3 branches; DEC-016 lane drill exit 0; health 7.4; release notes + PLN-003; TASK-004/006 → delivered"
+  - activity: compound
+    completed_at: "2026-12-11T12:30:05Z"
+    sprint: 3
+    notes: "COMPOUND — sprint-3 capitalization (19 obs / 5 themes; route local export; DEC-026 DA split-pass; LRN-007/008 delivered; 5th goal adopted; ledger 138→28 summaries; sprint-4 seeded; sprint-01 archived; commit 0e97062 pushed)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open
