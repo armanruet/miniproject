@@ -74,8 +74,11 @@ workflow:
     - activity: plan
       completed_at: "2026-12-11T13:21:43Z"
       notes: "Sprint 4 planned — FULL COVERAGE: all 11 pool items (19 pts); over-budget accepted (DEC-027; default 5 kept); cut-line armed (T1 ≈21:00 / T2 ≈09:00); card core never cut; integration branch gse/sprint-04/integration"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-11T13:29:18Z"
+      notes: "Sprint-4 REQS — REQ-008 (report) + REQ-003/004/005/104 extended to full scope (card R1–R4); analyst pass 4M/5L all resolved by amendment (RVW-119…127); elicitation skipped (detailed spec); approved; workflow active: design"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
@@ -103,4 +106,4 @@ risks:
     mitigation: "DEC-024 posture + new review custom check (report-import boundary hygiene); negative tests at TESTS; TASK-012 folds the validator follow-through"
 
 created: "2026-12-11T13:21:43Z"
-updated: "2026-12-11T13:21:43Z"
+updated: "2026-12-11T13:29:18Z"

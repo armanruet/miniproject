@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 1             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 2             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 1                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-11T12:52:32.531493Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-11T13:29:18.827404Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -823,9 +823,74 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T13:20:36Z"
     sprint: 4
     summarized: false
+  # --- activity_close:/gse:plan + activity_start:/gse:reqs (boundary window 13:21:43Z) ---
+  - axis: profile_calibration
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no drift signals on any dimension in the slice; integrity counters healthy (1/1)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:plan"
+    observation: "skip — 19 pts / 11 items accepted explicitly at Gate (DEC-027, sanctioned deadline exception); sequencing dependency-checked; mitigation (cut-line T1/T2 + debts→TASK-008 drop order, card core protected) already materialized. No new signal."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:plan"
+    observation: "skip — canonical LC01 (collect → assess → plan) with no skips, re-runs, or non-standard sequences; DEC-018 review discharged as planned."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no multi-sprint review/test archive in this slice; trend axis needs ≥ 3 sprints of history — deferred to sprint close (compound Axe 2)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:plan"
+    observation: "skip — counters healthy (1/1), well below the P16 threshold; no Gate-dismissal pattern; retrospective advises accepted as-is is a normal outcome, not drift."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:plan"
+    observation: "skip — no activity skips; DEC-027 is a sanctioned, explicitly accepted budget exception (single instance) — not a recurring methodology deviation."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:plan"
+    observation: "skip — 19 pts above spec §8 guidance, but sanctioned deadline exception with armed cut-line; prior retrospective advises folded into the approved plan Gate — re-check at the mid-sprint full-suite checkpoint; pattern detection deferred (single instance)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:reqs"
+    observation: "skip — all candidate topics pinned to named moments: 'evidence hygiene' → first test-evidence check; 'AI security & prompt injection' → report-boundary DESIGN (DEC-024 realization — the armed moment for this goal); merge topology → pre-DELIVER. REQS covers formalization only (detailed spec provided; elicitation skipped); no inferred-gap signals; window 0/3 preserved."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T13:21:43Z"
+    sprint: 4
+    summarized: false
 
-last_activity: "/gse/plan"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:21:43Z"            # ISO 8601 timestamp
+last_activity: "/gse:reqs"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T13:29:18Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -835,6 +900,10 @@ activity_history:
     completed_at: "2026-12-11T13:21:43Z"
     sprint: 4
     notes: "Sprint 4 planned — FULL COVERAGE: all 11 pool items (19 pts); over-budget accepted as the sanctioned deadline exception (DEC-027; default budget 5 kept, DEC-018 review discharged); cut-line armed (T1/T2); card core (TASK-007/003/002/005) never cut; workflow active: reqs; integration branch gse/sprint-04/integration"
+  - activity: reqs
+    completed_at: "2026-12-11T13:29:18Z"
+    sprint: 4
+    notes: "Sprint-4 REQS — 12 REQs active; REQ-008 (report) new + REQ-003/004/005/104 extended to full scope; analyst pass 4M/5L all resolved by amendment (RVW-119…127); elicitation skipped (detailed spec); approved; workflow active: design"
 
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
