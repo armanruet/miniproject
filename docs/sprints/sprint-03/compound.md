@@ -190,19 +190,26 @@ _Not-now dispositions (no action): "The complexity budget" (sprint 0) stays defe
 
 ## Integration Outcomes
 
-*Populated by `/gse:integrate` (Axe 2 routing) — runs after COMPOUND. Empty until integration runs.*
+*Populated by `/gse:integrate` (Axe 2 routing) — executed 2026-12-11 at the LC03 close.*
 
 ### Submitted Issues
 
 | Source observation | Target | Issue URL |
 |---------------------|--------|-----------|
-| — | — | — |
+| — (none) | — | — |
+
+_No issues submitted — GitHub ticket routing disabled (`github.enabled: false`); the route is local export only (option 1, recorded without a question per rule). All 19 observations / 5 themes remain in `methodology-feedback.md`; no `compound-tickets-draft.yaml` was produced or present._
 
 ### Deferred
 
 | Source observation | Reason | Re-propose when |
 |---------------------|--------|-----------------|
-| — | — | — |
+| T1–T5 (the 5 themes — DA pass budget · instrumentation & state hygiene · deploy tooling vs static-nginx · ledger condensation · calibration falsifiability) | GitHub disabled — exported locally (`methodology-feedback.md`) | GitHub routing enabled, or a theme recurs |
+
+### Axe 1 / Axe 3 routing (this run)
+
+- **Axe 1:** +1 review custom check — "Report-import boundary hygiene" (sprint-3 patterns RVW-079/089/113 · DEC-024) added to `.gse/config.yaml → review.custom_checks` — the next boundary (report import) gets the hardened patterns as a standing check. Technical debt verified already routed (TASK-019 pooled at delivery; the rest already in pool). Lessons classes already covered by the existing checks (closure re-read · lane check · evidence honesty).
+- **Axe 3:** verified already materialized at compound — LRN-007/008 written; competency map updated; 5th learning goal adopted; queue reconciled (2 delivered / 2 re-queued to named sprint-4 moments). No further writes.
 
 ## Summary
 

@@ -7,8 +7,8 @@ current_sprint: 3                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                  # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-11-1230.yaml"                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                 # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                  # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 0             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 1             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 1                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-10T15:22:40.684004Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-11T12:52:32.531493Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -569,9 +569,81 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T12:32:00Z"
     sprint: 3
     summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:integrate"
+    observation: "skip — no non-trivial overlap: mechanical routing/verification over compound outputs decided minutes earlier; the methodology goal is demonstrated (third full cycle, two prior clean integrates); both queued topics retain named sprint-4 moments (evidence hygiene → first test-evidence check; merge topology → pre-DELIVER lane check); detected_gaps empty; skip by merit (window 0/3). [dispatch fix-forward T2 — first activity-start check fired in this window]"
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — merge_strategy drift 1/3 (--no-ff preferred over configured squash at the v0.3.0 deliver Gate) — below the 3-signal threshold, already logged at the 12:32Z pause sweep; the integrate closure added no behavioral signal."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — deferred to the sprint-promotion retrospective (batched): the ≥3-sprint velocity read + the DEC-018 review trigger are owned by the /gse:plan Step 0.6 call."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — deferred to the sprint-promotion retrospective (batched); no closure-specific signal — integrate ran canonical (routing/verification only)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — deferred to the sprint-promotion retrospective (batched); no new quality data (verify-only activity; sprint frozen)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no trigger: consecutive_acceptances 1 vs expert band 8; pushback_dismissed 1 (<2); counter-write health restored (first counters.py write since 2026-12-10T15:22Z; stale:false — T2 fix-forward verified); no acceptance-dense cluster."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — no recurring pattern: DEC-012 remains the sole methodology-deviation DEC project-wide; zero skips; the Axe-2 skip was rule-governed (github.enabled:false → local export); dispatch fix-forward verified live (integrate-start check fired, skip recorded)."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: sustainability
+    moment: "activity_close:/gse:integrate"
+    observation: "skip — deferred to the sprint-promotion retrospective (batched): the deadline-session read (sprint 4 end-to-end today; delivery target tomorrow 11:30) is owned by the /gse:plan Step 0.6 call."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 3
+    summarized: false
+  - axis: pedagogy
+    moment: "activity_start:/gse:collect"
+    observation: "skip — by merit: internal opening inventory exercises none of the 5 goals; the two queued topics stay pinned to their sprint-4 moments (evidence hygiene → first test-evidence; merge topology → pre-DELIVER lane check); collect mechanics demonstrated across three prior cycles (progressive reduction); window 0/3 retained."
+    severity: none
+    decision: skip
+    timestamp: "2026-12-11T12:54:41Z"
+    sprint: 4
+    summarized: false
 
-last_activity: "/gse:compound"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T12:30:05Z"            # ISO 8601 timestamp
+last_activity: "/gse:integrate"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T12:54:41Z"            # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -621,13 +693,15 @@ activity_history:
     completed_at: "2026-12-11T12:30:05Z"
     sprint: 3
     notes: "COMPOUND — sprint-3 capitalization (19 obs / 5 themes; route local export; DEC-026 DA split-pass; LRN-007/008 delivered; 5th goal adopted; ledger 138→28 summaries; sprint-4 seeded; sprint-01 archived; commit 0e97062 pushed)"
-sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
+  - activity: integrate
+    completed_at: "2026-12-11T12:54:41Z"
+    sprint: 3
+    notes: "INTEGRATE — sprint-3 LC03 close: Axe 1 +1 review custom check (report-import boundary hygiene, RVW-079/089/113·DEC-024); Axe 2 local-export route recorded (github disabled, no draft); Axe 3 verified materialized at compound; compound.md Integration Outcomes populated; pedagogy dispatch fix-forward: integrate-start check fired (skip)"
+sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:
   TASK-002: open
   TASK-003: open
-  TASK-004: delivered
   TASK-005: open
-  TASK-006: delivered
   TASK-007: open
   TASK-008: open
   TASK-009: delivered
